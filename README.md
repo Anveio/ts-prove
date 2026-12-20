@@ -41,6 +41,18 @@ bun run self  # checks the verifier’s own arithmetic helper
 
 Point the checker at a file in another checkout with `bun run check ../app/src/range.ts`. No package, runtime wrapper, tsconfig change or compiler plugin goes in the app. Use `Z3` and `ANTT` for absolute paths to existing checker binaries.
 
+## Try an existing type guard
+
+A function declared `x is number` must also exclude numbers when it returns false. Ky's [nonnegative-number guard](https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L8) rejects `-1`. A strict caller can then mistake that number for a string.
+
+```sh
+bun run guard:demo                    # reproduce Ky and two VS Code examples
+bun run guards ../app/src --json      # check explicit predicates without adding comments
+bun run signatures ../app/src/util.ts # include explicit return types
+```
+
+[How signature checks work](docs/signatures.md) explains what failed in each example and why a counterexample in isolation needs a call-site review. These commands use Z3. Keep the standard TypeScript build.
+
 ## What can I verify?
 
 Start with a pure function whose behavior you can specify independently. The [executable language matrix](docs/support.md) includes success cases, demonstrably false claims and rejected syntax. Run `bun run features` to check it. Async and generator bodies, network access, uncontrolled callbacks, arbitrary heap mutation and many other operations remain outside the current model.
@@ -64,6 +76,10 @@ Run `bun run scan ../app/src --details --json` to inventory TypeScript and JavaS
 bun run corpus:prove ky pixi/right remotion/transformOriginKeywordOptions
 bun run corpus:verify
 ```
+
+The [signature audit](docs/signatures.md#pinned-production-results) found 42 false-branch counterexamples and two wrong return types that replayed on both compiler outputs. [Strict multi-file builds](bench/corpus/builds.json) compare declarations and JavaScript across 13 projects. Six of 26 compiler and project combinations had pre-existing diagnostics. Adding comments left the diagnostics and every emitted file unchanged.
+
+[The numeric stress test](bench/corpus/finite.json) asks whether finite numeric inputs guarantee a finite result. In Three.js, [smoothstep](https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L168) can return `NaN` for `(1e308, -Number.MAX_VALUE, Number.MAX_VALUE)`. Both differences overflow. The stress test is deliberately stronger than many APIs promise.
 
 ### Data assumptions
 

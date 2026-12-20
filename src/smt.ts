@@ -1,5 +1,15 @@
 import { slot } from "./aggregate.ts";
-import { storage, is, extendedDefinitions, membership, valueTerm, bigTerm, equalTerm } from "./smt-values.ts";
+import { lengthPlan } from "./lengths.ts";
+import {
+  storage,
+  is,
+  extendedDefinitions,
+  lengthDefinitions,
+  membership,
+  valueTerm,
+  bigTerm,
+  equalTerm,
+} from "./smt-values.ts";
 import { indexWidth, type Definition, type Expr } from "./ir.ts";
 
 export type Query = {
@@ -8,6 +18,7 @@ export type Query = {
   label: string;
   expect: "sat" | "unsat";
   smt: string;
+  stringUnit?: number;
 };
 import { bits, numberTerm, wordDefinition } from "./numbers.ts";
 const definitions = [
@@ -36,7 +47,9 @@ const definitions = [
   }),
 ];
 const call = (op: string, ...params: string[]) => "(" + op + " " + params.join(" ") + ")";
-export function queries(d: Definition): Query[] {
+export function queries(d: Definition, compact: "exact" | "witness" | "none" = "none"): Query[] {
+  const plan = compact === "none" ? undefined : lengthPlan(d);
+  const byLength = !!plan && (!plan.witnessOnly || compact === "witness");
   const width = indexWidth(d);
   const lines = [...definitions];
   let words = false,
@@ -77,7 +90,7 @@ export function queries(d: Definition): Query[] {
   function exactLength(e: Expr, fuel = 64): string | undefined {
     if (fuel <= 0) return;
     if (e.op === "result") return exactLength(d.body, fuel - 1);
-    if (e.op === "length") return "(seq.len " + render(e.args[0]) + ")";
+    if (e.op === "length") return byLength ? render(e.args[0]) : "(seq.len " + render(e.args[0]) + ")";
     if (e.op === "literal" && Number.isSafeInteger(e.value) && e.value! >= 0) return String(e.value);
     if (e.op === "if" && e.sort === "number") {
       const a = exactLength(e.args[1], fuel - 1),
@@ -205,7 +218,7 @@ export function queries(d: Definition): Query[] {
         case "slice":
         case "charAt":
         case "validLength":
-          value = valueTerm(e, a, b);
+          value = valueTerm(e, a, b, byLength);
           break;
         default:
           value = numberTerm(e.op, a, b, () => {
@@ -236,7 +249,8 @@ export function queries(d: Definition): Query[] {
       }
     });
   }
-  if (extended) lines.splice(0, 1, "(set-logic ALL)", ...extendedDefinitions);
+  if (extended)
+    lines.splice(0, 1, "(set-logic ALL)", ...(byLength ? lengthDefinitions : extendedDefinitions));
   if (words) lines.splice(1, 0, wordDefinition);
   const make = (
     kind: Query["kind"],
@@ -249,6 +263,7 @@ export function queries(d: Definition): Query[] {
     line,
     label,
     expect: violation ? "unsat" : "sat",
+    ...(byLength ? { stringUnit: plan!.unit } : {}),
     smt: [
       ...lines,
       ...pres

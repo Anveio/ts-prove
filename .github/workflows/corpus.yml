@@ -31,8 +31,14 @@ jobs:
         run: bun run corpus:syntax
       - name: Compare all comment-free file pairs with TypeScript 5.9.3 and 7.1.2
         run: bun run corpus:compile
+      - name: Type-check production graphs and compare exact declarations, diagnostics and JavaScript
+        run: bun run corpus:builds
       - name: Replay extracted JS in a fresh QuickJS WebAssembly context per output
         run: bun run corpus:runtime
       - run: bun run setup:z3
       - name: Check contract placement and compare ground SMT results with the independent AST evaluator
         run: bun run corpus:audit
+      - name: Check explicit type predicates and ordinary return annotations
+        run: bun run corpus:signatures
+      - name: Check finite input and output contracts for every numeric candidate
+        run: bun run corpus:finite

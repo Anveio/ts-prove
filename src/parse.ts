@@ -54,7 +54,7 @@ const reserved = new Set([
   "eval",
   "arguments",
 ]);
-function source(file: string, code: string) {
+export function source(file: string, code: string) {
   const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);
   const errors = (sf as ts.SourceFile & { parseDiagnostics: ts.Diagnostic[] }).parseDiagnostics;
   if (errors.length)
@@ -431,9 +431,11 @@ function readBody(
           : [],
       );
     requireThat(p.type || declared.length <= 1, "Ambiguous JSDoc type on " + name);
-    const type = p.type ?? ts.getJSDocType(p);
+    const js = /\.[cm]?jsx?$/i.test(sf.fileName);
+    // In TS files JSDoc is documentation, not a binding parameter type.
+    const type = p.type ?? (js ? ts.getJSDocType(p) : undefined);
     requireThat(
-      type || !declared.length,
+      !js || type || !declared.length,
       "Place contracts above the original JSDoc to preserve @param types",
     );
     const oldBool = type && ts.isTypeReferenceNode(type) && type.getText() === "bool";
@@ -447,7 +449,10 @@ function readBody(
     const alternatives: Option[] = oldBool
       ? [{ kind: "boolean" }]
       : !type &&
-          !/\.[cm]?jsx?$/i.test(sf.fileName) &&
+          !js &&
+          // A contextually typed function expression can accept more than
+          // the type of its default, e.g. (x: string|number) => unknown.
+          (ts.isFunctionDeclaration(fn) || (ts.isMethodDeclaration(fn) && ts.isClassLike(fn.parent))) &&
           initial &&
           initial.sort !== "unknown" &&
           ["string", "number", "boolean", "bigint"].includes(initial.sort)
@@ -799,6 +804,21 @@ function parseDefinition(
   requireThat(ensures.length, "Missing @ensures");
   finish();
   return { ...def, requires, ensures, sha256: hash(sf.text) };
+}
+// Derive checks directly from explicit source signatures. This path never
+// discovers or assumes a JSDoc precondition. It checks the full declared domain.
+export function fromSignature(
+  sf: ts.SourceFile,
+  target: Target,
+  properties: string[],
+  options: ParseOptions = {},
+) {
+  const tags: Tag[] = properties.map((text) => ({
+    name: "ensures",
+    text,
+    line: line(sf, target.getStart(sf)),
+  }));
+  return parseDefinition(sf, target, tags, owner(sf, target), new Map(), options);
 }
 export function parse(
   file: string,

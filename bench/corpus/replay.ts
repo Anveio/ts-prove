@@ -9,7 +9,13 @@ import type { Definition } from "../../src/ir.ts";
 import { cases, type Case } from "./cases.ts";
 import { metadata, declarations, describe } from "./selected.ts";
 
-function concrete(s: string, objects: Map<string, unknown>): unknown {
+export function concrete(s: string, objects: Map<string, unknown>): unknown {
+  const repeated = s.match(/^<utf16 (\d+) x (\d+)>$/);
+  if (repeated) {
+    const n = Number(repeated[2]);
+    assert.ok(n <= 131072, "Abstract string too long to materialize");
+    return String.fromCharCode(Number(repeated[1])).repeat(n);
+  }
   if (s === "undefined") return undefined;
   if (s === "true" || s === "false" || s === "null" || s.startsWith('"')) return JSON.parse(s);
   if (/^-?\d+n$/.test(s)) return BigInt(s.slice(0, -1));

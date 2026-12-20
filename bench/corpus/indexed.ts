@@ -21,7 +21,7 @@ export type Site = {
   at: number;
   where: string;
 };
-export function* files(p: Pin) {
+export function* files(p: Pin, allFiles = false) {
   const snapshot = inventory.results.find((r: { id: string }) => r.id === p.id);
   assert.equal(snapshot.ref, p.ref);
   const list = readFileSync(join(cache, p.id + "-current.jsonl"), "utf8");
@@ -30,7 +30,7 @@ export function* files(p: Pin) {
   for (const line of list.trim().split("\n")) {
     const { file, oid, rows } = JSON.parse(line) as { file: string; oid: string; rows: BodyRow[] };
     const wanted = new Map(rows.filter((r) => !r.reason).map((r) => [r.line + ":" + r.column, r]));
-    if (!wanted.size) continue;
+    if (!wanted.size && !allFiles) continue;
     const raw = readFileSync(join(dir(p), file));
     assert.equal(
       createHash("sha1")

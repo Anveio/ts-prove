@@ -12,6 +12,9 @@
     "setup:z3": "python3 -m pip install --only-binary=:all: --target .tools/z3 z3-solver==4.15.4.0",
     "setup:antt": "sh scripts/setup-antt.sh",
     "typecheck": "bun node_modules/typescript/bin/tsc --version && bun node_modules/typescript/bin/tsc -p tsconfig.json --noEmit && bun node_modules/ts-parser/bin/tsc --version && bun node_modules/ts-parser/bin/tsc -p tsconfig.json --noEmit",
+    "guards": "bun src/cli.ts guards",
+    "signatures": "bun src/cli.ts signatures",
+    "guard:demo": "bun bench/corpus/guard-demo.ts",
     "scan": "bun src/cli.ts scan",
     "check": "bun src/cli.ts check",
     "emit": "bun src/cli.ts emit",
@@ -22,12 +25,15 @@
     "corpus:fetch": "bun bench/corpus/fetch.ts",
     "corpus:scan": "bun bench/corpus/measure.ts --baseline && bun bench/corpus/measure.ts",
     "corpus:compile": "bun bench/corpus/compile.ts",
+    "corpus:builds": "bun bench/corpus/builds.ts",
     "corpus:runtime": "bun bench/corpus/runtime.ts",
     "corpus:syntax": "bun bench/corpus/conformance.ts",
     "corpus:audit": "bun bench/corpus/placement.ts && bun bench/corpus/differential.ts",
+    "corpus:signatures": "bun bench/corpus/signatures.ts",
+    "corpus:finite": "bun bench/corpus/finite.ts",
     "corpus:prove": "bun bench/corpus/prove.ts",
     "corpus:emit": "bun bench/corpus/emit.ts",
-    "corpus:verify": "bun run corpus:emit && bun run corpus:prove",
+    "corpus:verify": "bun run corpus:emit && bun run corpus:prove && bun run guard:demo",
     "self": "bun src/cli.ts check src/witness.ts --require-rattle --expect 1 --expect-claims 4",
     "verify": "bun run typecheck && bun run test && bun run features && bun run self && bun run demo"
   },
@@ -36,7 +42,9 @@
   },
   "devDependencies": {
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "@type-challenges/utils": "0.1.1",
     "@types/bun": "1.5.0",
+    "@types/node": "26.6.12",
     "quickjs-emscripten-core": "0.32.0",
     "typescript": "7.1.2"
   }

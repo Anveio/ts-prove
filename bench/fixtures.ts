@@ -130,14 +130,25 @@ export const fixtures = [
 export function location(source: Source) {
   return resolve(import.meta.dirname, "../.cache/sources", source.sha, source.path);
 }
+async function download(s: Source) {
+  const url = "https://raw.githubusercontent.com/" + s.repo + "/" + s.sha + "/" + s.path;
+  for (let attempt = 0; ; attempt++) {
+    let response: Response | undefined;
+    try {
+      response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      if (response.ok) return Buffer.from(await response.arrayBuffer());
+      throw Error("Fetch failed at " + s.repo + "/" + s.path + " " + response.status);
+    } catch (e) {
+      if (attempt >= 2 || (response && !response.ok && response.status !== 429 && response.status < 500))
+        throw e;
+      await Bun.sleep(500 * 2 ** attempt);
+    }
+  }
+}
 export async function loadSource(s: Source) {
   const file = location(s);
   if (!existsSync(file)) {
-    const response = await fetch("https://raw.githubusercontent.com/" + s.repo + "/" + s.sha + "/" + s.path, {
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!response.ok) throw Error("Fetch failed at " + s.repo + "/" + s.path + " " + response.status);
-    const bytes = Buffer.from(await response.arrayBuffer());
+    const bytes = await download(s);
     assert.equal(hash(bytes.toString()), s.hash, "Upstream content differs from the pinned bytes");
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, bytes);

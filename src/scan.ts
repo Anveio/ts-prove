@@ -292,11 +292,9 @@ export function scanText(
   walk(sf);
   return { rows, error: undefined };
 }
-export function scanPaths(paths: string[], options: ParseOptions = {}, detail = false) {
-  const totals = summary();
+export function implementationFiles(paths: string[]) {
+  const files: string[] = [];
   const visited = new Set<string>();
-  const failures: { file: string; error: string }[] = [];
-  const functions: (BodyRow & { file: string })[] = [];
   function visit(file: string, base: string, explicit = false) {
     const st = lstatSync(file);
     if (st.isSymbolicLink()) {
@@ -308,12 +306,21 @@ export function scanPaths(paths: string[], options: ParseOptions = {}, detail = 
       for (const name of readdirSync(file).sort()) visit(join(file, name), join(base, name));
     } else if (st.isFile() && sourceName(file) && !visited.has(resolve(file))) {
       visited.add(resolve(file));
-      const { rows, error } = scanText(file, readFileSync(file, "utf8"), totals, options);
-      if (error) failures.push({ file, error });
-      if (detail) for (const row of rows) functions.push({ file, ...row });
+      files.push(file);
     } else if (explicit && !sourceName(file)) throw Error("Unsupported input " + file);
   }
   for (const p of paths) visit(p, "", true);
-  requireThat(totals.files > 0, "No implementation files found");
+  requireThat(files.length > 0, "No implementation files found");
+  return files;
+}
+export function scanPaths(paths: string[], options: ParseOptions = {}, detail = false) {
+  const totals = summary();
+  const failures: { file: string; error: string }[] = [];
+  const functions: (BodyRow & { file: string })[] = [];
+  for (const file of implementationFiles(paths)) {
+    const { rows, error } = scanText(file, readFileSync(file, "utf8"), totals, options);
+    if (error) failures.push({ file, error });
+    if (detail) for (const row of rows) functions.push({ file, ...row });
+  }
   return { mode: "inventory", ...totals, failures, ...(detail ? { functions } : {}) };
 }

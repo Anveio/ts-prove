@@ -13,12 +13,12 @@
     "onlyParserDiagnostic": 0,
     "onlyCompilerDiagnostic": 55,
     "bodies": 12810,
-    "candidates": 4455,
+    "candidates": 4450,
     "placementFailures": 12,
-    "checkedIndividually": 71,
+    "checkedIndividually": 70,
     "emitChanges": 0,
     "identicalUnits": 1307,
-    "identicalMarkers": 4384
+    "identicalMarkers": 4380
   },
   "categories": {
     "Symbols": {
@@ -439,9 +439,9 @@
       "onlyParserDiagnostic": 0,
       "onlyCompilerDiagnostic": 0,
       "bodies": 1604,
-      "candidates": 292,
+      "candidates": 291,
       "placementFailures": 4,
-      "checkedIndividually": 32,
+      "checkedIndividually": 31,
       "emitChanges": 0,
       "identicalUnits": 126,
       "identicalMarkers": 260
@@ -507,12 +507,12 @@
       "onlyParserDiagnostic": 0,
       "onlyCompilerDiagnostic": 1,
       "bodies": 1433,
-      "candidates": 511,
+      "candidates": 507,
       "placementFailures": 1,
       "checkedIndividually": 5,
       "emitChanges": 0,
       "identicalUnits": 110,
-      "identicalMarkers": 506
+      "identicalMarkers": 502
     },
     "externalModules": {
       "fixtures": 227,

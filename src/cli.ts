@@ -3,11 +3,14 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { scanPaths } from "./scan.ts";
+import { signatures } from "./signatures.ts";
 import { parse } from "./parse.ts";
 import { check, verifyNative, report, Refuted, writeBundle } from "./check.ts";
 import { requireThat } from "./ir.ts";
 
 const help = `Usage
+  ts-prove guards <paths...> [--json]         Check both branches of explicit type guards.
+  ts-prove signatures <paths...> [--json]     Include explicit return annotations.
   ts-prove scan <paths...> [--details] [--json]   Inventory only. No proof checker runs.
   ts-prove check <files...> [--expect N] [--expect-claims N] [--json] [--out DIR]
   ts-prove emit <files...> --out DIR
@@ -50,6 +53,47 @@ function main() {
       (v.unroll === String(unroll) && Number.isInteger(unroll) && unroll >= 0 && unroll <= 32),
     "--unroll needs an integer 0 through 32",
   );
+  if (command === "guards" || command === "signatures") {
+    requireThat(files.length && Object.keys(v).every((k) => ["json", "unroll", "expect"].includes(k)), help);
+    const info = signatures(files, { unroll, predicatesOnly: command === "guards" });
+    if (v.expect !== undefined)
+      requireThat(
+        v.expect === String(info.signatures),
+        "Expected " + v.expect + " signatures, found " + info.signatures,
+      );
+    if (v.json) console.log(JSON.stringify(info, null, 2));
+    else {
+      for (const item of info.records) {
+        console.log(
+          item.file + ":" + item.line + ":" + item.column,
+          item.name,
+          item.status,
+          item.reason ?? "",
+        );
+        for (const test of item.checks ?? [])
+          if (test.model) console.log(" ", test.label, "counterexample", JSON.stringify(test.model));
+      }
+      for (const e of info.failures) console.error(e.file, e.error);
+      console.log(
+        info.signatures,
+        "signatures,",
+        info.verified,
+        "verified,",
+        info.refuted,
+        "refuted,",
+        info.unsupported,
+        "unsupported,",
+        info.empty,
+        "empty,",
+        info.inconclusive,
+        "inconclusive,",
+        info.failures.length,
+        "parse failures",
+      );
+    }
+    if (!info.signatures || info.failures.length || info.signatures !== info.verified) process.exitCode = 1;
+    return;
+  }
   if (command === "scan") {
     requireThat(
       files.length && Object.keys(v).every((k) => ["details", "json", "legacy-bool", "unroll"].includes(k)),

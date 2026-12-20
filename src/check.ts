@@ -3,8 +3,9 @@ import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { indexWidth, requireThat, type Definition } from "./ir.ts";
-import { queries, type Query } from "./smt.ts";
-import { solve, checkAnTT, project, counterexample } from "./provers.ts";
+import { obligations } from "./obligations.ts";
+import { type Query } from "./smt.ts";
+import { checkAnTT, project, counterexample } from "./provers.ts";
 import { header, lower, program, type Native } from "./natural.ts";
 import { hash } from "./parse.ts";
 
@@ -55,14 +56,14 @@ export class Refuted extends Error {
 }
 export function check(d: Definition, id = 0, options: CheckOptions = {}): Result {
   const start = performance.now();
-  const qs = queries(d);
+  const { all: qs, decide } = obligations(d);
   const checks: Outcome[] = [];
   if (options.requireRattle && !indexWidth(d))
     throw Error(d.name + " needs explicit u32 or index53 domains for Rattle");
   if (!options.emitOnly) {
-    for (const q of qs) {
+    for (const index of qs.keys()) {
       const t = performance.now();
-      const verdict = solve(q.smt);
+      const { q, verdict } = decide(index);
       checks.push({
         kind: q.kind,
         label: q.label,

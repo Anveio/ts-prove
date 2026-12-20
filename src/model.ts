@@ -37,6 +37,17 @@ export function modelRequest(d: Definition, q: Query) {
       return (v) => n(v) + "n";
     }
     if (sort === "string") {
+      if (q.stringUnit !== undefined) {
+        const unit = q.stringUnit;
+        const length = add("Int", x);
+        return (v) => {
+          const n = Number(length(v));
+          requireThat(Number.isSafeInteger(n) && n >= 0, "Invalid string length");
+          return n <= stringLimit
+            ? JSON.stringify(String.fromCharCode(unit).repeat(n))
+            : "<utf16 " + unit + " x " + n + ">";
+        };
+      }
       const len = add("Int", "(seq.len " + x + ")");
       const chars = Array.from({ length: stringLimit }, (_, i) =>
         add("(_ BitVec 16)", `(ite (< ${i} (seq.len ${x})) (seq.nth ${x} ${i}) #x0000)`),
@@ -79,9 +90,9 @@ export function modelRequest(d: Definition, q: Query) {
       );
     }
   const smt = [
-    q.smt.split("(check-sat)")[0],
+    q.smt.slice(0, q.smt.lastIndexOf("(check-sat")),
     ...data,
-    "(check-sat)",
+    q.smt.slice(q.smt.lastIndexOf("(check-sat")).trimEnd(),
     ...(names.length ? ["(get-value (" + names.join(" ") + "))"] : []),
     "",
   ].join("\n");

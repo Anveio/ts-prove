@@ -1,0 +1,564 @@
+{
+  "totals": {
+    "projects": 13,
+    "implementationFiles": 2718,
+    "ambientFiles": 6,
+    "markers": 349,
+    "contracts": 29,
+    "cleanPairs": 20,
+    "diagnosticPairs": 6,
+    "identicalJavaScript": 3060,
+    "identicalDeclarations": 3060,
+    "changed": 0
+  },
+  "results": [
+    {
+      "id": "typescript",
+      "ref": "c63de15a992d37f0d6cec03ac7631872838602cb",
+      "implementationFiles": 77,
+      "ambient": [],
+      "markers": 99,
+      "contracts": 2,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "codes": [
+            2307,
+            2724,
+            2724,
+            2345,
+            2345,
+            2345,
+            2724,
+            18046,
+            2322,
+            2322,
+            2322,
+            2418,
+            2724,
+            2724,
+            2724,
+            2724,
+            18046,
+            18046,
+            2724,
+            2724,
+            2724,
+            18046,
+            18046,
+            2307,
+            2322,
+            18046,
+            2724,
+            2724,
+            2724,
+            2724,
+            2345,
+            2724,
+            2724,
+            2724,
+            2684,
+            2684,
+            2556
+          ]
+        },
+        {
+          "version": "7.1.2",
+          "codes": [
+            2307,
+            2724,
+            2724,
+            2345,
+            2345,
+            2345,
+            2724,
+            18046,
+            2322,
+            2322,
+            2322,
+            2418,
+            2724,
+            2724,
+            2724,
+            2724,
+            18046,
+            18046,
+            2724,
+            2724,
+            2724,
+            18046,
+            18046,
+            2307,
+            2322,
+            18046,
+            2724,
+            2724,
+            2724,
+            2724,
+            2345,
+            2724,
+            2724,
+            2724,
+            2684,
+            2684,
+            2556
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hono",
+      "ref": "d21b2d8711dc2f88e45d86bf0fdbc0d910288965",
+      "implementationFiles": 156,
+      "ambient": [],
+      "markers": 38,
+      "contracts": 1,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 156,
+          "declarations": 156,
+          "digest": "d243357d3d8b94ff320f75f7474c989abc6486c870a923d9136c1ec98439470d"
+        },
+        {
+          "version": "7.1.2",
+          "js": 156,
+          "declarations": 156,
+          "digest": "42e3eeb1c3262e80b45e9f91d4ac5cb1104967c25f64b0ee56e513c0b270ecd2"
+        }
+      ]
+    },
+    {
+      "id": "date",
+      "ref": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+      "implementationFiles": 1334,
+      "ambient": [
+        {
+          "file": "pkgs/core/src/env.d.ts",
+          "oid": "d47bb2f2ab8c5ccadc9b0b48f4c1e7269aef1116"
+        }
+      ],
+      "markers": 37,
+      "contracts": 4,
+      "config": "b818580afaba6eba3fd47bb3a4a3a826680163c81b1d0f86d5a8ef6b7839006b",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "codes": [
+            2503,
+            2503,
+            2552,
+            2304,
+            2503,
+            2503,
+            2304,
+            2304,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2304,
+            2304,
+            2304,
+            2304,
+            2304,
+            2304,
+            2503,
+            2503,
+            2503,
+            2503,
+            2304,
+            2304,
+            2503,
+            2503,
+            2322,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2304,
+            2304,
+            2503,
+            2503,
+            2304,
+            2304,
+            2304,
+            2503,
+            2503,
+            2304,
+            2304,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2304,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503,
+            2503
+          ]
+        },
+        {
+          "version": "7.1.2",
+          "js": 1334,
+          "declarations": 1334,
+          "digest": "afe453ff4ddd28b084bfa97cc8478ed145b0c57661d6d9464ef70a07097562f7"
+        }
+      ]
+    },
+    {
+      "id": "ky",
+      "ref": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "implementationFiles": 31,
+      "ambient": [],
+      "markers": 11,
+      "contracts": 2,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 31,
+          "declarations": 31,
+          "digest": "70b5760e0f736a0beedd9525f23b0fa0113d64ee01e6be322a7bf7b97fa6404e"
+        },
+        {
+          "version": "7.1.2",
+          "js": 31,
+          "declarations": 31,
+          "digest": "aa5de796d3612cbbd1ee7453b4fd2733996bd605cd85818056fddb569c5d19d8"
+        }
+      ]
+    },
+    {
+      "id": "query",
+      "ref": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "implementationFiles": 23,
+      "ambient": [],
+      "markers": 8,
+      "contracts": 1,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 23,
+          "declarations": 23,
+          "digest": "6ea7ae3a574baf68a64ee480396b3476d1ab9071081cd7c75056be181622df2e"
+        },
+        {
+          "version": "7.1.2",
+          "js": 23,
+          "declarations": 23,
+          "digest": "8e41045f52601fddd38456b8102e7aba09db23ac117216f3c414d2e43a5ccf0d"
+        }
+      ]
+    },
+    {
+      "id": "immer",
+      "ref": "f7ed8c8f61d4bff2b91ad4876dcd36b4514ed8bc",
+      "implementationFiles": 16,
+      "ambient": [
+        {
+          "file": "src/types/globals.d.ts",
+          "oid": "404c55f1ee28866ba760175f5246b551962a017b"
+        }
+      ],
+      "markers": 9,
+      "contracts": 1,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "codes": [
+            2416,
+            2416,
+            2416,
+            2416,
+            2322,
+            2416,
+            2416,
+            2416,
+            2416
+          ]
+        },
+        {
+          "version": "7.1.2",
+          "codes": [
+            2416,
+            2416,
+            2416,
+            2416,
+            2322,
+            2416,
+            2416,
+            2416,
+            2416
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redux",
+      "ref": "82edd722b27385c2a42713d4ce4b30c8cf512b5b",
+      "implementationFiles": 17,
+      "ambient": [],
+      "markers": 1,
+      "contracts": 1,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 17,
+          "declarations": 17,
+          "digest": "67d7325753868351e9e2f2259ae08e8472ead8d7adbc4edb08ac32730383db64"
+        },
+        {
+          "version": "7.1.2",
+          "js": 17,
+          "declarations": 17,
+          "digest": "67d7325753868351e9e2f2259ae08e8472ead8d7adbc4edb08ac32730383db64"
+        }
+      ]
+    },
+    {
+      "id": "pattern",
+      "ref": "05e20b6698228090ed3d86039db75a81eca2a673",
+      "implementationFiles": 20,
+      "ambient": [],
+      "markers": 12,
+      "contracts": 1,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 20,
+          "declarations": 20,
+          "digest": "53bdbd30172878120c0fff5c6e16f6abe0a01c0a760a15eca8b5b32538474ccc"
+        },
+        {
+          "version": "7.1.2",
+          "js": 20,
+          "declarations": 20,
+          "digest": "925c424566524cc39f9fbe6faad61a5c37d7e81df2da8c4538f5517823862abb"
+        }
+      ]
+    },
+    {
+      "id": "toolkit",
+      "ref": "84ae12b596ffd2460eddc4f9691fa4cb44d886e2",
+      "implementationFiles": 856,
+      "ambient": [
+        {
+          "file": "src/compat/_internal/Equals.d.ts",
+          "oid": "9e7a6f0419300c331de1da541888d773c137ff4d"
+        },
+        {
+          "file": "src/compat/_internal/IsWritable.d.ts",
+          "oid": "b11944b7db19ea47b942f66323f091948caeaae1"
+        },
+        {
+          "file": "src/compat/_internal/MutableList.d.ts",
+          "oid": "aa4c4ddf4af0b491112cf396348fc9df3e7e63af"
+        },
+        {
+          "file": "src/compat/_internal/RejectReadonly.d.ts",
+          "oid": "681211dc859b7b4cde6d6db52e14bac67b0cfcc1"
+        }
+      ],
+      "markers": 83,
+      "contracts": 8,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 856,
+          "declarations": 856,
+          "digest": "d9948db55b49c1a5fefafbbe8e68923f90fa7bb1661194f58938df9e16862bbe"
+        },
+        {
+          "version": "7.1.2",
+          "codes": [
+            2322,
+            2322,
+            2322,
+            2322
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "ref": "e9c026c611c1160eaad50da00be4e676b626018f",
+      "implementationFiles": 3,
+      "ambient": [],
+      "markers": 13,
+      "contracts": 2,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 3,
+          "declarations": 3,
+          "digest": "2b2df33ebb5c9ef315f220df2375c94677b4c8a65c62a632237018e61b74860f"
+        },
+        {
+          "version": "7.1.2",
+          "js": 3,
+          "declarations": 3,
+          "digest": "b15efce7f3a9d63cbf69d860d1064f02b4be0270c8a6041d515026466a10563e"
+        }
+      ]
+    },
+    {
+      "id": "pqueue",
+      "ref": "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+      "implementationFiles": 5,
+      "ambient": [],
+      "markers": 4,
+      "contracts": 2,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 5,
+          "declarations": 5,
+          "digest": "1010f7054863b6647d48ff106edb2185502a3c9bb7f51a866e06b05e96315341"
+        },
+        {
+          "version": "7.1.2",
+          "js": 5,
+          "declarations": 5,
+          "digest": "1010f7054863b6647d48ff106edb2185502a3c9bb7f51a866e06b05e96315341"
+        }
+      ]
+    },
+    {
+      "id": "radashi",
+      "ref": "3abe94b3660ae28caf9b7bf859a541b2fecea373",
+      "implementationFiles": 167,
+      "ambient": [],
+      "markers": 29,
+      "contracts": 3,
+      "config": "bcc8a015c1e76d04e2ae18588eb10875d958c3bb43b1fb316cf3f5d2c81130e8",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 167,
+          "declarations": 167,
+          "digest": "f83ea9da7b974cd79275935a64beaef03829539c187f7d2ba634893e24531a9a"
+        },
+        {
+          "version": "7.1.2",
+          "js": 167,
+          "declarations": 167,
+          "digest": "a4a60fb6aad48e7c5112bd2a66ac30a6257965379bcd41a59dd073bfb4be812a"
+        }
+      ]
+    },
+    {
+      "id": "reselect",
+      "ref": "0b05892b9f4ff2433271fce4dd898871b878de68",
+      "implementationFiles": 13,
+      "ambient": [],
+      "markers": 5,
+      "contracts": 1,
+      "config": "058afcfa52375f7ba3645544fecf986192e851418a54b607a0c706863dfe8c77",
+      "pairs": [
+        {
+          "version": "5.9.3",
+          "js": 13,
+          "declarations": 13,
+          "digest": "4b0e5d891d4754fd45975fea085b352a56a227bbfb7b80531923e27baa7afb22"
+        },
+        {
+          "version": "7.1.2",
+          "js": 13,
+          "declarations": 13,
+          "digest": "287d055cc49ef0444176d249ca8a5080d5dc905004959ac36326f39b113a947c"
+        }
+      ]
+    }
+  ]
+}

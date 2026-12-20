@@ -33,7 +33,13 @@ export const extendedDefinitions = [
   "(declare-datatypes () ((JS (VNum (getNum Float64)) (VBool (getBool Bool)) (VStr (getStr Units)) (VBig (getBig Int)) VNull VUndef (VObj (getObj Int)) (VArr (getArr Int)) (VFn (getFn Int)) (VSym (getSym Int)))))",
   "(define-fun validLength ((s Units)) Bool (<= (seq.len s) 9007199254740991))",
 ];
-export const units = (s: string) => {
+export const lengthDefinitions = [
+  "(define-sort Units () Int)",
+  extendedDefinitions[1],
+  "(define-fun validLength ((s Units)) Bool (and (<= 0 s) (<= s 9007199254740991)))",
+];
+export const units = (s: string, byLength = false) => {
+  if (byLength) return String(s.length);
   requireThat(s.length <= 8192, "String literal is too long for a proof");
   const cells = Array.from(
     { length: s.length },
@@ -42,12 +48,12 @@ export const units = (s: string) => {
   if (!cells.length) return "(as seq.empty Units)";
   return cells.length === 1 ? cells[0] : "(seq.++ " + cells.join(" ") + ")";
 };
-function presence(sort: Kind | "unknown", x: string): string {
+function presence(sort: Kind | "unknown", x: string, byLength: boolean): string {
   switch (sort) {
     case "number":
       return `(not (or (fp.isNaN ${x}) (fp.isZero ${x})))`;
     case "string":
-      return `(> (seq.len ${x}) 0)`;
+      return byLength ? `(> ${x} 0)` : `(> (seq.len ${x}) 0)`;
     case "bigint":
       return `(distinct ${x} 0)`;
     case "boolean":
@@ -56,16 +62,18 @@ function presence(sort: Kind | "unknown", x: string): string {
     case "undefined":
       return "false";
     case "unknown":
-      return "(or " + kinds.map((k) => `(and ${is(k, x)} ${presence(k, project(k, x))})`).join(" ") + ")";
+      return (
+        "(or " + kinds.map((k) => `(and ${is(k, x)} ${presence(k, project(k, x), byLength)})`).join(" ") + ")"
+      );
     default:
       return "true";
   }
 }
-function typeString(s: Kind | "unknown", x: string): string {
-  if (s !== "unknown") return units(s === "null" || s === "array" ? "object" : s);
+function typeString(s: Kind | "unknown", x: string, byLength: boolean): string {
+  if (s !== "unknown") return units(s === "null" || s === "array" ? "object" : s, byLength);
   return kinds.reduceRight(
-    (other, k) => `(ite ${is(k, x)} ${typeString(k, x)} ${other})`,
-    units("undefined"),
+    (other, k) => `(ite ${is(k, x)} ${typeString(k, x, byLength)} ${other})`,
+    units("undefined", byLength),
   );
 }
 export const integerLiteral = (n: string) => (n.startsWith("-") ? "(- " + n.slice(1) + ")" : n);
@@ -80,10 +88,10 @@ export function equalTerm(sort: Sort, a: string, b: string, same: boolean) {
     return `(ite (and ${is("number", a)} ${is("number", b)}) (fp.eq (getNum ${a}) (getNum ${b})) (= ${a} ${b}))`;
   return `(= ${a} ${b})`;
 }
-export function valueTerm(e: Expr, a: string, b: string): string {
+export function valueTerm(e: Expr, a: string, b: string, byLength = false): string {
   switch (e.op) {
     case "string":
-      return units(e.text!);
+      return units(e.text!, byLength);
     case "bigint":
       return integerLiteral(e.text!);
     case "undefined":
@@ -101,21 +109,21 @@ export function valueTerm(e: Expr, a: string, b: string): string {
       requireThat(e.sort !== "unknown", "Unbox needs a target");
       return project(e.sort, a);
     case "typeOf":
-      return typeString(e.args[0].sort, a);
+      return typeString(e.args[0].sort, a, byLength);
     case "truthy":
-      return presence(e.args[0].sort, a);
+      return presence(e.args[0].sort, a, byLength);
     case "length":
-      return `((_ to_fp_unsigned 11 53) RNE ((_ int_to_bv 53) (seq.len ${a})))`;
+      return `((_ to_fp_unsigned 11 53) RNE ((_ int_to_bv 53) ${byLength ? a : "(seq.len " + a + ")"}))`;
     case "concat":
-      return `(seq.++ ${a} ${b})`;
+      return byLength ? `(+ ${a} ${b})` : `(seq.++ ${a} ${b})`;
     case "validLength":
       return `(validLength ${a})`;
     case "startsWith":
-      return `(seq.prefixof ${b} ${a})`;
+      return byLength ? `(<= ${b} ${a})` : `(seq.prefixof ${b} ${a})`;
     case "endsWith":
-      return `(seq.suffixof ${b} ${a})`;
+      return byLength ? `(<= ${b} ${a})` : `(seq.suffixof ${b} ${a})`;
     case "includes":
-      return `(seq.contains ${a} ${b})`;
+      return byLength ? `(<= ${b} ${a})` : `(seq.contains ${a} ${b})`;
     case "charAt":
       return `(seq.at ${a} ${e.value})`;
     case "slice":

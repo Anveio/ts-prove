@@ -1,0 +1,4721 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "totals": {
+    "bodies": 241944,
+    "noExplicit": 130166,
+    "predicate": {
+      "total": 2959,
+      "blocked": 2486,
+      "unsupported": 285,
+      "verified": 146,
+      "refuted": 42,
+      "empty": 0,
+      "inconclusive": 0,
+      "replayed": 42,
+      "abstract": 0
+    },
+    "return": {
+      "total": 108819,
+      "blocked": 106260,
+      "unsupported": 1249,
+      "verified": 1253,
+      "refuted": 57,
+      "empty": 0,
+      "inconclusive": 0,
+      "replayed": 37,
+      "abstract": 12
+    }
+  },
+  "results": [
+    {
+      "id": "vscode",
+      "bodies": 189489,
+      "noExplicit": 97497,
+      "predicate": {
+        "total": 1700,
+        "blocked": 1337,
+        "unsupported": 241,
+        "verified": 91,
+        "refuted": 31,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 31,
+        "abstract": 0
+      },
+      "return": {
+        "total": 90292,
+        "blocked": 88128,
+        "unsupported": 1072,
+        "verified": 1046,
+        "refuted": 46,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 32,
+        "abstract": 6
+      },
+      "digest": "30920eea4a58f029ce423c2d57e1bc062e61ed828d4ac505268e250cf14d9b29"
+    },
+    {
+      "id": "typescript",
+      "bodies": 11076,
+      "noExplicit": 6058,
+      "predicate": {
+        "total": 578,
+        "blocked": 571,
+        "unsupported": 4,
+        "verified": 3,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 4440,
+        "blocked": 4413,
+        "unsupported": 17,
+        "verified": 9,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 1
+      },
+      "digest": "5f730b10cf962a190165a6aea8927bf0bd3f1fcb7fb259e642e45f3004a77cdb"
+    },
+    {
+      "id": "next",
+      "bodies": 11777,
+      "noExplicit": 7834,
+      "predicate": {
+        "total": 116,
+        "blocked": 96,
+        "unsupported": 10,
+        "verified": 8,
+        "refuted": 2,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 2,
+        "abstract": 0
+      },
+      "return": {
+        "total": 3827,
+        "blocked": 3726,
+        "unsupported": 51,
+        "verified": 47,
+        "refuted": 3,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 3
+      },
+      "digest": "e0c009c37e502a122222a642b43c85aa1085f82f19fbd23b873a79e94ecb5a7f"
+    },
+    {
+      "id": "angular",
+      "bodies": 2858,
+      "noExplicit": 905,
+      "predicate": {
+        "total": 73,
+        "blocked": 70,
+        "unsupported": 2,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 1880,
+        "blocked": 1858,
+        "unsupported": 10,
+        "verified": 12,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "85659b7cca441666e7b37c033e687dc2e4336d70ebdefaf037cb2551bc00360b"
+    },
+    {
+      "id": "vue",
+      "bodies": 1038,
+      "noExplicit": 661,
+      "predicate": {
+        "total": 6,
+        "blocked": 5,
+        "unsupported": 0,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 371,
+        "blocked": 367,
+        "unsupported": 3,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "baf80b83d1b8d90e5f2f3ba8ef8a5623539372c3dde9715cbe44fe3768d0b5e5"
+    },
+    {
+      "id": "hono",
+      "bodies": 1162,
+      "noExplicit": 655,
+      "predicate": {
+        "total": 10,
+        "blocked": 10,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 497,
+        "blocked": 487,
+        "unsupported": 7,
+        "verified": 3,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "4a4f30ac4377bc13151180de3424d92aa9c06cef356d8ee0baa0793758ddc96a"
+    },
+    {
+      "id": "zod",
+      "bodies": 1028,
+      "noExplicit": 578,
+      "predicate": {
+        "total": 5,
+        "blocked": 1,
+        "unsupported": 2,
+        "verified": 1,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 1,
+        "abstract": 0
+      },
+      "return": {
+        "total": 445,
+        "blocked": 439,
+        "unsupported": 3,
+        "verified": 3,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "d5ab0fd1f937179583a9a006bb89852d2eef07b045f6bb6a22cb8f077ed0fa95"
+    },
+    {
+      "id": "date",
+      "bodies": 1232,
+      "noExplicit": 669,
+      "predicate": {
+        "total": 5,
+        "blocked": 5,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 558,
+        "blocked": 529,
+        "unsupported": 1,
+        "verified": 27,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 1
+      },
+      "digest": "485f2287b26fac021b8cbffe7e96dacc703c6f59534e9b415ec581b3bd46a944"
+    },
+    {
+      "id": "ky",
+      "bodies": 178,
+      "noExplicit": 69,
+      "predicate": {
+        "total": 17,
+        "blocked": 14,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 3,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 3,
+        "abstract": 0
+      },
+      "return": {
+        "total": 92,
+        "blocked": 90,
+        "unsupported": 0,
+        "verified": 2,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "773ed9d6454539ea1fff1bae97048e201cf504d926d60218f992551ea69723fd"
+    },
+    {
+      "id": "three",
+      "bodies": 6265,
+      "noExplicit": 6265,
+      "predicate": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "pixi",
+      "bodies": 3811,
+      "noExplicit": 1537,
+      "predicate": {
+        "total": 17,
+        "blocked": 16,
+        "unsupported": 0,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 2257,
+        "blocked": 2195,
+        "unsupported": 20,
+        "verified": 41,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 1,
+        "abstract": 0
+      },
+      "digest": "c55ca639f8b8e3b16b37a5dff1cd3373d0ce8564fac8a0fdb150de423fa2170c"
+    },
+    {
+      "id": "query",
+      "bodies": 438,
+      "noExplicit": 222,
+      "predicate": {
+        "total": 5,
+        "blocked": 4,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 1,
+        "abstract": 0
+      },
+      "return": {
+        "total": 211,
+        "blocked": 207,
+        "unsupported": 4,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "c3956b729e55c00dd943779b40022d6f816cd8cd83b20962d1cf1aacb574e3d7"
+    },
+    {
+      "id": "immer",
+      "bodies": 190,
+      "noExplicit": 122,
+      "predicate": {
+        "total": 8,
+        "blocked": 6,
+        "unsupported": 1,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 60,
+        "blocked": 57,
+        "unsupported": 2,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "6b1fc3f9ced5dbc5e7adf8ec73d5a42c70ee6758e7727e86b3c5ebe4c4e6fdd7"
+    },
+    {
+      "id": "redux",
+      "bodies": 46,
+      "noExplicit": 36,
+      "predicate": {
+        "total": 2,
+        "blocked": 2,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 8,
+        "blocked": 8,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "zustand",
+      "bodies": 120,
+      "noExplicit": 98,
+      "predicate": {
+        "total": 5,
+        "blocked": 5,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 17,
+        "blocked": 15,
+        "unsupported": 2,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "36fba3bbbcb663f3dc210a2cabd2e31eff91216fbd348524d6e24cdbd76d7b26"
+    },
+    {
+      "id": "pattern",
+      "bodies": 184,
+      "noExplicit": 121,
+      "predicate": {
+        "total": 13,
+        "blocked": 5,
+        "unsupported": 2,
+        "verified": 6,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 50,
+        "blocked": 50,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "57ba49302917f58bff5ac7193f2c111c0aff3cd8043f397b07678ffebf10185b"
+    },
+    {
+      "id": "toolkit",
+      "bodies": 1225,
+      "noExplicit": 293,
+      "predicate": {
+        "total": 54,
+        "blocked": 36,
+        "unsupported": 5,
+        "verified": 11,
+        "refuted": 2,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 2,
+        "abstract": 0
+      },
+      "return": {
+        "total": 878,
+        "blocked": 849,
+        "unsupported": 7,
+        "verified": 20,
+        "refuted": 2,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 2,
+        "abstract": 0
+      },
+      "digest": "63ef6ea4027d8dace2a5fa29ab0c4bb783a0acf5a890592fc01fb4eda1dab51f"
+    },
+    {
+      "id": "remotion",
+      "bodies": 1816,
+      "noExplicit": 1442,
+      "predicate": {
+        "total": 9,
+        "blocked": 7,
+        "unsupported": 0,
+        "verified": 2,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 365,
+        "blocked": 331,
+        "unsupported": 13,
+        "verified": 20,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 1,
+        "abstract": 0
+      },
+      "digest": "edada33d1affe8dd29ec38bcdb62f71e1d463ce1e2f28c539112a691e5dd1265"
+    },
+    {
+      "id": "rxjs",
+      "bodies": 717,
+      "noExplicit": 504,
+      "predicate": {
+        "total": 3,
+        "blocked": 2,
+        "unsupported": 1,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 210,
+        "blocked": 204,
+        "unsupported": 5,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "3e10301f92576411949fbae9c76e3daeb241e0676c8fbf94005a285caed6ef8f"
+    },
+    {
+      "id": "vite",
+      "bodies": 2650,
+      "noExplicit": 1627,
+      "predicate": {
+        "total": 22,
+        "blocked": 21,
+        "unsupported": 1,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 1001,
+        "blocked": 989,
+        "unsupported": 10,
+        "verified": 2,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "cf8dd0c43ead39653dd0dc434409744ce149a7f14cd3c65367901f4630df958d"
+    },
+    {
+      "id": "nest",
+      "bodies": 2202,
+      "noExplicit": 1375,
+      "predicate": {
+        "total": 51,
+        "blocked": 44,
+        "unsupported": 1,
+        "verified": 5,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 1,
+        "abstract": 0
+      },
+      "return": {
+        "total": 776,
+        "blocked": 766,
+        "unsupported": 6,
+        "verified": 3,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 1
+      },
+      "digest": "d7efd9983be7d50da3c0fead198926948095badee6045d0ba1fdd969354e9bcd"
+    },
+    {
+      "id": "trpc",
+      "bodies": 590,
+      "noExplicit": 450,
+      "predicate": {
+        "total": 22,
+        "blocked": 16,
+        "unsupported": 6,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 118,
+        "blocked": 113,
+        "unsupported": 5,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "648d027410c575e568ee8021cb6d9e3b5e7bdef0465415cd1384052a2a33b3f6"
+    },
+    {
+      "id": "is",
+      "bodies": 229,
+      "noExplicit": 16,
+      "predicate": {
+        "total": 183,
+        "blocked": 175,
+        "unsupported": 2,
+        "verified": 5,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 1,
+        "abstract": 0
+      },
+      "return": {
+        "total": 30,
+        "blocked": 25,
+        "unsupported": 0,
+        "verified": 5,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "c4583c7c822c8e03da00a9e7c386566cdef7ab727a38fe86cf219b4a8f390f0d"
+    },
+    {
+      "id": "pqueue",
+      "bodies": 99,
+      "noExplicit": 36,
+      "predicate": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 63,
+        "blocked": 61,
+        "unsupported": 2,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "47505d4923e9938f76c95e8b9b8caad0520ecded612a478411401e5282f0a247"
+    },
+    {
+      "id": "math",
+      "bodies": 140,
+      "noExplicit": 140,
+      "predicate": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "radashi",
+      "bodies": 340,
+      "noExplicit": 160,
+      "predicate": {
+        "total": 27,
+        "blocked": 18,
+        "unsupported": 2,
+        "verified": 7,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 153,
+        "blocked": 146,
+        "unsupported": 2,
+        "verified": 4,
+        "refuted": 1,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 1,
+        "abstract": 0
+      },
+      "digest": "d1a27ac8121e7a10d902b8ff14846044981122bf9c7dfc7a832e2c7adb3e9b49"
+    },
+    {
+      "id": "floating",
+      "bodies": 100,
+      "noExplicit": 51,
+      "predicate": {
+        "total": 4,
+        "blocked": 4,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 45,
+        "blocked": 43,
+        "unsupported": 2,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "beeb43d9bfe0cf533448d0c6b7cae0bed1f8ccb9a40bf2db59a9b59af1707d3c"
+    },
+    {
+      "id": "reactspring",
+      "bodies": 154,
+      "noExplicit": 141,
+      "predicate": {
+        "total": 6,
+        "blocked": 3,
+        "unsupported": 0,
+        "verified": 3,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 7,
+        "blocked": 6,
+        "unsupported": 1,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "6633bde6c53df1cf13aaf67d711b942e0c0feaa5c924e8895836cdbb2a7f4fcc"
+    },
+    {
+      "id": "reselect",
+      "bodies": 45,
+      "noExplicit": 38,
+      "predicate": {
+        "total": 4,
+        "blocked": 3,
+        "unsupported": 1,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 3,
+        "blocked": 2,
+        "unsupported": 1,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "43d7162213609fb2021542347404d5253db1e5800a22f8856b9eaacfb697d7f7"
+    },
+    {
+      "id": "lit",
+      "bodies": 294,
+      "noExplicit": 224,
+      "predicate": {
+        "total": 7,
+        "blocked": 7,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 63,
+        "blocked": 59,
+        "unsupported": 3,
+        "verified": 1,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "9641f28a5eb5376329797d70ab16e11973322e386f36c238287abdf13dbda70e"
+    },
+    {
+      "id": "effector",
+      "bodies": 279,
+      "noExplicit": 238,
+      "predicate": {
+        "total": 7,
+        "blocked": 3,
+        "unsupported": 4,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 34,
+        "blocked": 34,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "74304b6b49de04536fac363cd8e779f90eadc2cb0a09cb8dea36f9a39131fe16"
+    },
+    {
+      "id": "tslib",
+      "bodies": 85,
+      "noExplicit": 85,
+      "predicate": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "ts2014",
+      "bodies": 87,
+      "noExplicit": 19,
+      "predicate": {
+        "total": 0,
+        "blocked": 0,
+        "unsupported": 0,
+        "verified": 0,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "return": {
+        "total": 68,
+        "blocked": 63,
+        "unsupported": 0,
+        "verified": 5,
+        "refuted": 0,
+        "empty": 0,
+        "inconclusive": 0,
+        "replayed": 0,
+        "abstract": 0
+      },
+      "digest": "36d2491ee954235b2aa491caa21cb309fdb1be81017d145e7bc454d9a64b9f01"
+    }
+  ],
+  "issues": [
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/jsonFormatter.ts#L218",
+      "file": "src/vs/base/common/jsonFormatter.ts",
+      "line": 218,
+      "column": 1,
+      "name": "repeat",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c88727784758245a83d6eaf13f217172bf592d4cd6d10ce42d8d58d82a39ada9"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "03186720db3134d6cf313db61d863814d573882b407108fc1a3ed2ef8b45d9c9",
+          "model": {
+            "s": "\"\"",
+            "count": "42"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/jsonSchema.ts#L264",
+      "file": "src/vs/base/common/jsonSchema.ts",
+      "line": 264,
+      "column": 1,
+      "name": "isObject",
+      "kind": "predicate",
+      "annotation": "thing is object",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (((thing !== null && typeof thing === 'object') || typeof thing === 'function'))",
+        "whenFalse": "!!result || !(((thing !== null && typeof thing === 'object') || typeof thing === 'function'))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "39ff1cc0594c1662e005f444b4a66142e761551d54809fbc7cecba9c1d38ffb5"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "cd70c492078726a1f1396fb8ba2b2945eeeb7a1a251a71c4774ffb0fc11b4378"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "a4aa20496bfc55bd224d0554e149fec456026324b3dc51efc169b3baa53ca7bb"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "458cc1b7ad44a5b33aa976d74b6850006fcbe686c0574347dd82d9e4278598a9",
+          "model": {
+            "thing": "<function 2>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/observableInternal/logging/consoleObservableLogger.ts#L379",
+      "file": "src/vs/base/common/observableInternal/logging/consoleObservableLogger.ts",
+      "line": 379,
+      "column": 1,
+      "name": "repeat",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "333b6a44852e63fcac879e521653b17d942c624a559eebe12b528d6379272372"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "2e4a892476c6246e5485ef3ee7e2bd93e99218512620fea035acf92f688a0f38",
+          "model": {
+            "str": "\"\"",
+            "count": "42"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/observableInternal/logging/consoleObservableLogger.ts#L387",
+      "file": "src/vs/base/common/observableInternal/logging/consoleObservableLogger.ts",
+      "line": 387,
+      "column": 1,
+      "name": "padStr",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "21ec52df45125b8c3d7cc58aff778d96e94446ebe2607cffc9189cb299bd4d9b"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "94cfaaf7082236697a1a7051d269f548a2a0c18f07422ff7bf2aeeb8b10c4e5b",
+          "model": {
+            "str": "\"\"",
+            "length": "42"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/browser/config/editorConfiguration.ts#L236",
+      "file": "src/vs/editor/browser/config/editorConfiguration.ts",
+      "line": 236,
+      "column": 1,
+      "name": "digitCount",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "53a171ca5f177c95b592302b5354eb34706dc1976c4e2493180d457b8969115c"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "060ea5c488fb1120ed95560acc264e6c24231b4af8da64e4d1fa338f9d799d7e",
+          "model": {
+            "n": "-1"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/byokModelSource.ts#L319",
+      "file": "src/vs/platform/agentHost/common/byokModelSource.ts",
+      "line": 319,
+      "column": 1,
+      "name": "isString",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e6304ff8982a0555995b425f8ff3827ee1935481cd5043d4ee6106208adc6630"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fb20b4d7ae56229b2098386926f3cf693578cf0731bb320f0fe58969b4eae8a0"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "ab4ca828a5009553a862e6535fbdb79b31738402b27609161a82cee981f42695"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "f3b6e5fbde345fca8dc6f8df24d592715686ce653a45a0b69ea0a9ae9a4b9ef8",
+          "model": {
+            "value": "<utf16 120 x 257>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/byokModelSource.ts#L327",
+      "file": "src/vs/platform/agentHost/common/byokModelSource.ts",
+      "line": 327,
+      "column": 1,
+      "name": "isTokenCount",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ab0053de9609e0e9c29b534df3dc92bb0bb9bfa3217793e7de394e895875bade"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "7eb753b256377e7869201cd649687a527d6ffc1d3a71c236099d8a0c5af474ac"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "3d9b55de3064c057678a517b3b2554d17ae1132d7d424bd4f0f7781f81ba4642"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e42c0cce539f7b7dd79c86a6679aead4a84fec360551e01b8dd9482873986853",
+          "model": {
+            "value": "285323401627136.06",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/computerUse.ts#L215",
+      "file": "src/vs/platform/agentHost/common/computerUse.ts",
+      "line": 215,
+      "column": 1,
+      "name": "isBoundedId",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e6304ff8982a0555995b425f8ff3827ee1935481cd5043d4ee6106208adc6630"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fb20b4d7ae56229b2098386926f3cf693578cf0731bb320f0fe58969b4eae8a0"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "ab4ca828a5009553a862e6535fbdb79b31738402b27609161a82cee981f42695"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "f3b6e5fbde345fca8dc6f8df24d592715686ce653a45a0b69ea0a9ae9a4b9ef8",
+          "model": {
+            "value": "<utf16 120 x 257>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/connectionTelemetry.ts#L61",
+      "file": "src/vs/platform/agentHost/common/connectionTelemetry.ts",
+      "line": 61,
+      "column": 1,
+      "name": "isHttpStatus",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ad7bf91bfb9d7616ac86908359d2c1c16fc837f8c2e30f7889a62daa036add8a"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "556d9b2ca62f4fbe474ce2105bffb0a7a0acb704671c24c3b7666f6ad631f60e"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c9c5ab2243fed9b346d7a6f1edef2ebe29c6a2e957a80c730508e44e630f8e9a"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "8a87b869ecc018ffdc4729e8acc1b3cb58273c590c06f7de463af4d4b9482b08",
+          "model": {
+            "value": "1688849927373440",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/localModel.ts#L373",
+      "file": "src/vs/platform/agentHost/common/localModel.ts",
+      "line": 373,
+      "column": 1,
+      "name": "isBoundedId",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e6304ff8982a0555995b425f8ff3827ee1935481cd5043d4ee6106208adc6630"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fb20b4d7ae56229b2098386926f3cf693578cf0731bb320f0fe58969b4eae8a0"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "ab4ca828a5009553a862e6535fbdb79b31738402b27609161a82cee981f42695"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "f3b6e5fbde345fca8dc6f8df24d592715686ce653a45a0b69ea0a9ae9a4b9ef8",
+          "model": {
+            "value": "<utf16 120 x 257>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/meta/vscode/agentBaseBranchOperationMeta.ts#L89",
+      "file": "src/vs/platform/agentHost/common/meta/vscode/agentBaseBranchOperationMeta.ts",
+      "line": 89,
+      "column": 1,
+      "name": "isRef",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "98d91590fed2b8fa16e9e1ce8e1b598fd1137b69e30bc6e59b25dc980124c984"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "816ea874d7b802d40bd952f03ec10488b61f930d95c6bfb5f80f562e7de6aa4a"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "73f9c071a860ffcff77de807b389440f070d958ef775743ea73089f6a28dd3d1"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "bc9795ae601ce00e5360f446ba5c500500c7aa6a5171153538ad04ef94a0bd16",
+          "model": {
+            "value": "\"\"",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/meta/vscode/agentHostResources.ts#L63",
+      "file": "src/vs/platform/agentHost/common/meta/vscode/agentHostResources.ts",
+      "line": 63,
+      "column": 1,
+      "name": "isPositiveSafeInteger",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ab0053de9609e0e9c29b534df3dc92bb0bb9bfa3217793e7de394e895875bade"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "7eb753b256377e7869201cd649687a527d6ffc1d3a71c236099d8a0c5af474ac"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "3d9b55de3064c057678a517b3b2554d17ae1132d7d424bd4f0f7781f81ba4642"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e42c0cce539f7b7dd79c86a6679aead4a84fec360551e01b8dd9482873986853",
+          "model": {
+            "value": "285323401627136.06",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/meta/vscode/agentUsageMeta.ts#L11",
+      "file": "src/vs/platform/agentHost/common/meta/vscode/agentUsageMeta.ts",
+      "line": 11,
+      "column": 1,
+      "name": "isTokenCount",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "411163a22dd2638848e30d4edd385fa322526e4f3d113f188b89d3babdd00b5b"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fb8fed2f51ff19c8430c6dd9f90127fa0a0b53bc3115e2688a4540e68bffea4d"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "66b3238c2c93d74e1c037652961736f7a652443a0b2c89e921df3b660bbabb29"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "db81ec00ee84bdba3452430b5e2eb637972ab4d2d19f4ad2c7145a315fdd998f",
+          "model": {
+            "value": "1.668805393880401e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/meta/vscode/testingAttachments.ts#L93",
+      "file": "src/vs/platform/agentHost/common/meta/vscode/testingAttachments.ts",
+      "line": 93,
+      "column": 1,
+      "name": "isFiniteNumber",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0e7107d3ce270633a47641c50d805f9c596a90f4609c3adc068316e6147dc718"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "a567d9bb711ebacae9ca4ae802b758601c63f6b9279d5c4ab7617ffe4ad37f21"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fbd2694105dbba25856c687d4ff60bf385df72a88754d76a7a301d1a0d6ff6fc"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "49b534ee94b7d20ee106bbdfcc2c2968d965c54fb6b045a7685b86358d6b21c9",
+          "model": {
+            "value": "Infinity",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/sandboxProfiles.ts#L63",
+      "file": "src/vs/platform/agentHost/common/sandboxProfiles.ts",
+      "line": 63,
+      "column": 1,
+      "name": "assignmentKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c78939f68a8098f3164341aae6e57a77891e10dd696bd7e87e920b472eef3c66"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9dd5ac826cac7e81622b53959a8bc799dd5dc448c8b38cadab06b3c3dc25cee1",
+          "model": {
+            "address": "<utf16 120 x 9007199254740959>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/sessionDbUri.ts#L87",
+      "file": "src/vs/platform/agentHost/common/sessionDbUri.ts",
+      "line": 87,
+      "column": 1,
+      "name": "isNonEmptyString",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "98d91590fed2b8fa16e9e1ce8e1b598fd1137b69e30bc6e59b25dc980124c984"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "816ea874d7b802d40bd952f03ec10488b61f930d95c6bfb5f80f562e7de6aa4a"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "73f9c071a860ffcff77de807b389440f070d958ef775743ea73089f6a28dd3d1"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "bc9795ae601ce00e5360f446ba5c500500c7aa6a5171153538ad04ef94a0bd16",
+          "model": {
+            "value": "\"\"",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/taskEventReplay.ts#L89",
+      "file": "src/vs/platform/agentHost/common/taskEventReplay.ts",
+      "line": 89,
+      "column": 1,
+      "name": "requireNonNegativeInteger",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6f25200d2a34be1949f9a385383bbec1e8f5e0fcc50ba8fe04f1c1a058d2675b"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "83941f911b5de666e91691cea27214c70a4927bd9068e30bd5821792095d76c1",
+          "model": {
+            "value": "<object 2>",
+            "field": "\"\"",
+            "eventIndex": "NaN"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostCatalogReconciliationService.ts#L963",
+      "file": "src/vs/platform/agentHost/node/agentHostCatalogReconciliationService.ts",
+      "line": 963,
+      "column": 2,
+      "name": "_positiveInteger",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c165f0b517dfadd7cad64a078c64e78bc3dd32c3f157868a4c9342575a157437"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "c9b14e341f761f4a91450460bad246b062baf72b0c4764722580f2531917bd92",
+          "model": {
+            "value": "0",
+            "fallback": "NaN",
+            "name": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostCatalogReconciliationService.ts#L973",
+      "file": "src/vs/platform/agentHost/node/agentHostCatalogReconciliationService.ts",
+      "line": 973,
+      "column": 2,
+      "name": "_nonNegativeInteger",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "58fef20a10417b6fa3e61e9164b14af9efa044fa31378b2f9dabfdd3cb99c5d2"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "17b9aeb0a0b98395e33eb6e7b3d28e7bc3f19070e2a0ce57acdc2d6560f4d02a",
+          "model": {
+            "value": "-282024732524672",
+            "fallback": "NaN",
+            "name": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostSessionStateDatabase.ts#L465",
+      "file": "src/vs/platform/agentHost/node/agentHostSessionStateDatabase.ts",
+      "line": 465,
+      "column": 1,
+      "name": "nextRevision",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c5726db4a0c4a538370fd62b4de1d3f2097794a120649742e6208f481a03cc20"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "bb6de351d50a3f1f4ec09a8d753373b927b60d9438297da73dbabd5cfbbfa66e",
+          "model": {
+            "value": "-0.9846620559692383"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostSessionStateDatabase.ts#L494",
+      "file": "src/vs/platform/agentHost/node/agentHostSessionStateDatabase.ts",
+      "line": 494,
+      "column": 1,
+      "name": "optionalString",
+      "kind": "return",
+      "annotation": "string | undefined",
+      "status": "refuted",
+      "claims": {
+        "result": "(typeof result === 'string' || typeof result === 'undefined')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0e15d243ce06a6c80313ced3a3bbd0cec43cd2e0af4b1fa4f3ea0a4a8c7de200"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "8c96c96ebb58391d52cf4a82c90ba93e4e1a8c088fe017459eb171ecb9297c3a",
+          "model": {
+            "value": "<object 2>",
+            "result": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/codex/codexSavedHistoryStore.ts#L400",
+      "file": "src/vs/platform/agentHost/node/codex/codexSavedHistoryStore.ts",
+      "line": 400,
+      "column": 1,
+      "name": "isOffset",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "411163a22dd2638848e30d4edd385fa322526e4f3d113f188b89d3babdd00b5b"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fb8fed2f51ff19c8430c6dd9f90127fa0a0b53bc3115e2688a4540e68bffea4d"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "66b3238c2c93d74e1c037652961736f7a652443a0b2c89e921df3b660bbabb29"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "db81ec00ee84bdba3452430b5e2eb637972ab4d2d19f4ad2c7145a315fdd998f",
+          "model": {
+            "value": "1.668805393880401e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/byokResponsesTranslation.ts#L94",
+      "file": "src/vs/platform/agentHost/node/copilot/byokResponsesTranslation.ts",
+      "line": 94,
+      "column": 1,
+      "name": "toBridgeRole",
+      "kind": "return",
+      "annotation": "'system' | 'developer' | 'user' | 'assistant'",
+      "status": "refuted",
+      "claims": {
+        "result": "(result === \"system\" || result === \"developer\" || result === \"user\" || result === \"assistant\")"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "219fe5a91d4619a1e20691c3e16a3001877542507ef9004a8aea24c153f06920"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "bbe6bdeb7a11e74611405bdf0d2c9d71866de2a23b0f9584d94605717c479e09",
+          "model": {
+            "role": "\"\\u0000\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/byokResponsesTranslation.ts#L173",
+      "file": "src/vs/platform/agentHost/node/copilot/byokResponsesTranslation.ts",
+      "line": 173,
+      "column": 1,
+      "name": "requiredString",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "775b670ad0282f31219ef4b0bc1e34c0b8d6317c3001121e7bec10f6eb186a0a"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "74a6029a6ed0b23b673dc5df40b3392540bb5f2d25ed7b6bff7d6689dbf800de",
+          "model": {
+            "value": "undefined",
+            "path": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/localModelBridge/shim/modelCatalog.ts#L781",
+      "file": "src/vs/platform/agentHost/node/copilot/localModelBridge/shim/modelCatalog.ts",
+      "line": 781,
+      "column": 1,
+      "name": "isPositiveSafeInteger",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ab0053de9609e0e9c29b534df3dc92bb0bb9bfa3217793e7de394e895875bade"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "7eb753b256377e7869201cd649687a527d6ffc1d3a71c236099d8a0c5af474ac"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "3d9b55de3064c057678a517b3b2554d17ae1132d7d424bd4f0f7781f81ba4642"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e42c0cce539f7b7dd79c86a6679aead4a84fec360551e01b8dd9482873986853",
+          "model": {
+            "value": "285323401627136.06",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/localModelBridge/shim/requestRouter.ts#L33",
+      "file": "src/vs/platform/agentHost/node/copilot/localModelBridge/shim/requestRouter.ts",
+      "line": 33,
+      "column": 1,
+      "name": "isPositiveNumber",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "85fee4897a04e74cf5780d0f1c2cc1b3612313a8f068d119696d11bf20dd7f93"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "2c0ca59e6f2b3e6c1ae6a175eb56e7f3655933f2b871b300b81a0bf7b5f278ed"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6e98e6cf91c83799249d89ff78738f7088707af235b410836061900d0ab9ee95"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e34aadfc8a40dcabcce2fc62a58e881d492a4266ae66d02388ca437a4bac1239",
+          "model": {
+            "value": "NaN",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/localModelBridge/shim/requestRouter.ts#L818",
+      "file": "src/vs/platform/agentHost/node/copilot/localModelBridge/shim/requestRouter.ts",
+      "line": 818,
+      "column": 1,
+      "name": "isTokenCount",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "30db677ffe27f688f55ea8285467edc18a339a17126fff0cfe6d073e6f510bf2"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6d11aba8cbd817bd51b7024e62c642f169a1f2f771390c739d4e80ec0a0f7d7c"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c1390626632425378c97cbf51e7fa51982af3ae2de746dce8e4395480cecb33b"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e6abadb51448b483b7f7f3ce63bcda1165a0e2cad6f1cd4d3a98c126a5818f23",
+          "model": {
+            "value": "-4.450148247513351e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/localModelBridge/shim/serverSupervisor.ts#L176",
+      "file": "src/vs/platform/agentHost/node/copilot/localModelBridge/shim/serverSupervisor.ts",
+      "line": 176,
+      "column": 1,
+      "name": "isFiniteNumber",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0e7107d3ce270633a47641c50d805f9c596a90f4609c3adc068316e6147dc718"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "a567d9bb711ebacae9ca4ae802b758601c63f6b9279d5c4ab7617ffe4ad37f21"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fbd2694105dbba25856c687d4ff60bf385df72a88754d76a7a301d1a0d6ff6fc"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "49b534ee94b7d20ee106bbdfcc2c2968d965c54fb6b045a7685b86358d6b21c9",
+          "model": {
+            "value": "Infinity",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/localModelBridge/shim/serverSupervisor.ts#L1093",
+      "file": "src/vs/platform/agentHost/node/copilot/localModelBridge/shim/serverSupervisor.ts",
+      "line": 1093,
+      "column": 21,
+      "name": "positive",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ab0053de9609e0e9c29b534df3dc92bb0bb9bfa3217793e7de394e895875bade"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "7eb753b256377e7869201cd649687a527d6ffc1d3a71c236099d8a0c5af474ac"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "3d9b55de3064c057678a517b3b2554d17ae1132d7d424bd4f0f7781f81ba4642"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e42c0cce539f7b7dd79c86a6679aead4a84fec360551e01b8dd9482873986853",
+          "model": {
+            "value": "285323401627136.06",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/missionControl/missionControlSessionMirror.ts#L142",
+      "file": "src/vs/platform/agentHost/node/missionControl/missionControlSessionMirror.ts",
+      "line": 142,
+      "column": 1,
+      "name": "isSequence",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "411163a22dd2638848e30d4edd385fa322526e4f3d113f188b89d3babdd00b5b"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fb8fed2f51ff19c8430c6dd9f90127fa0a0b53bc3115e2688a4540e68bffea4d"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "66b3238c2c93d74e1c037652961736f7a652443a0b2c89e921df3b660bbabb29"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "db81ec00ee84bdba3452430b5e2eb637972ab4d2d19f4ad2c7145a315fdd998f",
+          "model": {
+            "value": "1.668805393880401e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentEditAttributionService.ts#L1322",
+      "file": "src/vs/platform/agentHost/node/shared/agentEditAttributionService.ts",
+      "line": 1322,
+      "column": 1,
+      "name": "getRemainingReconciliationTime",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b9688a24861b96fef35063a6c8df8b5dc5c4e28710e8a5a51858eb725d74e7d5"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "408bc1d9ed06a7ffc2d5404b2f26f1a45be71f06b5a541e04313cd9072c7bf5e",
+          "model": {
+            "deadline": "-Infinity",
+            "now": "-833285002667069600"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts#L206",
+      "file": "src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts",
+      "line": 206,
+      "column": 1,
+      "name": "getRequiredString",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6a5322775c525759f6aa6e7dcd1a71d76c40bc2946f7a2ab94233291e5736d8c"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "1e14f9dfd9669190f8ab04bd8da75c57d27b97aeefb5ed3d479f512765977023",
+          "model": {
+            "value": "3.3156184e-316",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts#L213",
+      "file": "src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts",
+      "line": 213,
+      "column": 1,
+      "name": "getRequiredPositiveInteger",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "bf5ed12f97108663b9efc9f71cf8764d9121f7f04a6b9cc3907e2651dec9c584"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "b2f0ac020165144904b21141125eff9fe985b09064378cd483d73b26c99ecac7",
+          "model": {
+            "value": "<object 2>",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts#L251",
+      "file": "src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts",
+      "line": 251,
+      "column": 1,
+      "name": "getResolvedFlag",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "80160b6f0b44ff77d5a6d601dd1802fb918d6bfdcff8689e35a681feed48d853"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "e887f56fb65c2dd0bdedc612e7685c09028ce3ac53adbe314cbacd14bb10498c",
+          "model": {
+            "value": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts#L261",
+      "file": "src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts",
+      "line": 261,
+      "column": 1,
+      "name": "getIncludeResolvedFlag",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "7c89c579bae518b4caa16fc63e8999b7752e6d78d7d213a60bcca95db2a25e42"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "dd433ca7273bdbaea405fcc91964971cda256ce334e518d336955af1ad364604",
+          "model": {
+            "value": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentMergeServerTools.ts#L147",
+      "file": "src/vs/platform/agentHost/node/shared/agentMergeServerTools.ts",
+      "line": 147,
+      "column": 1,
+      "name": "boundedInteger",
+      "kind": "return",
+      "annotation": "number | undefined",
+      "status": "refuted",
+      "claims": {
+        "result": "(typeof result === 'number' || typeof result === 'undefined')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "286bcc805f19ec511da2a5e3de63cabbb69a1df3c4beb0f167df84a4e7d020e7"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4e9f37a332ec72f8d86013a1e1076b86b044d59b65da9376c35c3d2a01a5ae46",
+          "model": {
+            "value": "<object 2>",
+            "field": "\"\"",
+            "minimum": "1.8816214570115045e+78",
+            "maximum": "8.53743684425553e-286"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentMergeServerTools.ts#L372",
+      "file": "src/vs/platform/agentHost/node/shared/agentMergeServerTools.ts",
+      "line": 372,
+      "column": 1,
+      "name": "requiredBoolean",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b75502803d7a8ecb792394177ad872a2693d611fef976814d255d2b8c0afd89b"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "6164372d152e33917ee03d7b27e305e5e0cff0b8f065038ebc7284b001064aaf",
+          "model": {
+            "value": "<object 2>",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/sessionMoveTools.ts#L77",
+      "file": "src/vs/platform/agentHost/node/shared/sessionMoveTools.ts",
+      "line": 77,
+      "column": 1,
+      "name": "getOptionalString",
+      "kind": "return",
+      "annotation": "string | undefined",
+      "status": "refuted",
+      "claims": {
+        "result": "(typeof result === 'string' || typeof result === 'undefined')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a41d5e015aeb7663da8272822c85e5427a9462a9f10d79a64b9d64ffa6e7204a"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "6924948785d917f7f250ab448c770b9fbc26ad8361b8b82e7aafbc6f197e7e58",
+          "model": {
+            "value": "0",
+            "field": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/sessionServerTools.ts#L696",
+      "file": "src/vs/platform/agentHost/node/shared/sessionServerTools.ts",
+      "line": 696,
+      "column": 1,
+      "name": "getRequiredString",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6a5322775c525759f6aa6e7dcd1a71d76c40bc2946f7a2ab94233291e5736d8c"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "1e14f9dfd9669190f8ab04bd8da75c57d27b97aeefb5ed3d479f512765977023",
+          "model": {
+            "value": "3.3156184e-316",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/sessionServerTools.ts#L703",
+      "file": "src/vs/platform/agentHost/node/shared/sessionServerTools.ts",
+      "line": 703,
+      "column": 1,
+      "name": "getRequiredBoolean",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b75502803d7a8ecb792394177ad872a2693d611fef976814d255d2b8c0afd89b"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "6164372d152e33917ee03d7b27e305e5e0cff0b8f065038ebc7284b001064aaf",
+          "model": {
+            "value": "<object 2>",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/sessionServerTools.ts#L710",
+      "file": "src/vs/platform/agentHost/node/shared/sessionServerTools.ts",
+      "line": 710,
+      "column": 1,
+      "name": "getOptionalString",
+      "kind": "return",
+      "annotation": "string | undefined",
+      "status": "refuted",
+      "claims": {
+        "result": "(typeof result === 'string' || typeof result === 'undefined')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "8cf9a71faf59b6875ef9085e1b53d26b77627f3627c7a93957e548f71ecd0126"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "788721f163d9253d1bcf466958c5824feb74e6f02236df0c669f540a5c29bbf8",
+          "model": {
+            "value": "0",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/sessionServerTools.ts#L1146",
+      "file": "src/vs/platform/agentHost/node/shared/sessionServerTools.ts",
+      "line": 1146,
+      "column": 1,
+      "name": "getOptionalBoolean",
+      "kind": "return",
+      "annotation": "boolean | undefined",
+      "status": "refuted",
+      "claims": {
+        "result": "(typeof result === 'boolean' || typeof result === 'undefined')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c5ddedfe5b47ff7cde439779d40ce0f42e384318fa6d0841938259f81acdc984"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ceffc2835f1bd0cf10fba69407e10e1d190f50b788f8bfd7dfe0c97e4a603ec4",
+          "model": {
+            "value": "<object 2>",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/sessionServerTools.ts#L1892",
+      "file": "src/vs/platform/agentHost/node/shared/sessionServerTools.ts",
+      "line": 1892,
+      "column": 1,
+      "name": "getRequiredPositiveInteger",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "bf5ed12f97108663b9efc9f71cf8764d9121f7f04a6b9cc3907e2651dec9c584"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "b2f0ac020165144904b21141125eff9fe985b09064378cd483d73b26c99ecac7",
+          "model": {
+            "value": "<object 2>",
+            "field": "\"\"",
+            "toolName": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentPlugins/common/agentPluginParser.ts#L55",
+      "file": "src/vs/platform/agentPlugins/common/agentPluginParser.ts",
+      "line": 55,
+      "column": 1,
+      "name": "isAgentPluginSchema",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e225113ed583aa0a677ef9fee49760987d45bdb7f02dfb466b39c0c407d1a92b"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "82f77802e630136884cb16b0d5ee2bf4546591679b7a8a1d63a434bffccd3252"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "3295c56dd02e3e578376075c351013fb5fa3103b12744c296de0472f0b1cf451"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "5c8cdb10a2989570fc305c1ac47f2d8975f05fc64e406b5b8c38a2407171cc1e",
+          "model": {
+            "value": "\"\\u0000\"",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/artifactIntegrations/common/artifactIntegrationNotices.ts#L192",
+      "file": "src/vs/platform/artifactIntegrations/common/artifactIntegrationNotices.ts",
+      "line": 192,
+      "column": 1,
+      "name": "isNoticeText",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b749d4289635e8bed57c2f24ceab04296a7e7cabb531bba01a91742d789e503f"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "05543fb86bfdf842cb32236b35de826bf5ffb2cf4affa34eb86582612f878029"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "15920f13c45abe4f59010b4d7ddfcdc3716a1b4662e676f3213da0a463dd7d36"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "3ed5d2c2cec975f89d41f960a07131c4be0bda0aa02a46c041047e088a7dca12",
+          "model": {
+            "value": "<utf16 120 x 8001>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/artifactIntegrations/common/artifactIntegrationValidation.ts#L15",
+      "file": "src/vs/platform/artifactIntegrations/common/artifactIntegrationValidation.ts",
+      "line": 15,
+      "column": 1,
+      "name": "isCounter",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "411163a22dd2638848e30d4edd385fa322526e4f3d113f188b89d3babdd00b5b"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "fb8fed2f51ff19c8430c6dd9f90127fa0a0b53bc3115e2688a4540e68bffea4d"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "66b3238c2c93d74e1c037652961736f7a652443a0b2c89e921df3b660bbabb29"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "db81ec00ee84bdba3452430b5e2eb637972ab4d2d19f4ad2c7145a315fdd998f",
+          "model": {
+            "value": "1.668805393880401e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/client/schema.ts#L26",
+      "file": "src/vs/platform/github/common/client/schema.ts",
+      "line": 26,
+      "column": 2,
+      "name": "string",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "f0b1f1ed6749996539cf061c0df5d0b0ac12a062fd30fbcbe48260bd1d85db39"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "fcfb1262b00a636caa2813104d161eb68fdad493068b84577e93d820bc563903",
+          "model": {
+            "value": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/client/schema.ts#L34",
+      "file": "src/vs/platform/github/common/client/schema.ts",
+      "line": 34,
+      "column": 2,
+      "name": "nonEmptyString",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b45ae833c904547ac28e2a217c09383e17ac84a1c02b647f71df93236a710e18"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "094dcc36ecd81922aebeee615b81818c5b353e75f5d8bc926373fe0ca336bcd3",
+          "model": {
+            "value": "3.3156184e-316"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/client/schema.ts#L58",
+      "file": "src/vs/platform/github/common/client/schema.ts",
+      "line": 58,
+      "column": 2,
+      "name": "boolean",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "008d4ce3e5e56c5d23f0f48f63f4dc2e0492dd2989084fa121388f2378adb9da"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "1965dc6d943b7ce3e7a42492a8a74194bfe071521c46a7948597a4a74e7043f3",
+          "model": {
+            "value": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/client/schema.ts#L66",
+      "file": "src/vs/platform/github/common/client/schema.ts",
+      "line": 66,
+      "column": 2,
+      "name": "finiteNumber",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a617bed6b2267f4e7e35eb5bcf8378252bb66289992e47b4ab245fb8c80ac39b"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4abe59ef512a5ead8d281eb743e1e4703713ff478b8dde11bd3f534330972312",
+          "model": {
+            "value": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/client/schema.ts#L74",
+      "file": "src/vs/platform/github/common/client/schema.ts",
+      "line": 74,
+      "column": 2,
+      "name": "nonNegativeNumber",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "7eda49f9a227d0a73f7889cf9a5e5599e8c910c6aa2d0c79db1a88250442fb34"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "fb39d64cc47b0c8e4ba27fe6129202cbbd980d7d5acbf49b9c8a29f0801ad445",
+          "model": {
+            "value": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/client/schema.ts#L82",
+      "file": "src/vs/platform/github/common/client/schema.ts",
+      "line": 82,
+      "column": 2,
+      "name": "integer",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "1afeaf6ce95f7fce614f073bf73e69004c18959fa2595b7948990be201955a66"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7c85c034c6432a91bd705330ba21096d848f807670255ee4fe5853d596ad2f3a",
+          "model": {
+            "value": "<object 2>"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/client/schema.ts#L287",
+      "file": "src/vs/platform/github/common/client/schema.ts",
+      "line": 287,
+      "column": 2,
+      "name": "isJsonPrimitive",
+      "kind": "predicate",
+      "annotation": "value is string | number | boolean | null",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || ((typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || value === null))",
+        "whenFalse": "!!result || !((typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || value === null))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "afa6e8249bfc831cb0970d244d5f5604102a82719adb0e086aa0d00c574961ad"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "53dca9d6defb74636ef290557ae794305acbfc08c5cc6a31513f6070e6728cc7"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "750aae17ae6c8a6abf74023b000d1dc435a62bbfdc61bd1b1ee5a2187fcb9f19"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "1f3007a97751f32d9a6816a37eaee16756eae1d833b95165ba0b36b8382e4c6c",
+          "model": {
+            "value": "NaN",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/githubResponse.ts#L29",
+      "file": "src/vs/platform/github/common/githubResponse.ts",
+      "line": 29,
+      "column": 1,
+      "name": "asObject",
+      "kind": "return",
+      "annotation": "object",
+      "status": "refuted",
+      "claims": {
+        "result": "((result !== null && typeof result === 'object') || typeof result === 'function')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "74835426597e91a4169f5d195cfabb06a2efe9b25a4f3b22adc302d12c1f62d2"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "b0df48746586dc1d65e622e57d087e775109ea176ac286926db8b52e12222cfd",
+          "model": {
+            "value": "undefined",
+            "message": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/pullRequestQueryService.ts#L1231",
+      "file": "src/vs/platform/github/common/pullRequestQueryService.ts",
+      "line": 1231,
+      "column": 1,
+      "name": "requiredCursor",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "910c85544dcba67cc4c2d04de245121d9b1bf4099b99a0e35f2ce26d68a283e9"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "99ee4c3cd8d6208972b652243b7fbfb2df0cb9de9dc3b621f6c3d4aaeab49774",
+          "model": {
+            "cursor": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/remote/common/remoteAgentConnection.ts#L832",
+      "file": "src/vs/platform/remote/common/remoteAgentConnection.ts",
+      "line": 832,
+      "column": 1,
+      "name": "stringRightPad",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "21ec52df45125b8c3d7cc58aff778d96e94446ebe2607cffc9189cb299bd4d9b"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "94cfaaf7082236697a1a7051d269f548a2a0c18f07422ff7bf2aeeb8b10c4e5b",
+          "model": {
+            "str": "\"\"",
+            "len": "42"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/terminal/common/capabilities/commandDetectionCapability.ts#L1023",
+      "file": "src/vs/platform/terminal/common/capabilities/commandDetectionCapability.ts",
+      "line": 1023,
+      "column": 2,
+      "name": "_adjustPrompt",
+      "kind": "return",
+      "annotation": "string | undefined",
+      "status": "refuted",
+      "claims": {
+        "result": "(typeof result === 'string' || typeof result === 'undefined')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "1611a9badd7729bd350f51d52a555d99a4392901fb2a4170136058d3647590bf"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7a903c7af4bb215146978b527f03fb67889a59dc0d166847f4de3a8d439b5b02",
+          "model": {
+            "prompt": "<utf16 120 x 9007199254740991>",
+            "lineText": "<utf16 120 x 9007199254740991>",
+            "char": "\"\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/sessions/contrib/automations/common/isolationGroupModel.ts#L12",
+      "file": "src/vs/sessions/contrib/automations/common/isolationGroupModel.ts",
+      "line": 12,
+      "column": 1,
+      "name": "isSelectableAutomationBranch",
+      "kind": "predicate",
+      "annotation": "name is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof name === 'string')",
+        "whenFalse": "!!result || !(typeof name === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "91716e1eabc61145a1d6207177e0927b139e82b3b8c34a9dd06bf577df762a2d"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "ee9fc09c0f27752b4e6fe79327c611639ae44b85d1bf02bee72926a847ffc995"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "85b311e355c20aa61812db57bf8e1cf8892512f23eb53334f2fd90d947de4d39"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "0a86aa0629f7d47d72abfed32b68ac3e8aab4067d986761f143ad0972b0a86b1",
+          "model": {
+            "name": "\"copilot-worktree-\"",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/sessions/contrib/remoteSessions/common/remoteSessions.ts#L180",
+      "file": "src/vs/sessions/contrib/remoteSessions/common/remoteSessions.ts",
+      "line": 180,
+      "column": 1,
+      "name": "readMinimum",
+      "kind": "return",
+      "annotation": "number | undefined",
+      "status": "refuted",
+      "claims": {
+        "result": "(typeof result === 'number' || typeof result === 'undefined')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "5821febf24cde96dacc673e0be91886e491cc111c734bdb456da8d4d803089b7"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "a3256061d76e6db7888dac37cdf5eaf5cc8b6b8736287692f0af76657a520b99",
+          "model": {
+            "value": "<object 2>",
+            "label": "\"\"",
+            "integer": "true"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/browser/actions/policyDiagnosticsMarkdown.ts#L45",
+      "file": "src/vs/workbench/browser/actions/policyDiagnosticsMarkdown.ts",
+      "line": 45,
+      "column": 1,
+      "name": "policyDiagnosticsReport",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "eeb1a901bb853caefa597f99601ab4f0da489e7c588487783c07997916cdfa96"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "c6f617ac98beb73a019a290cdddf076b54ba442a299b3bd3010bb5e4d01c9410",
+          "model": {
+            "readiness": "\"\"",
+            "diagnosticSections": "<utf16 120 x 9007199254740905>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/browser/parts/editor/editorCommands.ts#L738",
+      "file": "src/vs/workbench/browser/parts/editor/editorCommands.ts",
+      "line": 738,
+      "column": 2,
+      "name": "toCommandId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "9eb64b3c98e333c8efb3e5414ad7c2499a08ce4168891824307d2282c41e27b3"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "84f93a3d8877f3e6ebdb1b7950f86c9ed9a2ea33f2ca9428b42b5ce9d3d30c54",
+          "model": {
+            "index": "NaN"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/browser/parts/sessions/sessionGridState.ts#L51",
+      "file": "src/vs/workbench/browser/parts/sessions/sessionGridState.ts",
+      "line": 51,
+      "column": 21,
+      "name": "finiteSize",
+      "kind": "predicate",
+      "annotation": "size is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof size === 'number')",
+        "whenFalse": "!!result || !(typeof size === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "30db677ffe27f688f55ea8285467edc18a339a17126fff0cfe6d073e6f510bf2"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6d11aba8cbd817bd51b7024e62c642f169a1f2f771390c739d4e80ec0a0f7d7c"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c1390626632425378c97cbf51e7fa51982af3ae2de746dce8e4395480cecb33b"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e6abadb51448b483b7f7f3ce63bcda1165a0e2cad6f1cd4d3a98c126a5818f23",
+          "model": {
+            "size": "-4.450148247513351e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/aiToolUsage/common/aiToolUsagePeriod.ts#L101",
+      "file": "src/vs/workbench/contrib/aiToolUsage/common/aiToolUsagePeriod.ts",
+      "line": 101,
+      "column": 1,
+      "name": "isCount",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "30db677ffe27f688f55ea8285467edc18a339a17126fff0cfe6d073e6f510bf2"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6d11aba8cbd817bd51b7024e62c642f169a1f2f771390c739d4e80ec0a0f7d7c"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c1390626632425378c97cbf51e7fa51982af3ae2de746dce8e4395480cecb33b"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e6abadb51448b483b7f7f3ce63bcda1165a0e2cad6f1cd4d3a98c126a5818f23",
+          "model": {
+            "value": "-4.450148247513351e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts#L3032",
+      "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts",
+      "line": 3032,
+      "column": 2,
+      "name": "_requireChatURI",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "775b670ad0282f31219ef4b0bc1e34c0b8d6317c3001121e7bec10f6eb186a0a"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "74a6029a6ed0b23b673dc5df40b3392540bb5f2d25ed7b6bff7d6689dbf800de",
+          "model": {
+            "chatURI": "undefined",
+            "actionType": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter.ts#L3329",
+      "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter.ts",
+      "line": 3329,
+      "column": 1,
+      "name": "isPositiveInteger",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e148aa3b1b15daa2b0ca9fac8075d838d432521ee80f4460678bec489f50d749"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "148ea1a9bdaf69237c4568271910b9b992cf6c95676000560a0281bd89161032"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "ec3703a9049a24a4e90d8027e673756970dd6b34281e11b2ab3b42ec37b7bd2b"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "ae2fa2b350c057a7a64d3314b3da56da618a8b27cfceb1a10996a374ad46a8a2",
+          "model": {
+            "value": "0",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/chatDailyUsage.ts#L57",
+      "file": "src/vs/workbench/contrib/chat/common/chatDailyUsage.ts",
+      "line": 57,
+      "column": 1,
+      "name": "isCount",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "30db677ffe27f688f55ea8285467edc18a339a17126fff0cfe6d073e6f510bf2"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6d11aba8cbd817bd51b7024e62c642f169a1f2f771390c739d4e80ec0a0f7d7c"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c1390626632425378c97cbf51e7fa51982af3ae2de746dce8e4395480cecb33b"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e6abadb51448b483b7f7f3ce63bcda1165a0e2cad6f1cd4d3a98c126a5818f23",
+          "model": {
+            "value": "-4.450148247513351e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/chatUsage.ts#L80",
+      "file": "src/vs/workbench/contrib/chat/common/chatUsage.ts",
+      "line": 80,
+      "column": 1,
+      "name": "isPositive",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "15b32b4b46812af5d5553d8404d63da0b969b4fa936638c49fc903d6ffd02282"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "bf329dac8b87084be43fc11498001a54280617e25caea6c69b47f286280d44e9"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6620e48f3fcebff9c2f252a62681e86f4f3589078dee16bd09bb8ef13b151d74"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "3aa39f199b128d9b5d79ff75c5ac2cc055ab67b55f72319c20bca71c8eb9f750",
+          "model": {
+            "value": "0",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/files/browser/views/explorerViewer.ts#L695",
+      "file": "src/vs/workbench/contrib/files/browser/views/explorerViewer.ts",
+      "line": 695,
+      "column": 1,
+      "name": "continousMatchingGlobPattern",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e71f925494f2ca81dac130f7a9aad17f7afe493ffe1974b5e09a720b3ad2f636"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "e9eacdbde0c01c64bd50e5153437e66946df827ba3fdc8fc9ab6529abb1343d8",
+          "model": {
+            "pattern": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.ts#L1486",
+      "file": "src/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.ts",
+      "line": 1486,
+      "column": 1,
+      "name": "isSize",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "30db677ffe27f688f55ea8285467edc18a339a17126fff0cfe6d073e6f510bf2"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6d11aba8cbd817bd51b7024e62c642f169a1f2f771390c739d4e80ec0a0f7d7c"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c1390626632425378c97cbf51e7fa51982af3ae2de746dce8e4395480cecb33b"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e6abadb51448b483b7f7f3ce63bcda1165a0e2cad6f1cd4d3a98c126a5818f23",
+          "model": {
+            "value": "-4.450148247513351e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/onboarding/common/onboardingTryout.ts#L148",
+      "file": "src/vs/workbench/contrib/onboarding/common/onboardingTryout.ts",
+      "line": 148,
+      "column": 1,
+      "name": "isOnboardingTargetScope",
+      "kind": "predicate",
+      "annotation": "value is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'string')",
+        "whenFalse": "!!result || !(typeof value === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0a216dc9f8f4bebb479d1651f228ed73c2231a0ca6985a1c61d2360183d0692f"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "f382299d737c98240e847452d727b099c8c28919ecaab9e8dc8e28a0c6366987"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "a73b048662e3e62a415fe8f80376f2c31493199f53ff367e012c22a1450265b4"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "91eb036bb0d82c6b08c8f6e16953e6861d0eea5a84e9d5d9ea4d009294009c9f",
+          "model": {
+            "value": "<utf16 120 x 513>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/search/browser/searchChatContext.ts#L285",
+      "file": "src/vs/workbench/contrib/search/browser/searchChatContext.ts",
+      "line": 285,
+      "column": 1,
+      "name": "continousMatchingGlobPattern",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e71f925494f2ca81dac130f7a9aad17f7afe493ffe1974b5e09a720b3ad2f636"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "e9eacdbde0c01c64bd50e5153437e66946df827ba3fdc8fc9ab6529abb1343d8",
+          "model": {
+            "pattern": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/sessions/browser/sessionGroupsService.ts#L85",
+      "file": "src/vs/workbench/contrib/sessions/browser/sessionGroupsService.ts",
+      "line": 85,
+      "column": 1,
+      "name": "getSessionGroupSectionId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "85c51da3c469dbbc13b124a2da093734e398bc9edd00de618ae54c8d657fef78"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "1a1d72ec3684414ffc1bcf3e000314ca01ec938d5372af0605cd31e1a6621413",
+          "model": {
+            "groupId": "<utf16 120 x 9007199254740988>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/sessions/providers/remoteAgentHost/browser/remotesModel.ts#L1389",
+      "file": "src/vs/workbench/contrib/sessions/providers/remoteAgentHost/browser/remotesModel.ts",
+      "line": 1389,
+      "column": 23,
+      "name": "validNumber",
+      "kind": "predicate",
+      "annotation": "candidate is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof candidate === 'number')",
+        "whenFalse": "!!result || !(typeof candidate === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "30db677ffe27f688f55ea8285467edc18a339a17126fff0cfe6d073e6f510bf2"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6d11aba8cbd817bd51b7024e62c642f169a1f2f771390c739d4e80ec0a0f7d7c"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c1390626632425378c97cbf51e7fa51982af3ae2de746dce8e4395480cecb33b"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "e6abadb51448b483b7f7f3ce63bcda1165a0e2cad6f1cd4d3a98c126a5818f23",
+          "model": {
+            "candidate": "-4.450148247513351e-308",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/editor/common/customEditorLabelService.ts#L195",
+      "file": "src/vs/workbench/services/editor/common/customEditorLabelService.ts",
+      "line": 195,
+      "column": 2,
+      "name": "removeLeadingDot",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0b31cbaed69dc2512a775ab43346840f9e8a447ee2599af4a53318be5e7ff909"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "8a18601c6c6a662b906974850cae6295186a0d9c9d6e01afb1ff5ce34c53b0c8",
+          "model": {
+            "path": "\".........\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/keybinding/common/macLinuxKeyboardMapper.ts#L768",
+      "file": "src/vs/workbench/services/keybinding/common/macLinuxKeyboardMapper.ts",
+      "line": 768,
+      "column": 2,
+      "name": "_leftPad",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "de8d79f4936453c86243103ce5426b728cecf6846dc76018c53cc533489fce38"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "6c7e33abb0321333369493ae8000400897b9c51f473865fce0f6f1b959374a4e",
+          "model": {
+            "str": "\"\"",
+            "cnt": "42"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/keybinding/common/windowsKeyboardMapper.ts#L380",
+      "file": "src/vs/workbench/services/keybinding/common/windowsKeyboardMapper.ts",
+      "line": 380,
+      "column": 2,
+      "name": "_leftPad",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "de8d79f4936453c86243103ce5426b728cecf6846dc76018c53cc533489fce38"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "6c7e33abb0321333369493ae8000400897b9c51f473865fce0f6f1b959374a4e",
+          "model": {
+            "str": "\"\"",
+            "cnt": "42"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/preferences/common/preferencesValidation.ts#L96",
+      "file": "src/vs/workbench/services/preferences/common/preferencesValidation.ts",
+      "line": 96,
+      "column": 1,
+      "name": "valueValidatesAsType",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4fcaf844770f2f6320448b7b44e4d30c9a85bb6a1cefc36a590e443435dd2acf"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "866127160df780b6fe0c199ca5afcf5756b41956ed301e1b4c4e35728f9a1aa8",
+          "model": {
+            "value": "undefined",
+            "type": "\"object\"",
+            "result": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "project": "typescript",
+      "source": "https://github.com/microsoft/TypeScript/blob/c63de15a992d37f0d6cec03ac7631872838602cb/src/compiler/program.ts#L707",
+      "file": "src/compiler/program.ts",
+      "line": 707,
+      "column": 1,
+      "name": "formatColorAndReset",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "2843dac9de6e9f754a3ac3c7faf61cb457fff6376b57b5be615ada38e0f57d54"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "c994369953e2e3ede0b1c5de5aad941a6fe6e8b17e869773878c0596dc27dcb7",
+          "model": {
+            "text": "\"\"",
+            "formatStyle": "<utf16 120 x 9007199254740988>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/api-utils/node/api-resolver.ts#L127",
+      "file": "packages/next/src/server/api-utils/node/api-resolver.ts",
+      "line": 127,
+      "column": 1,
+      "name": "isValidData",
+      "kind": "predicate",
+      "annotation": "str is string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof str === 'string')",
+        "whenFalse": "!!result || !(typeof str === 'string')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "bef18f755df7a6eedf5e20d050d740c0b0b0d27f381d2e8f1f23dec6bbca0562"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "eb246c9874a212be380234a9510bf9491578a5f3d915fa11c1103efffceda11f"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "ff05485ca27794226e68a2efa1d8c58a4f746fc0ed7f1bf468c243668890c988"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "c155fd5ff37871d03da45dd5c5eeb7e82b5dad0e502dec6b6aac9c2645ab66a0",
+          "model": {
+            "str": "\"\"",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/app-render/sync-io-messages.ts#L50",
+      "file": "packages/next/src/server/app-render/sync-io-messages.ts",
+      "line": 50,
+      "column": 1,
+      "name": "getSyncIODocsUrl",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "32594e7ceec17432e517be750093e5f4f91f208206217ba9e55d7a3bfe63f35a"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7e7806d5fdb9e6b9f57f391ae97735f795ebb2682408c3b1ab2cc5c8f71a3e69",
+          "model": {
+            "docsUrl": "<utf16 120 x 9007199254740947>",
+            "thirdPartyPackage": "\"\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/dev/runtime-error-state.ts#L121",
+      "file": "packages/next/src/server/dev/runtime-error-state.ts",
+      "line": 121,
+      "column": 1,
+      "name": "isNullableNumber",
+      "kind": "predicate",
+      "annotation": "value is number | null",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || ((typeof value === 'number' || value === null))",
+        "whenFalse": "!!result || !((typeof value === 'number' || value === null))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "004486f237a328d977d7944b3d064551cae0d4f236943129c248300a01a149b5"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "49f3d9b048c8a8fb9ad130bc4a2ef559d696243c1d595df52a50b95e443c7323"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "f1ec47933b11834395bb3a744c72819936b4586ebb5219271f304540d43c9631"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "cc45fb4e5433a017cdcea98e0c9a66dc34f0181781e8f402cb456c28795682fe",
+          "model": {
+            "value": "NaN",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/dev/turbopack-utils.ts#L1097",
+      "file": "packages/next/src/server/dev/turbopack-utils.ts",
+      "line": 1097,
+      "column": 1,
+      "name": "addRouteSuffix",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "d72768aea140078a9998024b500d9d3bb12319dcfd36c21cdad2f754295c8afc"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "6b44f3a919b18f0d106a64f13114e392d2cb165115ed46368d60f6d88b430328",
+          "model": {
+            "route": "<utf16 120 x 9007199254740988>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/dev/turbopack-utils.ts#L1101",
+      "file": "packages/next/src/server/dev/turbopack-utils.ts",
+      "line": 1101,
+      "column": 1,
+      "name": "addMetadataIdToRoute",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4cff91f2c15d32608233874c54d8e3ee8cf6e0f61b3f4ac741dfedd8c683d9d6"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "f468b4d5f4100f68bd2b9d1517877e5fb25ae2ff9ab4f50bba573350f83267f4",
+          "model": {
+            "route": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "zod",
+      "source": "https://github.com/colinhacks/zod/blob/a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f/packages/zod/src/v4/core/memoizer.ts#L49",
+      "file": "packages/zod/src/v4/core/memoizer.ts",
+      "line": 49,
+      "column": 1,
+      "name": "isRef",
+      "kind": "predicate",
+      "annotation": "value is object",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (((value !== null && typeof value === 'object') || typeof value === 'function'))",
+        "whenFalse": "!!result || !(((value !== null && typeof value === 'object') || typeof value === 'function'))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "00f4f4070d883472695ad519ccbe5a66b986f3f870d4a44674e23da507c8c341"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "5237302bd4b9bd582e4e032caa81dc2d6859d7c7758296d93718aff601e3f5da"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c17f164211f9422ae8a433c82eee2c909dbead99b0b3743ec191c27205f83666"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "33c6db41ca348810a210c029b4c6e01d67e594b02ae704e3322e6115e5e9c30a",
+          "model": {
+            "value": "<function 2>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "date",
+      "source": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/locale/bn/_lib/localize/index.ts#L169",
+      "file": "pkgs/core/src/locale/bn/_lib/localize/index.ts",
+      "line": 169,
+      "column": 1,
+      "name": "dateOrdinalNumber",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "826287af24dbdff84d3c0aadac0d0e1266409e2682921c5f0f594014881bcfef"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "5431590e4ec3430cfff08b30e6f35c8c10f76ade24675b91ec7743bae6045cde",
+          "model": {
+            "number": "46116860184273890000",
+            "localeNumber": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "ky",
+      "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L2",
+      "file": "source/utils/is.ts",
+      "line": 2,
+      "column": 25,
+      "name": "isObject",
+      "kind": "predicate",
+      "annotation": "value is object",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (((value !== null && typeof value === 'object') || typeof value === 'function'))",
+        "whenFalse": "!!result || !(((value !== null && typeof value === 'object') || typeof value === 'function'))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "00f4f4070d883472695ad519ccbe5a66b986f3f870d4a44674e23da507c8c341"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "5237302bd4b9bd582e4e032caa81dc2d6859d7c7758296d93718aff601e3f5da"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c17f164211f9422ae8a433c82eee2c909dbead99b0b3743ec191c27205f83666"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "33c6db41ca348810a210c029b4c6e01d67e594b02ae704e3322e6115e5e9c30a",
+          "model": {
+            "value": "<function 2>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "ky",
+      "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L5",
+      "file": "source/utils/is.ts",
+      "line": 5,
+      "column": 33,
+      "name": "isNonArrayObject",
+      "kind": "predicate",
+      "annotation": "value is object",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (((value !== null && typeof value === 'object') || typeof value === 'function'))",
+        "whenFalse": "!!result || !(((value !== null && typeof value === 'object') || typeof value === 'function'))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "182e3888af6419c247c224dfa28a5edda4bb6e48b1b883641123b6abd1064ed4"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "c7f82cae71246f49c2dfea7b26bf6690c60e39e1a78410ad7b139dc426a1cb58"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "f2cd1ed7792f60085c6edbb31a1871ed834baad3729ce2572c2e5ddd179972ea"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "3b3557eb2cf942437c1ecf02cbc6f9fa7b0529dcb359962db5a3a88156ec3a74",
+          "model": {
+            "value": "<array 2>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "ky",
+      "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L8",
+      "file": "source/utils/is.ts",
+      "line": 8,
+      "column": 36,
+      "name": "isNonNegativeNumber",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "177773fe828a2def9fdc042e3fae04f7b1e2cbd51d5d0fd2febfb5386969558c"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "7a3c06fa14d5030c7c5bc905d6c384d536d32292ad5c622bcbe2b5d31a58725b"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "37ab1c5c37e499e293bcb014321a03ad2a3472775dabb45058d28fddbd4e3950"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "a9211b380703c419927b64b8aebb6457e37455ef90c59fd1bc110c57705ff0a4",
+          "model": {
+            "value": "-1.7800590868057615e-307",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "pixi",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/utils/data/ViewableBuffer.ts#L160",
+      "file": "src/utils/data/ViewableBuffer.ts",
+      "line": 160,
+      "column": 5,
+      "name": "sizeOf",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "eedb0dfec631e440896da3c9ce9f5cfd86ba0b811db9d1c6b4f718246fc76048"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "0ad1cde3f00e915cb3059a7764b9d1931b3e1f67cf121e61ca18416f508a09c5",
+          "model": {
+            "type": "\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "query",
+      "source": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/utils.ts#L146",
+      "file": "packages/query-core/src/utils.ts",
+      "line": 146,
+      "column": 1,
+      "name": "isValidTimeout",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "543e7fa854d04d36c04d844d52e00934b77ee1a2942120105fc4e5ffd8820080"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "762d8bef8fc4aa9a3fe9b0c66a7f86ecdfe43cd9ebe0bde0529fcdcf6e2840d3"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "cc5480258a1c8ff00b9f6d90112303e5f888fe59ef23ca7c96a0e33d1233d8f9"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "a1a1ff8fda0c6c0feae66ce4ac9ddf09c0687db613976cc5766df02f6d568c79",
+          "model": {
+            "value": "NaN",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "toolkit",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/bigint/inRange.ts#L46",
+      "file": "src/bigint/inRange.ts",
+      "line": 46,
+      "column": 1,
+      "name": "inRange",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "1e71d308605720e0d36a6a2071abde82b790df60716d22e079ec68ff00a51bb9"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "af7e53d9d30cad9152084b5a3b0e96c4e80514b71ad579d8869dd7943297252c",
+          "model": {
+            "value": "0n",
+            "minimum": "0n",
+            "maximum": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "project": "toolkit",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/compat/predicate/isFinite.ts#L25",
+      "file": "src/compat/predicate/isFinite.ts",
+      "line": 25,
+      "column": 1,
+      "name": "isFinite",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "78759badb41f89251a48cefe396ec8ca2aa023fd0ef4011bb97727d1688c251e"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "6ff3ff347da59ed5944ab5cdcf4ec40b5d39224bedaecec9966cb4e8e6712d5a"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "21757fabc0b4b6ba678de4482919cab97751b268b6d272a40e28ef48ee81a200"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "235aed314a1124c7ead2fda026aff4b76832c3be4076e1f6c7dee87bdf263856",
+          "model": {
+            "value": "Infinity",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "toolkit",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/compat/predicate/isSafeInteger.ts#L19",
+      "file": "src/compat/predicate/isSafeInteger.ts",
+      "line": 19,
+      "column": 1,
+      "name": "isSafeInteger",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "5de49587889cbe0f990bdb08cf06552197a127f7118ef028e4fb492df182db45"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "444843109851e4eafcda5d0961323be9bdff79340ec70d64d1d6a502123c735b"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "bbc642530be86c33371fdabec625d3e38248421e4803bc69defc37833fb1f806"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "5658f8fbfa41c070edd3fc4d67cee8cde5e24ad8407b5283c0cd0bfea81eb8c9",
+          "model": {
+            "value": "1.35807730622e-312",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "toolkit",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/math/inRange.ts#L42",
+      "file": "src/math/inRange.ts",
+      "line": 42,
+      "column": 1,
+      "name": "inRange",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ce73870b31bd251eb18d070f404465b49f6ed389a5d3a99ef0ab4300cafc54d1"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "52855b263667a517c4b4ecf30ece8e29ba8f5ed24f21b6565fa26d8804d87a3e",
+          "model": {
+            "value": "NaN",
+            "minimum": "-1.265e-321",
+            "maximum": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "project": "remotion",
+      "source": "https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/effects/Solid.tsx#L64",
+      "file": "packages/core/src/effects/Solid.tsx",
+      "line": 64,
+      "column": 34,
+      "name": "resolveSolidPixelDensity",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "8706cf700dc7efbf2a6a2cc0bb7ca0ffebc5d1c4ed8cc5d8622f964db6d0afd3"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9b7935d887d5b458e2314b5b42fd159a1f324551efdf8bd7b0353e027010ab81",
+          "model": {
+            "pixelDensity": "0"
+          }
+        }
+      ]
+    },
+    {
+      "project": "nest",
+      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/utils/shared.utils.ts#L4",
+      "file": "packages/common/utils/shared.utils.ts",
+      "line": 4,
+      "column": 25,
+      "name": "isObject",
+      "kind": "predicate",
+      "annotation": "fn is object",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (((fn !== null && typeof fn === 'object') || typeof fn === 'function'))",
+        "whenFalse": "!!result || !(((fn !== null && typeof fn === 'object') || typeof fn === 'function'))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "7ca4f225ca76e0f0f54a0b57addcf922c1ed1266ec8253d090f3a2614fdef7bf"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "afe97084871d513260a3ea52c1c04d5a4c35dcfbf642fff6b088eaa3cfdcf8d6"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "f8e70b3c3a2026a1f3519951732fb654ede0fbd4e6e690e9b12e0f941a43d025"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "5ec107d5e1b51c5b99705add6bf8b03a1edda354d31b7556133244d6b8fe3ac2",
+          "model": {
+            "fn": "<function 2>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "nest",
+      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/middleware/route-info-path-extractor.ts#L655",
+      "file": "packages/core/middleware/route-info-path-extractor.ts",
+      "line": 655,
+      "column": 1,
+      "name": "escapeEndOfPath",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "d612329bf5e94c049f06ac8f5ce5182d6b3e97c4ad0d1efc698a94a60a758134"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "a9182a717077b0b0cad4a4d4fd633fc355ed76448f47ee95469374c2cdf9722b",
+          "model": {
+            "path": "<utf16 36 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "is",
+      "source": "https://github.com/sindresorhus/is/blob/e9c026c611c1160eaad50da00be4e676b626018f/source/index.ts#L791",
+      "file": "source/index.ts",
+      "line": 791,
+      "column": 1,
+      "name": "isNumber",
+      "kind": "predicate",
+      "annotation": "value is number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (typeof value === 'number')",
+        "whenFalse": "!!result || !(typeof value === 'number')"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "2a4b9638163bfed904e8ed12b7845fe4e67d78983fa21246e96adf33e17ca464"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "f1f1e4d5d339fe47b10c99e77233d468261f837aaee3fbeed759952d13444ac7"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "5fcde9d3c569f77573cf9e2c9ddd989edb17b0b434aabbf4a905342cfb548782"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "17e7ae9fee5a9fc2b867fb486c009554d5fe64f3c63ff3b248e5f3312bcf9875",
+          "model": {
+            "value": "NaN",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "radashi",
+      "source": "https://github.com/radashi-org/radashi/blob/3abe94b3660ae28caf9b7bf859a541b2fecea373/src/number/clamp.ts#L21",
+      "file": "src/number/clamp.ts",
+      "line": 21,
+      "column": 1,
+      "name": "clamp",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "97f164cb65f9956b0c7eb1efb3e23c3500295a2bacc250e80e3096613247f817"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4cc24109fe118f937a68f010f65fb481b98e677d12473dabd670d316e4edaefa",
+          "model": {
+            "n": "NaN",
+            "min": "5e-324",
+            "max": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

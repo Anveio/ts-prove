@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import type { Definition } from "./ir.ts";
 import { modelRequest } from "./model.ts";
 import { type Query } from "./smt.ts";
+import { bits } from "./numbers.ts";
 
 const tool = (name: string, file: string) => {
   const given = process.env[name];
@@ -22,10 +23,33 @@ function z3(args: string[], input?: string) {
 export function version() {
   return z3(["--version"]);
 }
+// Mixed Float64 multiplication and JS word conversions can exhaust
+// memory with Z3's default strategy. Simplify before and after eliminating
+// floating-point terms. Only the decision procedure changes, never the query.
+export function strategy(smt: string) {
+  if (
+    !smt.startsWith("(set-logic QF_FPBV)") ||
+    !smt.includes("(define-fun word ") ||
+    !smt.includes("(fp.mul ")
+  )
+    return smt;
+  return smt.replace(
+    /\(check-sat\)\n$/,
+    "(check-sat-using (or-else (then simplify solve-eqs fpa2bv simplify solve-eqs bit-blast sat fail-if-undecided) smt))\n",
+  );
+}
 export function solve(smt: string): "sat" | "unsat" {
   const out = z3(["-in", "-smt2", "-T:300", "-memory:1024"], smt);
   if (out !== "sat" && out !== "unsat") throw Error("Z3 did not decide the obligation. " + out.slice(0, 400));
   return out;
+}
+// A heuristic can find a witness or fall back to the unrestricted query.
+// Only the unrestricted proof may establish success.
+export function foundWitness(smt: string) {
+  const answer = z3(["-in", "-smt2", "-T:4", "-memory:1024"], smt);
+  if (!["sat", "unsat", "unknown", "timeout"].includes(answer))
+    throw Error("Unexpected Z3 sample output " + answer.slice(0, 120));
+  return answer === "sat";
 }
 // The inventory compares many small, fully concrete test vectors. Reset all
 // solver state between them and require exactly one answer for each input.
@@ -35,6 +59,40 @@ export function solveSamples(inputs: string[]) {
   if (answers.length !== inputs.length || answers.some((x) => x !== "sat" && x !== "unsat"))
     throw Error("Incomplete concrete test batch. " + out.slice(0, 250));
   return answers;
+}
+// A common loop-limit witness is an empty string or zero counter and
+// a large requested length. This fast path may demonstrate a feasible ninth
+// iteration. An unsatisfiable sample never establishes the universal bound.
+export function loopWitness(q: Query, d: Definition) {
+  if (q.kind !== "bound" || !d.params.length || d.fields?.length) return;
+  for (const n of [42, 0, -1]) {
+    const smt = q.smt.replace(
+      /^\(declare-const (x(\d+)) (Float64|Units|Bool|Int|JS)\)$/gm,
+      (_, id, i, sort) => {
+        const p = d.params[Number(i)];
+        const empty = q.stringUnit === undefined ? "(as seq.empty Units)" : "0";
+        const fallback = p.kinds?.includes("string")
+          ? "(VStr " + empty + ")"
+          : p.sort === "null"
+            ? "VNull"
+            : p.sort === "undefined"
+              ? "VUndef"
+              : "(VNum " + bits(n) + ")";
+        const value =
+          sort === "Float64"
+            ? bits(n)
+            : sort === "Units"
+              ? empty
+              : sort === "Bool"
+                ? "false"
+                : sort === "Int"
+                  ? "0"
+                  : fallback;
+        return "(define-fun " + id + " () " + sort + " " + value + ")";
+      },
+    );
+    if (smt !== q.smt && foundWitness(smt)) return { ...q, smt };
+  }
 }
 export function counterexample(d: Definition, q: Query) {
   const request = modelRequest(d, q);

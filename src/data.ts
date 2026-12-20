@@ -138,6 +138,13 @@ export class DataInputs {
   has(base: Expr) {
     return !!this.schema(base) || structured(base);
   }
+  iterable(base: Expr): boolean {
+    return (
+      base.op === "newArray" ||
+      !!this.schema(base)?.length ||
+      (base.op === "if" && this.iterable(base.args[1]) && this.iterable(base.args[2]))
+    );
+  }
   property(base: Expr, key: string, env: Env) {
     if (structured(base)) return member(base, key);
     const s = this.schema(base);
@@ -234,6 +241,11 @@ export function bindPattern(
   nameOf: (name: ts.Node) => string,
   access: (x: Expr) => void,
 ) {
+  // Even empty bindings have observable semantics. {} requires a non-nullish
+  // value and [] performs GetIterator and IteratorClose, also for holes.
+  if (ts.isArrayBindingPattern(pattern))
+    requireThat(data.iterable(base), "Array bindings require a fresh or explicitly dense array");
+  else requireThat(data.has(base), "Object bindings require a fresh or explicitly modeled data value");
   for (const [i, part] of pattern.elements.entries()) {
     if (ts.isOmittedExpression(part)) continue;
     requireThat(
