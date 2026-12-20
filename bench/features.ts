@@ -140,6 +140,36 @@ ok("Bit shifts, complement and masking", expression("x:number", "(~x>>>0)&255"),
 ok("32-bit multiplication and leading zeros", expression("", "Math.clz32(Math.imul(-1,-1))"), "result===31");
 ok("BigInt division and remainder", expression("x:bigint", "(x/3n)*3n+x%3n"), "result===x");
 ok("UTF-16 code units", expression("", "'😀'.charAt(0)"), "result==='\\ud83d'");
+ok(
+  "String index returns undefined out of range",
+  expression("s:string", "s[1]"),
+  "result===undefined",
+  "s.length===1",
+);
+ok("Negative relative string index", expression("s:string", "s.at(-1)"), "result==='b'", "s==='ab'");
+ok("Code units and lone surrogates", expression("s:string", "s.charCodeAt(0)"), "result===55357", "s==='😀'");
+ok(
+  "Dynamic index truncation",
+  expression("s:string,i:number", "s.charAt(i)"),
+  "result==='a'",
+  "s==='ab'&&i===0.5",
+);
+ok("Negative slice endpoints", expression("s:string", "s.slice(-3,-1)"), "result.length<=2");
+ok("Substring exchanges endpoints", expression("s:string", "s.substring(2,1)"), "result==='b'", "s==='ab'");
+ok(
+  "Template with string and boolean parts",
+  expression("b:boolean", "`enabled: ${b}`"),
+  "result===(b?'enabled: true':'enabled: false')",
+);
+ok(
+  "String concat with primitives",
+  expression("s:string", "s.concat(':',true)"),
+  "result.endsWith(':true')",
+  "s.length<=20",
+);
+ok("Explicit Boolean conversion", expression("x:unknown", "Boolean(x)"), "result===!!x");
+ok("Explicit Number conversion of boolean", expression("x:boolean", "Number(x)"), "result===(x?1:0)");
+ok("Explicit string conversion of a literal", expression("", "String(1n)"), "result==='1'");
 ok("String slice", expression("x:string", "x.slice(2,4)"), "result.length<=2");
 ok(
   "String prefix, suffix and search",
@@ -216,6 +246,18 @@ ok(
   "plainData(this)",
 );
 ok(
+  "Symbolic dense reads agree",
+  expression("xs:number[],i:number", "xs[i]"),
+  "Object.is(result,xs[i])",
+  "dense(xs) @requires u32(i)&&i<xs.length",
+);
+ok(
+  "Tuple selection",
+  expression("pair:[number,boolean],i:number", "pair[i]"),
+  "i!==1||typeof result==='boolean'",
+  "dense(pair) @requires i===0||i===1",
+);
+ok(
   "Fresh records, arrays and aliases",
   "# function f(x:unknown){const a={x};return [a,a,{x}];}",
   "result[0]===result[1]&&result[1]!==result[2]&&Object.is(result[0].x,x)",
@@ -247,6 +289,13 @@ fail("Empty caller domain", expression("x:number", "x"), "domain", "true", "x>1&
 fail("Reachable throw", "# function f(x:number){if(x<0)throw Error();return x;}", "returns", "true");
 fail("BigInt zero divisor", expression("x:bigint", "2n/x"), "returns", "true");
 fail("Unproved loop limit", "# function f(x:number){let k=0;while(k<x)k++;return k;}", "bound", "true");
+fail(
+  "Unchecked symbolic array index",
+  expression("xs:string[],i:number", "xs[i]"),
+  "access",
+  "true",
+  "dense(xs)",
+);
 fail("Out-of-bounds array read", expression("xs:string[]", "xs[0]"), "access", "true", "dense(xs)");
 fail(
   "Index guard justified only by its own read",
@@ -294,17 +343,23 @@ refuse(
   "plainData(this)",
 );
 refuse("Decorated class", "@decorator class C { # f(){return 1;} }", /Decorated/);
+refuse(
+  "Nullish source of an empty object binding",
+  "# function f(){const {}=null as any;return 1;}",
+  /bindings require/,
+);
+refuse(
+  "Non-iterable source of an empty array binding",
+  "# function f(){const []={} as any;return 1;}",
+  /bindings require/,
+);
 refuse("Resource disposal", "# function f(h:any){using d=h;return 1;}", /disposal/);
 refuse("Exception handler", "# function f(){try{return 1;}finally{}}", /TryStatement/);
 refuse("For-in enumeration", "# function f(x:object){for(const k in x){}return 1;}", /ForInStatement/);
+refuse("Dynamic numeric interpolation", expression("n:number", "`value ${n}`"), /conversion/);
+refuse("String conversion with possible object hooks", expression("x:object", "String(x)"), /conversion/);
 refuse("Unspecified field read", expression("x:{n:number}", "x.n"), /property/);
-refuse(
-  "Variable index outside the supported fragment",
-  expression("x:number[],i:number", "x[i]"),
-  /concrete/,
-  {},
-  "dense(x)",
-);
+refuse("Unspecified array access", expression("x:number[],i:number", "x[i]"), /dense/);
 refuse("Sparse array literal", expression("", "[1,,2]"), /Sparse/);
 refuse("Dynamic object keys", expression("key:string", "({[key]:1})"), /Dynamic record/);
 refuse("Arbitrary loose equality", expression("x:any", "x==1"), /loose equality/);

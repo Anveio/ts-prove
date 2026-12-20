@@ -1,6 +1,6 @@
 import ts from "ts-parser";
 import { choose, expr, lit, requireThat, type Expr } from "./ir.ts";
-import { isIndex, missing } from "./values.ts";
+import { equality, isIndex, missing } from "./values.ts";
 
 export const fresh = (v: Expr) => v.op === "newRecord" || v.op === "newArray";
 export function structured(v: Expr): boolean {
@@ -67,8 +67,15 @@ export function member(v: Expr, key: string): Expr {
   return v.args[index];
 }
 export function at(v: Expr, key: Expr): Expr {
-  requireThat(isIndex(key), "Expected a fixed element index");
-  return member(v, String(key.value));
+  if (isIndex(key)) return member(v, String(key.value));
+  requireThat(key.sort === "number", "Expected a numeric element index");
+  if (v.op === "if") return choose(v.args[0], at(v.args[1], key), at(v.args[2], key));
+  requireThat(v.op === "newArray", "Dynamic keys require an array");
+  // Ordinary, newly allocated arrays have no other numeric properties.
+  let result = missing();
+  for (let i = v.args.length - 1; i >= 0; i--)
+    result = choose(equality("===", key, lit(i)), v.args[i], result);
+  return result;
 }
 export function allocations(root: Expr) {
   const found = new Map<number, Expr>();

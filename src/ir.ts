@@ -32,6 +32,9 @@ export type Op =
   | "startsWith"
   | "endsWith"
   | "includes"
+  | "relativeAt"
+  | "sliceRange"
+  | "charCodeAt"
   | "charAt"
   | "slice"
   | "validLength"
@@ -100,6 +103,7 @@ export type Definition = {
   name: string;
   params: Parameter[];
   fields?: Parameter[];
+  projections?: { field: number; index: Expr }[];
   accesses?: (Clause & { before?: number })[];
   assumptions?: Expr[];
   requires: Clause[];

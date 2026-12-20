@@ -5,8 +5,9 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { hash, inspectBody, parse } from "../../src/parse.ts";
-import { solve, version, counterexample, strategy } from "../../src/provers.ts";
+import { solve, version, counterexample, strategy, loopWitness } from "../../src/provers.ts";
 import { queries } from "../../src/smt.ts";
+import { strongerProof } from "../../src/obligations.ts";
 import { observe } from "./evaluator.ts";
 import { encode } from "./vectors.ts";
 import { edges } from "./edges.ts";
@@ -65,7 +66,7 @@ try {
           if (key && !witnesses.has(key)) witnesses.set(key, args);
           if (witnesses.size && b.returns.op === "true" && b.bounded.op === "true") break;
         }
-        for (const general of queries(d)) {
+        for (const [index, general] of queries(d).entries()) {
           const fixed = witnesses.get(general.kind);
           const original = fixed
             ? {
@@ -83,7 +84,9 @@ try {
                 ),
               }
             : general;
-          const q = { ...original, smt: strategy(original.smt) };
+          const sample = fixed ? undefined : loopWitness(general, d);
+          const broad = fixed ? undefined : strongerProof(d, index, general);
+          const q = sample ?? broad ?? { ...original, smt: strategy(original.smt) };
           // Deterministic resource cap for this batch only. No unknown or timeout
           // can be credited as proof. Keep the original solver inputs for inspection.
           const digest = hash(q.smt);
@@ -98,11 +101,18 @@ try {
                 (e as Error).message,
               )
             )
-              throw e;
+              throw new Error(where + " " + q.kind + " " + digest + " " + (e as Error).message);
             verdict = "unknown";
           }
-          attempted.push({ kind: q.kind, sha256: digest, verdict, ...(fixed ? { concrete: true } : {}) });
-          if (fixed) assert.equal(verdict, "sat", "A fixed input may only demonstrate a violation");
+          attempted.push({
+            kind: q.kind,
+            sha256: digest,
+            verdict,
+            ...(fixed || sample ? { concrete: true } : {}),
+            ...(broad ? { arbitraryCodeUnits: true } : {}),
+          });
+          if (broad) assert.equal(verdict, "unsat", "A wider input domain may only prove the property");
+          if (fixed || sample) assert.equal(verdict, "sat", "A fixed input may only demonstrate a violation");
           if (verdict === q.expect) continue;
           if (verdict === "unknown") {
             outcome = "unknown";
@@ -114,7 +124,8 @@ try {
           }
           assert.ok(q.kind === "returns" || q.kind === "bound" || q.kind === "ensures");
           outcome = q.kind === "returns" ? "throws" : q.kind === "bound" ? "bound" : "nonfinite";
-          model = counterexample(d, q);
+          const maxString = Math.max(32, ...(fixed ?? []).map((v) => (typeof v === "string" ? v.length : 0)));
+          model = counterexample(d, q, maxString);
           const refs = new Map<string, unknown>();
           const args = d.params.map((x) => concrete(model![x.name], refs));
           assert.ok(
@@ -183,7 +194,7 @@ assert.equal(
 );
 assert.equal(totals.replayed, totals.nonfinite + totals.throws);
 const result = JSON.stringify({ solver, resourceLimit, claim, totals, records }, null, 2) + "\n";
-writeFileSync(join(cache, "finite.json"), result);
+writeFileSync(join(cache, ids.length ? "finite-subset.json" : "finite.json"), result);
 if (!ids.length) {
   const path = join(import.meta.dirname, "finite.json");
   if (process.argv.includes("--record")) writeFileSync(path, result);

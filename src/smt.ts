@@ -1,5 +1,5 @@
 import { slot } from "./aggregate.ts";
-import { lengthPlan } from "./lengths.ts";
+import { dictionary, lengthPlan } from "./lengths.ts";
 import {
   storage,
   is,
@@ -19,6 +19,8 @@ export type Query = {
   expect: "sat" | "unsat";
   smt: string;
   stringUnit?: number;
+  words?: string[];
+  arbitraryCodeUnits?: boolean;
 };
 import { bits, numberTerm, wordDefinition } from "./numbers.ts";
 const definitions = [
@@ -48,8 +50,20 @@ const definitions = [
 ];
 const call = (op: string, ...params: string[]) => "(" + op + " " + params.join(" ") + ")";
 export function queries(d: Definition, compact: "exact" | "witness" | "none" = "none"): Query[] {
+  return renderQueries(d, compact, false);
+}
+// Over-approximate each charCodeAt read by a fresh, unconstrained binary64
+// value. A real counterexample always remains a counterexample after this
+// relaxation. Only use UNSAT on a violation, never SAT on any query.
+export function relaxCodeUnits(d: Definition, index: number) {
+  const q = renderQueries(d, "none", true)[index];
+  if (q.expect !== "unsat") throw Error("Cannot relax an input-domain check");
+  return { ...q, arbitraryCodeUnits: true };
+}
+function renderQueries(d: Definition, compact: "exact" | "witness" | "none", relax: boolean): Query[] {
   const plan = compact === "none" ? undefined : lengthPlan(d);
   const byLength = !!plan && (!plan.witnessOnly || compact === "witness");
+  const dict = byLength && plan?.words ? dictionary(plan.words) : undefined;
   const width = indexWidth(d);
   const lines = [...definitions];
   let words = false,
@@ -90,7 +104,12 @@ export function queries(d: Definition, compact: "exact" | "witness" | "none" = "
   function exactLength(e: Expr, fuel = 64): string | undefined {
     if (fuel <= 0) return;
     if (e.op === "result") return exactLength(d.body, fuel - 1);
-    if (e.op === "length") return byLength ? render(e.args[0]) : "(seq.len " + render(e.args[0]) + ")";
+    if (e.op === "length")
+      return dict
+        ? dict.length(render(e.args[0]))
+        : byLength
+          ? render(e.args[0])
+          : "(seq.len " + render(e.args[0]) + ")";
     if (e.op === "literal" && Number.isSafeInteger(e.value) && e.value! >= 0) return String(e.value);
     if (e.op === "if" && e.sort === "number") {
       const a = exactLength(e.args[1], fuel - 1),
@@ -217,8 +236,11 @@ export function queries(d: Definition, compact: "exact" | "witness" | "none" = "
         case "includes":
         case "slice":
         case "charAt":
+        case "relativeAt":
+        case "charCodeAt":
+        case "sliceRange":
         case "validLength":
-          value = valueTerm(e, a, b, byLength);
+          value = valueTerm(e, a, b, byLength, dict);
           break;
         default:
           value = numberTerm(e.op, a, b, () => {
@@ -226,7 +248,8 @@ export function queries(d: Definition, compact: "exact" | "witness" | "none" = "
           });
       }
     const key = "v" + cache.size;
-    lines.push("(define-fun " + key + " () " + storage(e.sort) + " " + value + ")");
+    if (relax && e.op === "charCodeAt") lines.push("(declare-const " + key + " Float64)");
+    else lines.push("(define-fun " + key + " () " + storage(e.sort) + " " + value + ")");
     cache.set(e, key);
     return key;
   }
@@ -237,6 +260,10 @@ export function queries(d: Definition, compact: "exact" | "witness" | "none" = "
   const pres = [...(d.assumptions ?? []).map(render), ...d.requires.map((x) => render(x.expr))];
   const posts = d.ensures.map((x) => render(x.expr));
   const accesses = (d.accesses ?? []).map((g) => ({ ...g, term: render(g.expr) }));
+  for (const p of d.projections ?? []) {
+    const x = render(p.index);
+    lines.push("(define-fun readIndex" + p.field + " () Float64 " + x + ")");
+  }
   if (allocated.size) {
     // Reserve negative object and array IDs for fresh references exclusively.
     [...d.params, ...(d.fields ?? [])].forEach((p, i) => {
@@ -250,7 +277,16 @@ export function queries(d: Definition, compact: "exact" | "witness" | "none" = "
     });
   }
   if (extended)
-    lines.splice(0, 1, "(set-logic ALL)", ...(byLength ? lengthDefinitions : extendedDefinitions));
+    lines.splice(
+      0,
+      1,
+      "(set-logic ALL)",
+      ...(dict?.definitions.length
+        ? [...lengthDefinitions.slice(0, 2), ...dict.definitions]
+        : byLength
+          ? lengthDefinitions
+          : extendedDefinitions),
+    );
   if (words) lines.splice(1, 0, wordDefinition);
   const make = (
     kind: Query["kind"],
@@ -263,7 +299,7 @@ export function queries(d: Definition, compact: "exact" | "witness" | "none" = "
     line,
     label,
     expect: violation ? "unsat" : "sat",
-    ...(byLength ? { stringUnit: plan!.unit } : {}),
+    ...(byLength ? { stringUnit: plan!.unit, words: plan!.words } : {}),
     smt: [
       ...lines,
       ...pres

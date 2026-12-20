@@ -1,11 +1,11 @@
 import ts from "ts-parser";
 import { structured, member, at } from "./aggregate.ts";
 import { choose, expr, lit, requireThat, truth, kinds, type Expr, type Parameter } from "./ir.ts";
-import { equality, isIndex, not, tag, restrict, type Env } from "./values.ts";
+import { and, equality, isIndex, not, tag, restrict, type Env } from "./values.ts";
 import { constant, input, typeOptions, type Option } from "./types.ts";
 
 export type DataKind = "dense" | "plainData";
-type Field = { value: Expr; active?: Expr; name: string };
+type Field = { value: Expr; active?: Expr; name: string; index?: Expr };
 type Schema = {
   name: string;
   root: Expr;
@@ -33,6 +33,7 @@ export function dataMarkers(tags: { name: string; text: string }[]) {
 // TypeScript interface never licenses an effect-free property read.
 export class DataInputs {
   readonly fields: Parameter[] = [];
+  readonly projections: { field: number; index: Expr }[] = [];
   private readonly schemas = new Map<number, Schema>();
   constructor(
     private readonly offset: number,
@@ -49,7 +50,7 @@ export class DataInputs {
   }
   private add(s: Schema, key: string, name: string, domain: Option[], active?: Expr) {
     const value = this.fresh(name, domain);
-    const field = { value, active, name };
+    const field: Field = { value, active, name };
     s.fields.set(key, field);
     return field;
   }
@@ -162,9 +163,35 @@ export class DataInputs {
     requireThat(s.element && s.length, "Tuple index out of range");
     return this.add(s, key, s.name + "[" + i + "]", s.element, expr("<", "boolean", lit(i), s.length));
   }
+  private symbolic(s: Schema, index: Expr, env: Env, access: (condition: Expr) => void) {
+    requireThat(s.length && index.sort === "number", "Expected a numeric index into dense data");
+    const active = and(expr("u32", "boolean", index), expr("<", "boolean", index, s.length));
+    access(active);
+    // Fixed tuples can have different element types. Select exactly one
+    // member under the separately proved index obligation.
+    if (s.tuple !== undefined) {
+      requireThat(s.tuple > 0, "Cannot index an empty tuple");
+      let item = this.item(s, 0);
+      let value = env.get(":" + item.name) ?? item.value;
+      for (let i = 1; i < s.tuple; i++) {
+        item = this.item(s, i);
+        value = choose(equality("===", index, lit(i)), env.get(":" + item.name) ?? item.value, value);
+      }
+      return value;
+    }
+    requireThat(s.element, "Missing element type");
+    for (const f of s.fields.values()) if (f.index === index) return f.value;
+    const field = this.fields.length;
+    const id = "?" + field;
+    const f = this.add(s, id, s.name + "[" + id + "]", s.element, active);
+    f.index = index;
+    this.projections.push({ field: this.offset + field, index });
+    return f.value;
+  }
   element(base: Expr, index: Expr, env: Env, access: (condition: Expr) => void) {
     if (structured(base)) return at(base, index);
     const s = this.schema(base);
+    if (s?.length && !isIndex(index)) return this.symbolic(s, index, env, access);
     requireThat(
       s?.length && isIndex(index) && index.value! < 0xffffffff,
       "Indexing requires dense data and a concrete nonnegative array index",
@@ -184,8 +211,27 @@ export class DataInputs {
   finish() {
     const all = [...this.schemas.values()];
     const keys = new Set<string>(["0"]);
-    for (const s of all) if (s.length) for (const key of s.fields.keys()) keys.add(key);
+    for (const s of all) if (s.length) for (const [key, field] of s.fields) if (!field.index) keys.add(key);
     for (const s of all) if (s.element && all.length > 1) for (const key of keys) this.item(s, Number(key));
+    if (this.projections.length) {
+      // Read consistency for symbolic and literal indexes, within one array
+      // and across aliases. The index uses === so -0 denotes slot 0. Values
+      // use Object.is so NaN and the signs of zero are preserved.
+      const slots = all.flatMap((s) =>
+        s.length ? [...s.fields].map(([key, f]) => ({ s, f, index: f.index ?? lit(Number(key)) })) : [],
+      );
+      let budget = 8192;
+      for (const [i, a] of slots.entries())
+        for (const b of slots.slice(i + 1)) {
+          if (!a.f.index && !b.f.index) continue;
+          requireThat(--budget >= 0, "Too many symbolic array comparisons");
+          let same = equality("===", a.index, b.index);
+          if (a.s !== b.s) same = and(same, equality("===", a.s.root, b.s.root));
+          if (a.f.active) same = and(same, a.f.active);
+          if (b.f.active) same = and(same, b.f.active);
+          this.assumptions.push(choose(same, equality("is", a.f.value, b.f.value), truth(true)));
+        }
+    }
     for (const [i, a] of all.entries())
       for (const b of all.slice(i + 1)) {
         if (!!a.length !== !!b.length) continue;

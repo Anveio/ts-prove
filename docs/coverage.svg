@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-labelledby="title desc">
+<title id="title">Production translation inventory</title>
+<desc id="desc">The largest first blocker is expression/CallExpression with 49,638 bodies. 2,413 of the 7,784 translated bodies are computed expressions.</desc>
+<rect width="900" height="486" rx="12" fill="#f6f8f7"/><g font-family="system-ui,sans-serif" fill="#142e3b" font-size="16">
+<text x="30" y="41" font-size="23" font-weight="650">Where translation stopped</text>
+<text x="30" y="70" fill="#395761">Six most frequent first blockers among 234,160 unsupported bodies</text>
+<text x="30" y="114">Calls</text><rect x="297" y="103" width="462.0" height="12" rx="2" fill="#be6a43"/><text x="872" text-anchor="end" y="114" font-weight="600">49,638</text>
+<text x="30" y="148">Property access</text><rect x="297" y="137" width="285.6" height="12" rx="2" fill="#be6a43"/><text x="872" text-anchor="end" y="148" font-weight="600">30,684</text>
+<text x="30" y="182">Nonlocal bindings</text><rect x="297" y="171" width="262.4" height="12" rx="2" fill="#be6a43"/><text x="872" text-anchor="end" y="182" font-weight="600">28,190</text>
+<text x="30" y="216">Async, generator or decorator</text><rect x="297" y="205" width="223.4" height="12" rx="2" fill="#be6a43"/><text x="872" text-anchor="end" y="216" font-weight="600">24,002</text>
+<text x="30" y="250">Expression statements</text><rect x="297" y="239" width="209.4" height="12" rx="2" fill="#be6a43"/><text x="872" text-anchor="end" y="250" font-weight="600">22,502</text>
+<text x="30" y="284">Receiver access</text><rect x="297" y="273" width="204.5" height="12" rx="2" fill="#be6a43"/><text x="872" text-anchor="end" y="284" font-weight="600">21,972</text>
+<path d="M30 310H870" stroke="#ced9dc"/>
+<text x="30" y="351" font-size="23" font-weight="650">What the 7,784 candidates return</text>
+<rect x="30.00" y="372" width="439.32" height="21" fill="#345571"/><rect x="30" y="418" width="10" height="10" rx="2" fill="#345571"/><text x="46" y="429">Constant / absent</text><text x="46" y="458" font-size="22" font-weight="600">4,071</text>
+<rect x="469.32" y="372" width="53.53" height="21" fill="#7f9aaf"/><rect x="244" y="418" width="10" height="10" rx="2" fill="#7f9aaf"/><text x="260" y="429">Direct argument</text><text x="260" y="458" font-size="22" font-weight="600">496</text>
+<rect x="522.84" y="372" width="86.76" height="21" fill="#64b3a0"/><rect x="458" y="418" width="10" height="10" rx="2" fill="#64b3a0"/><text x="474" y="429">Object / array</text><text x="474" y="458" font-size="22" font-weight="600">804</text>
+<rect x="609.60" y="372" width="260.40" height="21" fill="#156c5d"/><rect x="672" y="418" width="10" height="10" rx="2" fill="#156c5d"/><text x="688" y="429">Computed</text><text x="688" y="458" font-size="22" font-weight="600">2,413</text>
+</g></svg>

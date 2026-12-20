@@ -5,25 +5,25 @@
     "noExplicit": 130166,
     "predicate": {
       "total": 2959,
-      "blocked": 2486,
-      "unsupported": 285,
+      "blocked": 2480,
+      "unsupported": 290,
       "verified": 146,
-      "refuted": 42,
+      "refuted": 43,
       "empty": 0,
       "inconclusive": 0,
-      "replayed": 42,
+      "replayed": 43,
       "abstract": 0
     },
     "return": {
       "total": 108819,
-      "blocked": 106260,
-      "unsupported": 1249,
-      "verified": 1253,
-      "refuted": 57,
+      "blocked": 106068,
+      "unsupported": 1273,
+      "verified": 1283,
+      "refuted": 195,
       "empty": 0,
       "inconclusive": 0,
       "replayed": 37,
-      "abstract": 12
+      "abstract": 132
     }
   },
   "results": [
@@ -33,27 +33,27 @@
       "noExplicit": 97497,
       "predicate": {
         "total": 1700,
-        "blocked": 1337,
-        "unsupported": 241,
+        "blocked": 1335,
+        "unsupported": 242,
         "verified": 91,
-        "refuted": 31,
+        "refuted": 32,
         "empty": 0,
         "inconclusive": 0,
-        "replayed": 31,
+        "replayed": 32,
         "abstract": 0
       },
       "return": {
         "total": 90292,
-        "blocked": 88128,
-        "unsupported": 1072,
-        "verified": 1046,
-        "refuted": 46,
+        "blocked": 87974,
+        "unsupported": 1090,
+        "verified": 1062,
+        "refuted": 166,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 32,
-        "abstract": 6
+        "abstract": 114
       },
-      "digest": "30920eea4a58f029ce423c2d57e1bc062e61ed828d4ac505268e250cf14d9b29"
+      "digest": "a1b8be831a615708eb4b4e2a2071cabc75a0d6dfe08c327492d0e0a56f58727f"
     },
     {
       "id": "typescript",
@@ -100,16 +100,16 @@
       },
       "return": {
         "total": 3827,
-        "blocked": 3726,
-        "unsupported": 51,
-        "verified": 47,
-        "refuted": 3,
+        "blocked": 3713,
+        "unsupported": 54,
+        "verified": 52,
+        "refuted": 8,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 0,
-        "abstract": 3
+        "abstract": 7
       },
-      "digest": "e0c009c37e502a122222a642b43c85aa1085f82f19fbd23b873a79e94ecb5a7f"
+      "digest": "17de1d58bb5f437253e38dc951d3caf7685b676961a52beaa74a9c0f94e14400"
     },
     {
       "id": "angular",
@@ -128,16 +128,16 @@
       },
       "return": {
         "total": 1880,
-        "blocked": 1858,
-        "unsupported": 10,
+        "blocked": 1855,
+        "unsupported": 12,
         "verified": 12,
-        "refuted": 0,
+        "refuted": 1,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 0,
-        "abstract": 0
+        "abstract": 1
       },
-      "digest": "85659b7cca441666e7b37c033e687dc2e4336d70ebdefaf037cb2551bc00360b"
+      "digest": "5ddbfcb47c9940754a0445f5b9be7a37aeb3e1b2994b7cff779fbcdfb5d1b17a"
     },
     {
       "id": "vue",
@@ -184,16 +184,16 @@
       },
       "return": {
         "total": 497,
-        "blocked": 487,
-        "unsupported": 7,
+        "blocked": 482,
+        "unsupported": 8,
         "verified": 3,
-        "refuted": 0,
+        "refuted": 4,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 0,
         "abstract": 0
       },
-      "digest": "4a4f30ac4377bc13151180de3424d92aa9c06cef356d8ee0baa0793758ddc96a"
+      "digest": "ec80d454f3d5e3e4377c42078fc92d59de54f88bdd9194006697e1b09c547491"
     },
     {
       "id": "zod",
@@ -212,16 +212,16 @@
       },
       "return": {
         "total": 445,
-        "blocked": 439,
+        "blocked": 438,
         "unsupported": 3,
         "verified": 3,
-        "refuted": 0,
+        "refuted": 1,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 0,
-        "abstract": 0
+        "abstract": 1
       },
-      "digest": "d5ab0fd1f937179583a9a006bb89852d2eef07b045f6bb6a22cb8f077ed0fa95"
+      "digest": "0c4a953fb46e42a9aa2de8dff52829fc60bc4b1ac7831a6a09aaa38fa5324960"
     },
     {
       "id": "date",
@@ -324,16 +324,16 @@
       },
       "return": {
         "total": 2257,
-        "blocked": 2195,
+        "blocked": 2191,
         "unsupported": 20,
-        "verified": 41,
-        "refuted": 1,
+        "verified": 42,
+        "refuted": 4,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 1,
-        "abstract": 0
+        "abstract": 2
       },
-      "digest": "c55ca639f8b8e3b16b37a5dff1cd3373d0ce8564fac8a0fdb150de423fa2170c"
+      "digest": "8b8a8983743144ea0010b4e394e3ea929dbece29319c494f8ec41afb644b01f1"
     },
     {
       "id": "query",
@@ -453,8 +453,8 @@
       "noExplicit": 121,
       "predicate": {
         "total": 13,
-        "blocked": 5,
-        "unsupported": 2,
+        "blocked": 4,
+        "unsupported": 3,
         "verified": 6,
         "refuted": 0,
         "empty": 0,
@@ -473,7 +473,7 @@
         "replayed": 0,
         "abstract": 0
       },
-      "digest": "57ba49302917f58bff5ac7193f2c111c0aff3cd8043f397b07678ffebf10185b"
+      "digest": "129c7678c76cff03fb4cfa621caf76f053667216c82efe298d7f8a41a8fafdd2"
     },
     {
       "id": "toolkit",
@@ -492,16 +492,16 @@
       },
       "return": {
         "total": 878,
-        "blocked": 849,
+        "blocked": 847,
         "unsupported": 7,
-        "verified": 20,
-        "refuted": 2,
+        "verified": 21,
+        "refuted": 3,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 2,
-        "abstract": 0
+        "abstract": 1
       },
-      "digest": "63ef6ea4027d8dace2a5fa29ab0c4bb783a0acf5a890592fc01fb4eda1dab51f"
+      "digest": "036941e4cb22546e3e9c35a18076d4e1e413758910fa213041360c089a172014"
     },
     {
       "id": "remotion",
@@ -509,8 +509,8 @@
       "noExplicit": 1442,
       "predicate": {
         "total": 9,
-        "blocked": 7,
-        "unsupported": 0,
+        "blocked": 6,
+        "unsupported": 1,
         "verified": 2,
         "refuted": 0,
         "empty": 0,
@@ -520,16 +520,16 @@
       },
       "return": {
         "total": 365,
-        "blocked": 331,
+        "blocked": 330,
         "unsupported": 13,
         "verified": 20,
-        "refuted": 1,
+        "refuted": 2,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 1,
-        "abstract": 0
+        "abstract": 1
       },
-      "digest": "edada33d1affe8dd29ec38bcdb62f71e1d463ce1e2f28c539112a691e5dd1265"
+      "digest": "f883045783872ad28fa252fec81f509f2ee12e416cb110ab628699e4d7dbc195"
     },
     {
       "id": "rxjs",
@@ -576,16 +576,16 @@
       },
       "return": {
         "total": 1001,
-        "blocked": 989,
+        "blocked": 983,
         "unsupported": 10,
-        "verified": 2,
-        "refuted": 0,
+        "verified": 6,
+        "refuted": 2,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 0,
-        "abstract": 0
+        "abstract": 2
       },
-      "digest": "cf8dd0c43ead39653dd0dc434409744ce149a7f14cd3c65367901f4630df958d"
+      "digest": "e20f0a7ad3b6a3baabb54f50d81750cfb9b4027f832abe99b838f9d65d374b0d"
     },
     {
       "id": "nest",
@@ -604,16 +604,16 @@
       },
       "return": {
         "total": 776,
-        "blocked": 766,
+        "blocked": 765,
         "unsupported": 6,
-        "verified": 3,
+        "verified": 4,
         "refuted": 1,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 0,
         "abstract": 1
       },
-      "digest": "d7efd9983be7d50da3c0fead198926948095badee6045d0ba1fdd969354e9bcd"
+      "digest": "15a0ae440f6c24203a956841dd375b62911f21395606b368271096469404383c"
     },
     {
       "id": "trpc",
@@ -621,8 +621,8 @@
       "noExplicit": 450,
       "predicate": {
         "total": 22,
-        "blocked": 16,
-        "unsupported": 6,
+        "blocked": 15,
+        "unsupported": 7,
         "verified": 0,
         "refuted": 0,
         "empty": 0,
@@ -632,16 +632,16 @@
       },
       "return": {
         "total": 118,
-        "blocked": 113,
+        "blocked": 111,
         "unsupported": 5,
-        "verified": 0,
+        "verified": 2,
         "refuted": 0,
         "empty": 0,
         "inconclusive": 0,
         "replayed": 0,
         "abstract": 0
       },
-      "digest": "648d027410c575e568ee8021cb6d9e3b5e7bdef0465415cd1384052a2a33b3f6"
+      "digest": "f964b4f4cdaa00f1e01beba9c55c3e749f4ac191c237aca0d4a3724e47581c4a"
     },
     {
       "id": "is",
@@ -649,8 +649,8 @@
       "noExplicit": 16,
       "predicate": {
         "total": 183,
-        "blocked": 175,
-        "unsupported": 2,
+        "blocked": 174,
+        "unsupported": 3,
         "verified": 5,
         "refuted": 1,
         "empty": 0,
@@ -669,7 +669,7 @@
         "replayed": 0,
         "abstract": 0
       },
-      "digest": "c4583c7c822c8e03da00a9e7c386566cdef7ab727a38fe86cf219b4a8f390f0d"
+      "digest": "3f84796057691d3f9d2d9615f2f4ff1775e2493cb3d35e6cdbc6cf231c8c809c"
     },
     {
       "id": "pqueue",
@@ -955,6 +955,102 @@
   "issues": [
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/browser/ui/contextview/contextview.ts#L146",
+      "file": "src/vs/base/browser/ui/contextview/contextview.ts",
+      "line": 146,
+      "column": 1,
+      "name": "getContextViewMenuMotionCss",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0db504010eda3b095184549f4563a02038e0d8c0955d39211a84baf7c93408ac"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "36a79cf63e589098028560ff74bf4a832b9c46fd67f5dca28fc2ddb1ba4fc5bc",
+          "model": {
+            "enabledSelectorPrefix": "<utf16 120 x 9007165129883535>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/browser/ui/menu/menubar.ts#L439",
+      "file": "src/vs/base/browser/ui/menu/menubar.ts",
+      "line": 439,
+      "column": 2,
+      "name": "getOverflowSubmenuId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "60ea84940c01b8fdce1f7daf02e315444594aef384ed6fbf4fb720b79caa73c5"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "30a9d9342447e77a9c31ff7db2714fdc75cba31df81b7178e83479f4aaad1a87",
+          "model": {
+            "label": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/console.ts#L142",
+      "file": "src/vs/base/common/console.ts",
+      "line": 142,
+      "column": 1,
+      "name": "color",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "84841533b79e997ddbbe9ea9ca86dcd63f4b55d60f7cebfab38eb09c9d8c027b"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "bc4ff051d1ff8cdbff39cc1084f499f1a5f4bc6811a0a9d84a5c8ca4d5878b5e",
+          "model": {
+            "color": "<utf16 120 x 9007199254740986>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/jsonFormatter.ts#L218",
       "file": "src/vs/base/common/jsonFormatter.ts",
       "line": 218,
@@ -1097,6 +1193,103 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/path.ts#L166",
+      "file": "src/vs/base/common/path.ts",
+      "line": 166,
+      "column": 1,
+      "name": "formatExt",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "193b91e7a11dc8b4403a802cdbadcca92198f5bc124008c6a0356514a408f7fb"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "637868c404048edf192172f49c8c86cdb463498e798861a30be59021ad217dbb",
+          "model": {
+            "ext": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/uri.ts#L62",
+      "file": "src/vs/base/common/uri.ts",
+      "line": 62,
+      "column": 1,
+      "name": "_referenceResolution",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "9fd6ffcd396333ec47b666d2cdb358725b14dfc5e9f08bd1c027d146474495e7"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "62204c73b595238dd665ae64a76408eacafca71644b6a57485d70e11d3e5c3f7",
+          "model": {
+            "scheme": "\"file\"",
+            "path": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/parts/storage/node/storage.ts#L250",
+      "file": "src/vs/base/parts/storage/node/storage.ts",
+      "line": 250,
+      "column": 2,
+      "name": "toBackupPath",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4388cc1b46ed1962527d9672a711df0d6a0cf8d0064b652a0e78e9a742fb2217"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "3b9b7885cf73f3561c036da5d821f8c1b1d8d0a6b4179fb29825f345b17a2267",
+          "model": {
+            "path": "<utf16 120 x 9007199254740986>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/browser/config/editorConfiguration.ts#L236",
       "file": "src/vs/editor/browser/config/editorConfiguration.ts",
       "line": 236,
@@ -1125,6 +1318,390 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/common/cursor/cursorWordOperations.ts#L616",
+      "file": "src/vs/editor/common/cursor/cursorWordOperations.ts",
+      "line": 616,
+      "column": 2,
+      "name": "_findFirstNonWhitespaceChar",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4a148db0164ea7497bf16f7b2ef4d118ddb6ea03a1be7902633fefd2e6e1741a"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "4c01653b1757445e0ba22dd9c591530f2d5cdeb04123780cf6450194582a2d6b",
+          "model": {
+            "str": "\"          \"",
+            "startIndex": "0"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/common/viewModel/monospaceLineBreaksComputer.ts#L583",
+      "file": "src/vs/editor/common/viewModel/monospaceLineBreaksComputer.ts",
+      "line": 583,
+      "column": 1,
+      "name": "isEscapedLineBreakAtPosition",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "7b3943c6c0de660f0df05a1172a99d0fc6901a8c800fa24c048034756947a9ef"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "5e1dbb6969c796d95b14fefb23b9280ee84f86a09f6a42f42293a81dafe05c88",
+          "model": {
+            "lineText": "\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\"",
+            "i": "10"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/contrib/inlineCompletions/browser/model/computeGhostText.ts#L168",
+      "file": "src/vs/editor/contrib/inlineCompletions/browser/model/computeGhostText.ts",
+      "line": 168,
+      "column": 2,
+      "name": "getMaxCharCode",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "511c92ec90472037b96959598caff32e60b70a2df8ad5ab375a606ed943ce050"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "63202ee3fcf5b53dd1e9dc463ce9c57d1de078ffa47b24f24ca1d6a5c53b868b",
+          "model": {
+            "val": "\"xxxxxxxxxx\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/standalone/browser/standaloneServices.ts#L1116",
+      "file": "src/vs/editor/standalone/browser/standaloneServices.ts",
+      "line": 1116,
+      "column": 2,
+      "name": "resolveGitHubUrl",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "46ed68a70607c9bf820b0eaae670420aacfa212c018c14f90ec7175ec013fc98"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7b47bebd3f6be0755335cc0c7a69a9bc44ef16bca9f61ae135fd8443af587ca3",
+          "model": {
+            "path": "<utf16 120 x 9007199254740974>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentHostChangesetService.ts#L21",
+      "file": "src/vs/platform/agentHost/common/agentHostChangesetService.ts",
+      "line": 21,
+      "column": 1,
+      "name": "getChatChangesSummaryMetadataKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "3ac22c95535db224a881e0288e964f0985c4dae5e860ca0eba1facc04d5e2b28"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "95a6b421cf914ed75a08afd7f0695fbd19786646f10a90a8c3ec769e39135b44",
+          "model": {
+            "chat": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentHostReviewService.ts#L17",
+      "file": "src/vs/platform/agentHost/common/agentHostReviewService.ts",
+      "line": 17,
+      "column": 1,
+      "name": "buildReviewedRefName",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "9fcd3fc889ce0bf12f9410a80c9782bd3a71fb9dfc3bfe499a404a85d81adf70"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "cacdf99cd194a442b6c498bad5999cf03e1f199e4d1e2c8ee6bd821328c58b8b",
+          "model": {
+            "sanitizedSessionId": "<utf16 120 x 9007199254740971>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentHostSchema.ts#L264",
+      "file": "src/vs/platform/agentHost/common/agentHostSchema.ts",
+      "line": 264,
+      "column": 1,
+      "name": "joinPath",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6672503e1bea3d43153cded96794601c093fbf22000e9d85e31ad41329a5c55c"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "97d294ce083f14077fd84f165e88e4eff3e3a4b150b30ac217fea7b131047157",
+          "model": {
+            "parent": "<utf16 120 x 9007199254740991>",
+            "key": "\"\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentHostSessionType.ts#L41",
+      "file": "src/vs/platform/agentHost/common/agentHostSessionType.ts",
+      "line": 41,
+      "column": 1,
+      "name": "remoteAgentHostSessionTypeAuthorityPrefix",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ac270c560d06a5e23c2e2509a2f6ba84d77bdf593dfc918e46f040fa1980fe83"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "eb5159b7b5528befda8b2ceba4b48a48b5d8340f4ec6108d097ba50eebc6910c",
+          "model": {
+            "connectionAuthority": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentModelCatalogStatus.ts#L13",
+      "file": "src/vs/platform/agentHost/common/agentModelCatalogStatus.ts",
+      "line": 13,
+      "column": 1,
+      "name": "agentModelCatalogStatusKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6370d5c36a51f7c33f62e1fae3df11c0fc0dc97f79ffcc5b0fa53672c18434c0"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "a55f8b2b1ca30d1c99a2e04d9c8a9e4c2f56b72a0d323c2e936b4d41ed67425c",
+          "model": {
+            "agent": "<utf16 120 x 9007199254740960>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentModelCatalogStatus.ts#L23",
+      "file": "src/vs/platform/agentHost/common/agentModelCatalogStatus.ts",
+      "line": 23,
+      "column": 1,
+      "name": "agentModelCatalogErrorKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6d4d82f49b6887b9b081120ce395acaae298f4558a4c4bb2fee0bcbe4bab025f"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9e5b324e1b131a740769ae7b458a5913233e17f3593e500ae9245351e2b6e323",
+          "model": {
+            "agent": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentModelConfiguration.ts#L137",
+      "file": "src/vs/platform/agentHost/common/agentModelConfiguration.ts",
+      "line": 137,
+      "column": 1,
+      "name": "modelConfigurationSourceKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "fd2ae972f7b6843166279fc09bd1ef8e6ad07d505df4bc624c2b659cc3cb0a6e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "5eda08c082a9938d25b1657716e25da855139ebb735c6cbf7ad022fd4ac814ac",
+          "model": {
+            "key": "<utf16 120 x 9007199254740964>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/agentSdkSetup.ts#L27",
+      "file": "src/vs/platform/agentHost/common/agentSdkSetup.ts",
+      "line": 27,
+      "column": 1,
+      "name": "agentSdkSetupStatusKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a3cad23a02b35061ecaca9e66a1648838f10a8263d7b2f1eca21d11d76164a23"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "946cb178e1b2245f21b2c8c4b248c6ae1acc8e86c59d38633cfd9fade870c809",
+          "model": {
+            "agent": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -1220,6 +1797,38 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/cloudSandboxAgentHost.ts#L253",
+      "file": "src/vs/platform/agentHost/common/cloudSandboxAgentHost.ts",
+      "line": 253,
+      "column": 1,
+      "name": "cloudSandboxAddress",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e5fa5c5298cd93c69b965a427687609c079ac45a5fc774b952b58ed25b4c2ed5"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "5db531af74fc4231e8a399fa5e89150adccfdb5ee4776ec00cd8991b20b74a4a",
+          "model": {
+            "environmentId": "<utf16 120 x 9007199254740979>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/computerUse.ts#L215",
       "file": "src/vs/platform/agentHost/common/computerUse.ts",
       "line": 215,
@@ -1309,6 +1918,70 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/customAgents.ts#L78",
+      "file": "src/vs/platform/agentHost/common/customAgents.ts",
+      "line": 78,
+      "column": 1,
+      "name": "agentHostAgentPickerStorageKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "bce9559114fdcc81326ac4fb341d233c54748ce25596ebfacf2b1efb7176cefa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "00d2dfa921ccfd7c263a527e876c25ea8d8650e7e1dd6d2046af1ff5e312ce1a",
+          "model": {
+            "resourceScheme": "<utf16 120 x 9007199254740943>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/devContainerEnvironments.ts#L28",
+      "file": "src/vs/platform/agentHost/common/devContainerEnvironments.ts",
+      "line": 28,
+      "column": 1,
+      "name": "getDevContainerEnvironmentWorkspaceFolder",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "80eeeee5bdd2c000c660d0d459f704acd630c628de4b82318f582a0a5a9933bf"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "d3f98448fa48fd34d38b9ca12d53b621897980dbddcb50407d5d6cecfddfd45b",
+          "model": {
+            "volumeName": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -1542,6 +2215,135 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/modelRouter.ts#L568",
+      "file": "src/vs/platform/agentHost/common/modelRouter.ts",
+      "line": 568,
+      "column": 1,
+      "name": "modelRouterModelId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e5fa5c5298cd93c69b965a427687609c079ac45a5fc774b952b58ed25b4c2ed5"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "5db531af74fc4231e8a399fa5e89150adccfdb5ee4776ec00cd8991b20b74a4a",
+          "model": {
+            "name": "<utf16 120 x 9007199254740979>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/openSessionLink.ts#L63",
+      "file": "src/vs/platform/agentHost/common/openSessionLink.ts",
+      "line": 63,
+      "column": 1,
+      "name": "matchesToolName",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "994cd36c7c59b56f6453a2689bb1103216bffa593df05270c45acaf0dff8cf45"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7e64bc35b3f40201f7e1a8a561d023eab8c920a7b26e63a735007469088b495f",
+          "model": {
+            "toolName": "\"\"",
+            "bareName": "<utf16 95 x 9007199254740990>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/permissionRules.ts#L206",
+      "file": "src/vs/platform/agentHost/common/permissionRules.ts",
+      "line": 206,
+      "column": 1,
+      "name": "webFetchRule",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "dacf6562180423a0337288eadff95363dbbbacc224b093707486dfd6142557dc"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "64dfbd780ad7d771e2dd6989614bc8b948551e60e6a9fcf4fa799de685305c0a",
+          "model": {
+            "pattern": "<utf16 120 x 9007199254740982>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/remoteAgentHostService.ts#L800",
+      "file": "src/vs/platform/agentHost/common/remoteAgentHostService.ts",
+      "line": 800,
+      "column": 1,
+      "name": "remoteAgentHostLogOutputChannelId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4705e06fe60aa8534bd92e8cfc1d88b14d47a11668de4eb54a4335c7099fb7b6"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "8921894aaf22a5ccda7502df75b9491056b6cbc77d9fd304ef47fde359dcac16",
+          "model": {
+            "address": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/sandboxProfiles.ts#L63",
       "file": "src/vs/platform/agentHost/common/sandboxProfiles.ts",
       "line": 63,
@@ -1653,6 +2455,38 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/taskEventReplay.ts#L124",
+      "file": "src/vs/platform/agentHost/common/taskEventReplay.ts",
+      "line": 124,
+      "column": 1,
+      "name": "sessionChannelFor",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "25fd0f8dc7b50e97671fefe7ee6a37bb5574dff1c308343dd3049e7ab0243ffc"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "e5f60276f0c683b0f21d063ab3ff9d4d71023170c350e84b4510daf20dfc0c88",
+          "model": {
+            "sessionId": "<utf16 120 x 9007199254740979>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostCatalogReconciliationService.ts#L963",
       "file": "src/vs/platform/agentHost/node/agentHostCatalogReconciliationService.ts",
       "line": 963,
@@ -1719,6 +2553,427 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostCheckpointService.ts#L779",
+      "file": "src/vs/platform/agentHost/node/agentHostCheckpointService.ts",
+      "line": 779,
+      "column": 2,
+      "name": "_turnKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "chatKey": "\"\"",
+            "turnId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostClientForwardingTelemetry.ts#L315",
+      "file": "src/vs/platform/agentHost/node/agentHostClientForwardingTelemetry.ts",
+      "line": 315,
+      "column": 1,
+      "name": "isDomainOrSubdomain",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "2569976a7e9174c9582d7d31b2155d7d6315ab287490bccd15392d14bd2fb800"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "c350d31c88d39e0612f2a3f2cdfdb6da730061ecfa048c7e1e5d46402fc11dd2",
+          "model": {
+            "hostname": "\"\"",
+            "domain": "<utf16 46 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1026",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1026,
+      "column": 1,
+      "name": "sessionsV2PayloadDirtyKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "be2994f24c212dea2eed653c4f545779f4641e8baa69a47d2084fc0cd1bed79d"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "eba6965b32dfc424c3982c486b4140713743e8fd84a056413282655c38ceb6b6",
+          "model": {
+            "session": "<utf16 120 x 9007199254740972>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1030",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1030,
+      "column": 1,
+      "name": "sessionChatCatalogLegacyMirrorKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6d4d82f49b6887b9b081120ce395acaae298f4558a4c4bb2fee0bcbe4bab025f"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9e5b324e1b131a740769ae7b458a5913233e17f3593e500ae9245351e2b6e323",
+          "model": {
+            "session": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1034",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1034,
+      "column": 1,
+      "name": "sessionChatCatalogOlderBuildChatStateKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e5ebc3f3606015227c4ca5eb675539bd87c89233a1771201c3d192955cf0a7bc"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "3ce7c167c6386eadbdd6d9a60c66dde40c905f8ade777a8e6c4cb719b4921a08",
+          "model": {
+            "session": "<utf16 120 x 9007199254740956>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1056",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1056,
+      "column": 1,
+      "name": "normalizedPeerProjectionSql",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "fe5061a1b32109c62e847c9ed6d3b484c3d23369533c16c1c493d1477a4ad9e4"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "12ab3fe7cc5216052c40e527c26ef76e879c8bfb7937a27bf28657ef5b8e9d38",
+          "model": {
+            "ownerPredicate": "<utf16 120 x 9007199254740539>",
+            "columns": "\"sessionChats\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1141",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1141,
+      "column": 1,
+      "name": "tombstoneKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "69b56fa0083c71d6c4841d77e8c34345ccff007ae40fa6536275f259c2c3406e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "d76d720d644f8fe19c078b5f518d8cf5ebdfd2640f92cffdfe27cfabd22ed255",
+          "model": {
+            "session": "<utf16 120 x 9007199254740975>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1163",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1163,
+      "column": 1,
+      "name": "agentMergeEnabledKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "8b6c2783a07fcf5073229958a4b38a281f411e335dff2b278fc982f2025f1d67"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "f146539d0ff46433d30a2517d5ab6b42b7234cf379e2486d065674c624f225c4",
+          "model": {
+            "session": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1193",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1193,
+      "column": 1,
+      "name": "provisionalSessionKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "46ed68a70607c9bf820b0eaae670420aacfa212c018c14f90ec7175ec013fc98"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7b47bebd3f6be0755335cc0c7a69a9bc44ef16bca9f61ae135fd8443af587ca3",
+          "model": {
+            "session": "<utf16 120 x 9007199254740974>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostDatabase.ts#L1198",
+      "file": "src/vs/platform/agentHost/node/agentHostDatabase.ts",
+      "line": 1198,
+      "column": 1,
+      "name": "hiddenSessionKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0682f6378a346aa6f2db64a563485f5e9bb2c1589f55041724cc946510a08808"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ca725472d9a7ab52b7b1fa4fd2d49aea309b2fd2a3827eeafead7db33f7c76ae",
+          "model": {
+            "session": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostInputRequestTracker.ts#L169",
+      "file": "src/vs/platform/agentHost/node/agentHostInputRequestTracker.ts",
+      "line": 169,
+      "column": 2,
+      "name": "_key",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "session": "\"\"",
+            "requestId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostRepoInfoTelemetry.ts#L383",
+      "file": "src/vs/platform/agentHost/node/agentHostRepoInfoTelemetry.ts",
+      "line": 383,
+      "column": 1,
+      "name": "truncateRepoInfoDiff",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c8098093a3f7daf7d56dc0341d730983227cbc4ad22d70180d39f45f34c1ad00"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "5713ddf74a067d924a67e4705fe190741a9c317b2c3dbc427a64bec100b700d0",
+          "model": {
+            "diff": "<utf16 120 x 100001>",
+            "uri": "<utf16 120 x 9007199254640939>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostSavedChatService.ts#L78",
+      "file": "src/vs/platform/agentHost/node/agentHostSavedChatService.ts",
+      "line": 78,
+      "column": 1,
+      "name": "continuationMetadataKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6370d5c36a51f7c33f62e1fae3df11c0fc0dc97f79ffcc5b0fa53672c18434c0"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "a55f8b2b1ca30d1c99a2e04d9c8a9e4c2f56b72a0d323c2e936b4d41ed67425c",
+          "model": {
+            "chat": "<utf16 120 x 9007199254740960>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostSessionStateDatabase.ts#L465",
       "file": "src/vs/platform/agentHost/node/agentHostSessionStateDatabase.ts",
       "line": 465,
@@ -1782,6 +3037,336 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostToolCallTracker.ts#L309",
+      "file": "src/vs/platform/agentHost/node/agentHostToolCallTracker.ts",
+      "line": 309,
+      "column": 2,
+      "name": "_key",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "session": "\"\"",
+            "toolCallId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostToolCallTracker.ts#L313",
+      "file": "src/vs/platform/agentHost/node/agentHostToolCallTracker.ts",
+      "line": 313,
+      "column": 2,
+      "name": "_turnKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "session": "\"\"",
+            "turnId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostTurnTracker.ts#L1144",
+      "file": "src/vs/platform/agentHost/node/agentHostTurnTracker.ts",
+      "line": 1144,
+      "column": 2,
+      "name": "_key",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "session": "\"\"",
+            "turnId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostWorktreeRemovalDatabase.ts#L97",
+      "file": "src/vs/platform/agentHost/node/agentHostWorktreeRemovalDatabase.ts",
+      "line": 97,
+      "column": 1,
+      "name": "coOwnedWorktreeRemovalOwner",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "session": "\"\"",
+            "worktreePath": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostWorktreeRemovalDatabase.ts#L315",
+      "file": "src/vs/platform/agentHost/node/agentHostWorktreeRemovalDatabase.ts",
+      "line": 315,
+      "column": 1,
+      "name": "sessionLiveSql",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6ce7a8ef5a0a954e2cc824850ceebb181e7530221bff8e5f2ab7e1e432a8c33b"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "e9a860df6ac266e34d60e08c65baf83f52616a4495fb68ec379fd7866dcb2cf6",
+          "model": {
+            "uri": "<utf16 120 x 3940443624556802>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentHostWorktreeRemovalDatabase.ts#L321",
+      "file": "src/vs/platform/agentHost/node/agentHostWorktreeRemovalDatabase.ts",
+      "line": 321,
+      "column": 1,
+      "name": "withinFolderSql",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "43246b2b498a24cfb65257440daca99060ef21b26349f56d3f6d5ddb052ee8a5"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "26257be314b4857f7c9dc021dd7cbcbff7983044028f43ccd1f709f46fea224d",
+          "model": {
+            "directory": "<utf16 120 x 4504720219111279>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentMergeController.ts#L1869",
+      "file": "src/vs/platform/agentHost/node/agentMergeController.ts",
+      "line": 1869,
+      "column": 2,
+      "name": "_runtimeKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "session": "\"\"",
+            "folderKey": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/agentSdkDownloader.ts#L249",
+      "file": "src/vs/platform/agentHost/node/agentSdkDownloader.ts",
+      "line": 249,
+      "column": 1,
+      "name": "sdkCacheReceipt",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "8db4d1dadf54960afc13773f008fc580553a72c7efaf0223282621b66a578878"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "30808dd776d31173140e587f72f7f1e930e52a6fe6e7634d9863725e5a51b44f",
+          "model": {
+            "archiveSha256": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/claude/claudeModelId.ts#L139",
+      "file": "src/vs/platform/agentHost/node/claude/claudeModelId.ts",
+      "line": 139,
+      "column": 1,
+      "name": "joinModifiers",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "316addc446add84786501d14e9a44953fe7bebcf74e728c3f6db0c344aa13b89"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "785244c7129ee8d6bfb9ee4c7f2f3f9c5c7676b591ca2e92b6f5f4f30e99fe29",
+          "model": {
+            "mod": "\"xxxxxxxxx\"",
+            "dateSuffix": "<utf16 120 x 9007199254740982>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/claude/claudeModelId.ts#L146",
+      "file": "src/vs/platform/agentHost/node/claude/claudeModelId.ts",
+      "line": 146,
+      "column": 1,
+      "name": "formatModelId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "f354efacf3cd3655d70571391e11e15ba186206da8c3f1799ea8a571cf842fe2"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9af593e1f018a7ba38d13ffb464bdbb7c2adeccd1280bc4852604af23ea0b997",
+          "model": {
+            "name": "\"\"",
+            "major": "\"\"",
+            "minor": "undefined",
+            "versionSep": "\"\"",
+            "validSuffix": "<utf16 120 x 9007199254740983>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/codex/codexSavedHistoryStore.ts#L400",
       "file": "src/vs/platform/agentHost/node/codex/codexSavedHistoryStore.ts",
       "line": 400,
@@ -1825,6 +3410,71 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/byokLmProxyService.ts#L139",
+      "file": "src/vs/platform/agentHost/node/copilot/byokLmProxyService.ts",
+      "line": 139,
+      "column": 1,
+      "name": "emptyResponseMessage",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "7b6ea52804a3360cf43a28cc078e0992e9a2b1f8159dc9711033c2978f658bd3"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "b512cce9c9f871c543a8236989a8a4adc85c2f286647784e599df2b35d5ece03",
+          "model": {
+            "modelId": "<utf16 120 x 9007199254740922>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/byokLmProxyService.ts#L481",
+      "file": "src/vs/platform/agentHost/node/copilot/byokLmProxyService.ts",
+      "line": 481,
+      "column": 2,
+      "name": "_wireResponseIdKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "scope": "\"\"",
+            "wireResponseId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -1888,6 +3538,334 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotAgentSession.ts#L807",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotAgentSession.ts",
+      "line": 807,
+      "column": 1,
+      "name": "canvasConsentOpenKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "consentId": "\"\"",
+            "instanceId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotCustomizationCommandDisplay.ts#L364",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotCustomizationCommandDisplay.ts",
+      "line": 364,
+      "column": 1,
+      "name": "pluginDisplayName",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "8ae03b21ea8876ab7c233d039db457189d284b5e755ce84afcad6d4e55c5d097"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ba1de04361733c0aa5a7323d449d9e018e34127ad4d2048b8607b7de916a2f67",
+          "model": {
+            "name": "<utf16 120 x 9007199254740991>",
+            "marketplace": "\"x\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotFusionProgress.ts#L29",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotFusionProgress.ts",
+      "line": 29,
+      "column": 1,
+      "name": "getFusionPhaseToolCallId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c2ccbd41e1a3c5b176a00718889011150fdc33e1fb0080455de78b5581eda885"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "2d17dedeec404d3d2f178216aa79e000bd85e0dd96e28e01e8cd30ba5e33de39",
+          "model": {
+            "fusionId": "\"\"",
+            "phaseId": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotModelRouterTools.ts#L172",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotModelRouterTools.ts",
+      "line": 172,
+      "column": 1,
+      "name": "lineOf",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "df65e5576f31bc5be8f6302f128d16e97728165a8405277cc6c1782c6493b577"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "fe2b397bffbedb460a615a1a72c2cca44079c0439408cb80c3196843bf10f230",
+          "model": {
+            "content": "\"xxxxxxxxxx\"",
+            "offset": "9"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotNextActionPrediction.ts#L151",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotNextActionPrediction.ts",
+      "line": 151,
+      "column": 1,
+      "name": "composerInputId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "cb7d201a59c80dd8cf18913637a47bb0e1d4aaed4ddc9ca881dfdb4a3f919a69"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "d46b649357c3cdc4e225e72db45466b4209fe094e7610825295f94f7520738e0",
+          "model": {
+            "clientId": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotNextActionPrediction.ts#L155",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotNextActionPrediction.ts",
+      "line": 155,
+      "column": 1,
+      "name": "answerInputId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c263282ed59a029b8fb699fbb666bb7823049c3a7d3daa41ec41d1d9544f959d"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "f02cd99e82b3f549947551238c2646114b48dfd0269a85ed1552c60f6c8cc7c5",
+          "model": {
+            "clientId": "\"\"",
+            "runtimeRequestId": "\"\"",
+            "questionId": "<utf16 120 x 9007199254740979>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotTodoStoreTelemetry.ts#L170",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotTodoStoreTelemetry.ts",
+      "line": 170,
+      "column": 1,
+      "name": "skipQuoted",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "9532dbf25cbc1dd1e5537ca8ad7c8e1d16689a9145a5c6218b7f546cbe46212f"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "b0a73d8a1ac268c27b080bd5855fa74a2aab361a787f7cf924699cd3d570c9b9",
+          "model": {
+            "query": "\"xxxxxxxxxx\"",
+            "start": "0",
+            "terminator": "\"xxxxxxxxxx\"",
+            "escape": "\"xxxxxxxxxx\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotVirtualSearchTools.ts#L223",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotVirtualSearchTools.ts",
+      "line": 223,
+      "column": 1,
+      "name": "typeGlob",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "68ecccb4af81db9211b7752bdf750c357b916acc7e988f07a548f4745542af6e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "995c4464584118732d704121e123cbee82f1782674f80e3857395660629af7da",
+          "model": {
+            "type": "<utf16 120 x 9007199254740990>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotVirtualSessionFs.ts#L27",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotVirtualSessionFs.ts",
+      "line": 27,
+      "column": 1,
+      "name": "isWithin",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "d2e19d9e548df8528fba6ab9abe0ddf15168f0092c67e17948391bb2ceeb715a"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "c8ecb71c96ae8dfa0a5972502b43f3579371d22385ff07aee22da86c7899787d",
+          "model": {
+            "path": "\"\"",
+            "root": "<utf16 47 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/localModelBridge/shim/constants.ts#L74",
+      "file": "src/vs/platform/agentHost/node/copilot/localModelBridge/shim/constants.ts",
+      "line": 74,
+      "column": 1,
+      "name": "getAzureMlSearchUserAgent",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "7313577a135e2f8b746f0c575d1feca6c08b2cfb52411b94732da5f7e2436aa5"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "acea040fccd3c40e304cbcc7724ad55367aa1313bdd1579f2f3e4aae9607fc2a",
+          "model": {
+            "productVersion": "<utf16 120 x 9007199254740985>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -2167,6 +4145,39 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentEditAttributionService.ts#L1209",
+      "file": "src/vs/platform/agentHost/node/shared/agentEditAttributionService.ts",
+      "line": 1209,
+      "column": 1,
+      "name": "resourceKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "sessionUri": "\"\"",
+            "fileKey": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/agentEditAttributionService.ts#L1322",
       "file": "src/vs/platform/agentHost/node/shared/agentEditAttributionService.ts",
       "line": 1322,
@@ -2394,6 +4405,137 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/mcpCustomizationController.ts#L267",
+      "file": "src/vs/platform/agentHost/node/shared/mcpCustomizationController.ts",
+      "line": 267,
+      "column": 1,
+      "name": "buildMcpTopLevelCustomizationId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e231be0df549233fd20c93a079b8ea5021db9ddeb7656bdbea4940897d733c17"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ae6d1b8847f11b8a84d903080017a2d73af5ae7142f27356651fcbc607e39d3a",
+          "model": {
+            "providerId": "\"\"",
+            "sessionId": "\"\"",
+            "serverName": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/persistSessionMetadata.ts#L36",
+      "file": "src/vs/platform/agentHost/node/shared/persistSessionMetadata.ts",
+      "line": 36,
+      "column": 1,
+      "name": "customChatTitleMetadataKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "60ea84940c01b8fdce1f7daf02e315444594aef384ed6fbf4fb720b79caa73c5"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "30a9d9342447e77a9c31ff7db2714fdc75cba31df81b7178e83479f4aaad1a87",
+          "model": {
+            "chat": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/persistSessionMetadata.ts#L40",
+      "file": "src/vs/platform/agentHost/node/shared/persistSessionMetadata.ts",
+      "line": 40,
+      "column": 1,
+      "name": "customChatTitleSourceMetadataKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "fb93a638956b2a6e9df6d313a9e69b39563dc847ab1d7a3effc61feaeeaa182d"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "eb177cf49da8062c737e69e0814aa75983ebc92660871922e7fcac7aec0bd517",
+          "model": {
+            "chat": "<utf16 120 x 9007199254740972>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/serverToolGroups.ts#L70",
+      "file": "src/vs/platform/agentHost/node/shared/serverToolGroups.ts",
+      "line": 70,
+      "column": 1,
+      "name": "matchesServerToolName",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "994cd36c7c59b56f6453a2689bb1103216bffa593df05270c45acaf0dff8cf45"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7e64bc35b3f40201f7e1a8a561d023eab8c920a7b26e63a735007469088b495f",
+          "model": {
+            "toolName": "\"\"",
+            "bareName": "<utf16 95 x 9007199254740990>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/shared/sessionMoveTools.ts#L77",
       "file": "src/vs/platform/agentHost/node/shared/sessionMoveTools.ts",
       "line": 77,
@@ -2591,6 +4733,38 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/sshProxyJump.ts#L148",
+      "file": "src/vs/platform/agentHost/node/sshProxyJump.ts",
+      "line": 148,
+      "column": 1,
+      "name": "bracketHost",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "80866993effbb6d1794b8ee83208ef3c1712e2529b5536438bb0446b60632bcd"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9f62119228cf5e37c4676e6c56bc811eaf609182fc23dc2e56b0e38e20701e11",
+          "model": {
+            "host": "<utf16 58 x 9007199254740990>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentPlugins/common/agentPluginParser.ts#L55",
       "file": "src/vs/platform/agentPlugins/common/agentPluginParser.ts",
       "line": 55,
@@ -2726,6 +4900,39 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/extensionManagement/common/extensionManagementUtil.ts#L76",
+      "file": "src/vs/platform/extensionManagement/common/extensionManagementUtil.ts",
+      "line": 76,
+      "column": 1,
+      "name": "getExtensionId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "publisher": "\"\"",
+            "name": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -2961,6 +5168,85 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/githubCredentialService.ts#L318",
+      "file": "src/vs/platform/github/common/githubCredentialService.ts",
+      "line": 318,
+      "column": 2,
+      "name": "_backoffKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "77507d8e95b7813f3408201cef2c6f1e1811e94f5ee416c17dceb27260d71ecd"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "448f6d16594cc222d2ec4681bfe6ba9dac09e1e38301a66dac1b51518a0032d3",
+          "model": {
+            "token": "\"\"",
+            "host": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/githubQueryServiceImpl.ts#L929",
+      "file": "src/vs/platform/github/common/githubQueryServiceImpl.ts",
+      "line": 929,
+      "column": 1,
+      "name": "isObject",
+      "kind": "predicate",
+      "annotation": "value is object",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'",
+        "whenTrue": "!result || (((value !== null && typeof value === 'object') || typeof value === 'function'))",
+        "whenFalse": "!!result || !(((value !== null && typeof value === 'object') || typeof value === 'function'))"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "52cf2641d65b7a9225fa5b6ac9f37084d72b1e414c2f20290acf262a118ada7d"
+        },
+        {
+          "label": "result",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "bbc567d435211e925fa05df5feb1e3d4cccdd00ab3310153f9883801e43a0d5f"
+        },
+        {
+          "label": "whenTrue",
+          "kind": "ensures",
+          "verdict": "unsat",
+          "sha256": "00d2f75f79723db9c86adaabbaae6b360100df49b7b80d2be2ef18c72cdef7db"
+        },
+        {
+          "label": "whenFalse",
+          "kind": "ensures",
+          "verdict": "sat",
+          "sha256": "8b7ba918e5170ec6d49b3522b5aa0523aaac41628f8fb2b64104d3428fa24e38",
+          "model": {
+            "value": "<function 5>",
+            "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/githubResponse.ts#L29",
       "file": "src/vs/platform/github/common/githubResponse.ts",
       "line": 29,
@@ -2993,6 +5279,38 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/pullRequestMutationService.ts#L652",
+      "file": "src/vs/platform/github/common/pullRequestMutationService.ts",
+      "line": 652,
+      "column": 1,
+      "name": "operationMarker",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "006c09cd6bcf5065d20a17f0c6e814c8ebafa47bc36b2e50f0450cc04ba781af"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "79dde454a6967bb55654e20254a8b26642c4d68ec950da5dee488c037350b872",
+          "model": {
+            "operationId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/github/common/pullRequestQueryService.ts#L1231",
       "file": "src/vs/platform/github/common/pullRequestQueryService.ts",
       "line": 1231,
@@ -3021,6 +5339,103 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/layout/browser/zIndexRegistry.ts#L58",
+      "file": "src/vs/platform/layout/browser/zIndexRegistry.ts",
+      "line": 58,
+      "column": 2,
+      "name": "getVarName",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "cb7d201a59c80dd8cf18913637a47bb0e1d4aaed4ddc9ca881dfdb4a3f919a69"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "d46b649357c3cdc4e225e72db45466b4209fe094e7610825295f94f7520738e0",
+          "model": {
+            "name": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/mcp/common/allowedMcpServers.ts#L265",
+      "file": "src/vs/platform/mcp/common/allowedMcpServers.ts",
+      "line": 265,
+      "column": 1,
+      "name": "findAuthorityEnd",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b041c6d6f90dbdff3e7797ef9599963100aceef2ce7bd286a7c5cd7c79a3d015"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "e05bf2d9a49a535cf830bbbc8a9d2812cb1903e61489839a7b4a3ed4566381e1",
+          "model": {
+            "pattern": "\"xxxxxxxxxx\"",
+            "authorityStart": "0"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/policy/common/copilotManagedSettings.ts#L22",
+      "file": "src/vs/platform/policy/common/copilotManagedSettings.ts",
+      "line": 22,
+      "column": 1,
+      "name": "isManagedSettingInBlock",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a272c08588c8d1c993516f8a63f5581544067fb95ed7e83ef1d1a5784eb492af"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "c8ecb71c96ae8dfa0a5972502b43f3579371d22385ff07aee22da86c7899787d",
+          "model": {
+            "key": "\"\"",
+            "block": "<utf16 46 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -3056,6 +5471,38 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/secrets/common/secrets.ts#L24",
+      "file": "src/vs/platform/secrets/common/secrets.ts",
+      "line": 24,
+      "column": 1,
+      "name": "secretStorageKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b70d54c2ad34d6517016545e48ef27009f407cc82d933e2c80c651a7e2e74e49"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9ae971373af00ea754659804648519b76500214c5dd9c1099b082eda23bc6c37",
+          "model": {
+            "key": "<utf16 120 x 9007199254740983>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/terminal/common/capabilities/commandDetectionCapability.ts#L1023",
       "file": "src/vs/platform/terminal/common/capabilities/commandDetectionCapability.ts",
       "line": 1023,
@@ -3078,11 +5525,43 @@
           "label": "returns",
           "kind": "returns",
           "verdict": "sat",
-          "sha256": "7a903c7af4bb215146978b527f03fb67889a59dc0d166847f4de3a8d439b5b02",
+          "sha256": "3afebc71cc2efb1f8bbe0678125ac56a6a88694bb98db94bb39ddd79c7b89090",
           "model": {
             "prompt": "<utf16 120 x 9007199254740991>",
             "lineText": "<utf16 120 x 9007199254740991>",
             "char": "\"\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/userDataSync/common/userDataSyncServiceIpc.ts#L118",
+      "file": "src/vs/platform/userDataSync/common/userDataSyncServiceIpc.ts",
+      "line": 118,
+      "column": 2,
+      "name": "createKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4705e06fe60aa8534bd92e8cfc1d88b14d47a11668de4eb54a4335c7099fb7b6"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "8921894aaf22a5ccda7502df75b9491056b6cbc77d9fd304ef47fde359dcac16",
+          "model": {
+            "manualSyncTaskId": "<utf16 120 x 9007199254740984>"
           }
         }
       ],
@@ -3166,6 +5645,137 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/sessions/contrib/sessionComparison/browser/sessionComparisonTool.ts#L516",
+      "file": "src/vs/sessions/contrib/sessionComparison/browser/sessionComparisonTool.ts",
+      "line": 516,
+      "column": 1,
+      "name": "validationEvidenceError",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6b4d89c7709a3718a17bfecdd78e8dcd1a8e353147ac632a2e28f79138efbe3e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "be7634bbd6fece877721407a391f6dcfd712f06fc7f94d2387199e74ee8a9e59",
+          "model": {
+            "path": "<utf16 120 x 9007199254740864>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/sessions/contrib/sessions/browser/customizationsToolbar.contribution.ts#L51",
+      "file": "src/vs/sessions/contrib/sessions/browser/customizationsToolbar.contribution.ts",
+      "line": 51,
+      "column": 1,
+      "name": "customizationSectionVisibleKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "cd250bbbd2b830cf646d46cd5de6ea6443da5507de8028e2cf603eed5b0ee274"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "86dd82646d8c7bbe8d3830c73ffcfad635b842de680077967fcd9ac63151ba4a",
+          "model": {
+            "section": "<utf16 120 x 9007199254740956>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/api/common/extHostLanguageModels.ts#L185",
+      "file": "src/vs/workbench/api/common/extHostLanguageModels.ts",
+      "line": 185,
+      "column": 2,
+      "name": "toModelIdentifier",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "b13ebaa66b57160987eb11711f35356f5c82dc52a86feb2ed8263553548e5752"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4a25037dba13064516369806e4b76b153fcc4959a6756b7f2c6df7601bf9828c",
+          "model": {
+            "vendor": "\"\"",
+            "group": "undefined",
+            "modelId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/api/common/extHostXaaAuthProvider.ts#L130",
+      "file": "src/vs/workbench/api/common/extHostXaaAuthProvider.ts",
+      "line": 130,
+      "column": 3,
+      "name": "_resourceClientSecretKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "resource": "\"\"",
+            "clientId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -3279,6 +5889,70 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/common/contextkeys.ts#L247",
+      "file": "src/vs/workbench/common/contextkeys.ts",
+      "line": 247,
+      "column": 1,
+      "name": "getVisbileViewContextKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "9d4d92c530a44c2ab8cc858197329a91823f83028b5d1bd0ad46922fbb055801"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "043d51ba09276058f4222175b3dd8bf910360cb01ce19eb5eda6bbb74ff5459f",
+          "model": {
+            "viewId": "<utf16 120 x 9007199254740980>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/common/contextkeys.ts#L254",
+      "file": "src/vs/workbench/common/contextkeys.ts",
+      "line": 254,
+      "column": 1,
+      "name": "getEnabledViewContainerContextKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "365508c6f670217b2db942a75fcc485bd14f7366664028b867c2ea29a3ffa053"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "2601f1d6e5dd0bb0b47debf1412e5d500c30fe2d39a435e7f2533ea5f301b0fc",
+          "model": {
+            "viewContainerId": "<utf16 120 x 9007199254740986>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/aiToolUsage/common/aiToolUsagePeriod.ts#L101",
       "file": "src/vs/workbench/contrib/aiToolUsage/common/aiToolUsagePeriod.ts",
       "line": 101,
@@ -3325,6 +5999,38 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSdkSetupNotification.ts#L169",
+      "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSdkSetupNotification.ts",
+      "line": 169,
+      "column": 1,
+      "name": "agentSdkSetupNotificationId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "46ed68a70607c9bf820b0eaae670420aacfa212c018c14f90ec7175ec013fc98"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7b47bebd3f6be0755335cc0c7a69a9bc44ef16bca9f61ae135fd8443af587ca3",
+          "model": {
+            "agent": "<utf16 120 x 9007199254740974>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts#L3032",
       "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts",
       "line": 3032,
@@ -3354,6 +6060,138 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts#L4079",
+      "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts",
+      "line": 4079,
+      "column": 2,
+      "name": "_turnStopWatchKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "chatURI": "\"\"",
+            "turnId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts#L5266",
+      "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts",
+      "line": 5266,
+      "column": 2,
+      "name": "_toolCallKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "d1d4f4bed26c7c03721d7afbee1b15d85ee7ea7af705241701df238a803bc740"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "967da2c3925c1c9dbaa82472aa417117dc9c9bd766e5a70090804215e5bfb9b0",
+          "model": {
+            "chatURI": "\"\"",
+            "turnId": "\"\"",
+            "toolCallId": "<utf16 120 x 9007199254740990>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts#L5270",
+      "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts",
+      "line": 5270,
+      "column": 2,
+      "name": "_inputRequestKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "chatURI": "\"\"",
+            "requestId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/importLocalConversationToAgentSession.ts#L129",
+      "file": "src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/importLocalConversationToAgentSession.ts",
+      "line": 129,
+      "column": 1,
+      "name": "markdownParagraph",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "cd6b26f30712036af0b597cd37fad283a7db4c8d5f2dd612350ab8e63eec3c22"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "3749308e13f9bcc176c9caf57ab2576d8825e4cd35f7b27c07464446a5690845",
+          "model": {
+            "text": "<utf16 120 x 9007199254740988>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -3403,6 +6241,38 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/aiCustomizationWorkspaceService.ts#L123",
+      "file": "src/vs/workbench/contrib/chat/common/aiCustomizationWorkspaceService.ts",
+      "line": 123,
+      "column": 1,
+      "name": "getCustomizationMigrationHintDismissedStorageKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "6d635201d648d849e31c4b9ddc56b6be49b030054a1f2c1edeaf9d351a3ef3b3"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "53e959c42f4e6b28ea1c407b49344ed141073de648c170de932086b81746c077",
+          "model": {
+            "sessionType": "<utf16 120 x 9007199254740950>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/chatDailyUsage.ts#L57",
       "file": "src/vs/workbench/contrib/chat/common/chatDailyUsage.ts",
       "line": 57,
@@ -3446,6 +6316,39 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/chatSelectedModel.ts#L27",
+      "file": "src/vs/workbench/contrib/chat/common/chatSelectedModel.ts",
+      "line": 27,
+      "column": 1,
+      "name": "getSelectedModelStorageKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4d88b8edf74fa4ac30420ee8a439feaaa5957b855e2d54dae06862a570e9826e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "1b2b8b2eb697a32f842f13de8cfb537331efd24843cf5ccb34763f5a529489a5",
+          "model": {
+            "location": "<utf16 120 x 9007199254740966>",
+            "modelTarget": "undefined"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "vscode",
@@ -3495,6 +6398,269 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/languageModelSourcePresentation.ts#L46",
+      "file": "src/vs/workbench/contrib/chat/common/languageModelSourcePresentation.ts",
+      "line": 46,
+      "column": 2,
+      "name": "_key",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "ownerVendor": "\"\"",
+            "sourceId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/levelUp/illustrations/illustrationKit.ts#L130",
+      "file": "src/vs/workbench/contrib/chat/common/levelUp/illustrations/illustrationKit.ts",
+      "line": 130,
+      "column": 1,
+      "name": "path",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "429086be48a46bf11333756abe1548eb30079c87a8be7c3066d169fe4903c230"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "de9c1abc1636b4f71a6280d10f1f49807f848fb83fb28b10012cf3c4de705c30",
+          "model": {
+            "d": "\"\"",
+            "classes": "<utf16 120 x 9007199254740971>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/planAwareness/chatPlanAwareness.ts#L1095",
+      "file": "src/vs/workbench/contrib/chat/common/planAwareness/chatPlanAwareness.ts",
+      "line": 1095,
+      "column": 1,
+      "name": "getPlanOrganizationKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "host": "\"\"",
+            "login": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/widget/annotations.ts#L231",
+      "file": "src/vs/workbench/contrib/chat/common/widget/annotations.ts",
+      "line": 231,
+      "column": 1,
+      "name": "countLeadingChar",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "2f078f0003faa86f346145e6bb08b82ce79e558a935d816cb6a59e076007d06c"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "1c04245a5d35ecd7772d8f4ee11c28a34a2993ab62f733d83bce8df0c9404a40",
+          "model": {
+            "text": "\"\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\"",
+            "char": "\"\\u0000\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/debug/browser/debugChatIntegration.ts#L369",
+      "file": "src/vs/workbench/contrib/debug/browser/debugChatIntegration.ts",
+      "line": 369,
+      "column": 1,
+      "name": "formatExpressionResult",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a36642942c94eb73ef37c88d085ba2bc5e5e9ae52f789945956e96882d844048"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "603b4daa3283ca9b4946ed96d3a403235f64626edafaef298f048249c1c2a05b",
+          "model": {
+            "value": "<utf16 120 x 9007199254740981>",
+            "type": "\"xxxxxxxxx\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/debug/browser/debugChatIntegration.ts#L376",
+      "file": "src/vs/workbench/contrib/debug/browser/debugChatIntegration.ts",
+      "line": 376,
+      "column": 1,
+      "name": "formatModelDescription",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "dc9cbf645705036bd5ce638facb526ed26a48b5daaa3459d5c010d3683908aa0"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ad1d0f5540f7b0e8b711ffea5bf6ec77efae949f6d428124fd69b7fb4635c5fc",
+          "model": {
+            "name": "\"\"",
+            "value": "<utf16 120 x 9007199254740962>",
+            "type": "undefined"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/debug/common/debugger.ts#L28",
+      "file": "src/vs/workbench/contrib/debug/common/debugger.ts",
+      "line": 28,
+      "column": 1,
+      "name": "isEscaped",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "e539fc53096dc1cc95639b2e7fc47c888977646bf6166e19ac0c430754944e2c"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "bcae5e3c88d3496317a47061c3d2214ebbe4efbc0a3b4351e9798898c89c7112",
+          "model": {
+            "value": "\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"",
+            "index": "9"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/editTelemetry/browser/telemetry/agentHostEditMarkerService.ts#L759",
+      "file": "src/vs/workbench/contrib/editTelemetry/browser/telemetry/agentHostEditMarkerService.ts",
+      "line": 759,
+      "column": 1,
+      "name": "coverageGapAcknowledgementKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "resourceKey": "\"\"",
+            "acknowledgementId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/files/browser/views/explorerViewer.ts#L695",
       "file": "src/vs/workbench/contrib/files/browser/views/explorerViewer.ts",
       "line": 695,
@@ -3511,15 +6677,81 @@
           "label": "domain",
           "kind": "domain",
           "verdict": "sat",
-          "sha256": "e71f925494f2ca81dac130f7a9aad17f7afe493ffe1974b5e09a720b3ad2f636"
+          "sha256": "d36c435587f62452c4e42f858477c245318225e4fe92594777b8cb0888603d33"
         },
         {
           "label": "returns",
           "kind": "returns",
           "verdict": "sat",
-          "sha256": "e9eacdbde0c01c64bd50e5153437e66946df827ba3fdc8fc9ab6529abb1343d8",
+          "sha256": "91999af77fe15214aa86b1b08a3baeb6e5b5f533077a479d036e77dd24604ddb",
           "model": {
             "pattern": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/issue/browser/issueReporterOverlay.ts#L2573",
+      "file": "src/vs/workbench/contrib/issue/browser/issueReporterOverlay.ts",
+      "line": 2573,
+      "column": 2,
+      "name": "createDetails",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "28a0e87f2c631211810b8f0d312372266249e87e96513592441e4f68417cae34"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4f24bf47ffe674bf3438a8fd271218d8c0451901b93e61e75e94bfd1c0df3275",
+          "model": {
+            "summary": "\"\"",
+            "content": "<utf16 120 x 9007199254740949>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/mcp/common/mcpTypes.ts#L749",
+      "file": "src/vs/workbench/contrib/mcp/common/mcpTypes.ts",
+      "line": 749,
+      "column": 1,
+      "name": "mcpOAuthClientSecretStorageKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "3e6d47c5deb2e24012daf1fcd6ba3c2bac96a0ffab6d5504d76b96759b027d6e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "becc03fecc150daaeea3fee27363489157969d8c49e1fa0dcfabc90a854df061",
+          "model": {
+            "mcpServerUrl": "\"\"",
+            "clientId": "<utf16 120 x 9007199254740968>"
           }
         }
       ],
@@ -3635,15 +6867,48 @@
           "label": "domain",
           "kind": "domain",
           "verdict": "sat",
-          "sha256": "e71f925494f2ca81dac130f7a9aad17f7afe493ffe1974b5e09a720b3ad2f636"
+          "sha256": "d36c435587f62452c4e42f858477c245318225e4fe92594777b8cb0888603d33"
         },
         {
           "label": "returns",
           "kind": "returns",
           "verdict": "sat",
-          "sha256": "e9eacdbde0c01c64bd50e5153437e66946df827ba3fdc8fc9ab6529abb1343d8",
+          "sha256": "91999af77fe15214aa86b1b08a3baeb6e5b5f533077a479d036e77dd24604ddb",
           "model": {
             "pattern": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/sessions/browser/chat/sessionModelSelection.ts#L55",
+      "file": "src/vs/workbench/contrib/sessions/browser/chat/sessionModelSelection.ts",
+      "line": 55,
+      "column": 1,
+      "name": "legacyModelPickerStorageKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "5ac8aa633339471e899fdd95c68d8530ff75e6f2226477a504c308d7a8dee9fe"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "346ac421d29722575db43ec1b62bd260613f916e69ace9246861719c7e9ad1da",
+          "model": {
+            "providerId": "\"\"",
+            "sessionType": "<utf16 120 x 9007199254740954>"
           }
         }
       ],
@@ -3676,6 +6941,135 @@
           "sha256": "1a1d72ec3684414ffc1bcf3e000314ca01ec938d5372af0605cd31e1a6621413",
           "model": {
             "groupId": "<utf16 120 x 9007199254740988>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/sessions/browser/sessionInputBanners/sessionInputBannerModel.ts#L69",
+      "file": "src/vs/workbench/contrib/sessions/browser/sessionInputBanners/sessionInputBannerModel.ts",
+      "line": 69,
+      "column": 1,
+      "name": "agentCommentsBannerId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "963bf925caf4b97920d9b97a6a33a69906a96c71f49c133dea61ee57278d0d43"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "89605857cb52daa8638a508c751b28219097dc9c9b308e8e119b98679899574e",
+          "model": {
+            "sessionId": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/sessions/browser/views/sessionsListRenderers.ts#L2547",
+      "file": "src/vs/workbench/contrib/sessions/browser/views/sessionsListRenderers.ts",
+      "line": 2547,
+      "column": 1,
+      "name": "getWorkspaceSectionOnboardingTargetId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "69b56fa0083c71d6c4841d77e8c34345ccff007ae40fa6536275f259c2c3406e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "d76d720d644f8fe19c078b5f518d8cf5ebdfd2640f92cffdfe27cfabd22ed255",
+          "model": {
+            "sectionId": "<utf16 120 x 9007199254740975>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker.ts#L2313",
+      "file": "src/vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker.ts",
+      "line": 2313,
+      "column": 2,
+      "name": "_dynamicValueLabelsKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "sessionId": "\"\"",
+            "property": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/sessions/providers/agentHost/browser/localAgentHostSessionsProvider.ts#L394",
+      "file": "src/vs/workbench/contrib/sessions/providers/agentHost/browser/localAgentHostSessionsProvider.ts",
+      "line": 394,
+      "column": 2,
+      "name": "resourceSchemeForProvider",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "8439376da6d780f9af0ddd6da308660177fa977afe1d76ba23c76719df839d9d"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "1e81e4e572913c7e4648114c62da57f7e95cdbafb69aafcbf558088d60d1d24c",
+          "model": {
+            "provider": "<utf16 120 x 9007199254740982>"
           }
         }
       ],
@@ -3729,6 +7123,298 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/snippets/browser/snippetCompletionProvider.ts#L224",
+      "file": "src/vs/workbench/contrib/snippets/browser/snippetCompletionProvider.ts",
+      "line": 224,
+      "column": 1,
+      "name": "firstMatchingColumn",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "1c7f0aa848b1c1cf98a3125cd8ac5c68262c5c7f7eb69855742de89fdaa5dcc6"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "8704ab96a1c8af95cf43ea5c34c1bc572016b8a880fdc170277e8445c4901ada",
+          "model": {
+            "text": "\"xxxxxxxxxx\"",
+            "endColumn": "10",
+            "prefix": "\"xxxxxxxxxx\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/terminal/browser/chatTerminalCommandMirror.ts#L85",
+      "file": "src/vs/workbench/contrib/terminal/browser/chatTerminalCommandMirror.ts",
+      "line": 85,
+      "column": 1,
+      "name": "vtBoundaryMatches",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "8a2fd60667d80c3dde847032700cc2d07308a4efb10f3a5da8648a2101a98497"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "5a7a85950ebdd838272c22b0e02341b15fff2ffdf1258bd215e4ad623467595c",
+          "model": {
+            "newVT": "\"xxxxxxxxxx\"",
+            "oldVT": "\"xxxxxxxxxx\"",
+            "slicePoint": "9",
+            "windowSize": "9"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/commandLineAnalyzer/commandLineFileWriteAnalyzer.ts#L100",
+      "file": "src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/commandLineAnalyzer/commandLineFileWriteAnalyzer.ts",
+      "line": 100,
+      "column": 2,
+      "name": "_stripSurroundingQuotes",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "afd1d088885711927ab9dfab5848c939128a8da2bb5193d8fd60437b32050837"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "c24c15da202f76e5e9e05527cf9bc8d4e4fb1cfa9670c0e382cb65cdc2ec753c",
+          "model": {
+            "text": "\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\\\"\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/consoleCompactor/consoleCompactor.ts#L1627",
+      "file": "src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/consoleCompactor/consoleCompactor.ts",
+      "line": 1627,
+      "column": 1,
+      "name": "isEscapedByOddBackslashes",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "396b499cf742f13dff70f7ccd36f3425009a43e2db08ec6d7e48d2b3877e413a"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "32e2b6838340b327156bad6b99e6a3552df79dd20720313d15897e8835180257",
+          "model": {
+            "text": "\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"",
+            "index": "9"
+          }
+        }
+      ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/agentHost/common/localModelService.ts#L16",
+      "file": "src/vs/workbench/services/agentHost/common/localModelService.ts",
+      "line": 16,
+      "column": 1,
+      "name": "getLocalModelServerStopId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "84841533b79e997ddbbe9ea9ca86dcd63f4b55d60f7cebfab38eb09c9d8c027b"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "bc4ff051d1ff8cdbff39cc1084f499f1a5f4bc6811a0a9d84a5c8ca4d5878b5e",
+          "model": {
+            "familyId": "<utf16 120 x 9007199254740986>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/agentHost/common/localModelService.ts#L21",
+      "file": "src/vs/workbench/services/agentHost/common/localModelService.ts",
+      "line": 21,
+      "column": 1,
+      "name": "getLocalModelStopNowId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "743235b2fac1c55985d1c3fb1b231cc3775f50f99b21614e24f056daebd4173c"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4ad61e19e1c9292eb02f2e8c8509831556eb4351dd87951ae0c73104ef0f29b6",
+          "model": {
+            "operationId": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/authentication/browser/authenticationExtensionsService.ts#L276",
+      "file": "src/vs/workbench/services/authentication/browser/authenticationExtensionsService.ts",
+      "line": 276,
+      "column": 2,
+      "name": "_getKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "extensionId": "\"\"",
+            "providerId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/authentication/browser/authenticationMcpService.ts#L255",
+      "file": "src/vs/workbench/services/authentication/browser/authenticationMcpService.ts",
+      "line": 255,
+      "column": 2,
+      "name": "_getKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "390bad9df1a1664756ffc6b2a1e45accb6e94d93254b5fb0172c5fd81307e3fa"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa87dc9264e4634fbb4f9b8dd150e34e53018834462ef9dfdea8b4e2342d08e",
+          "model": {
+            "mcpServerId": "\"\"",
+            "providerId": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/authentication/browser/authenticationService.ts#L27",
+      "file": "src/vs/workbench/services/authentication/browser/authenticationService.ts",
+      "line": 27,
+      "column": 1,
+      "name": "getAuthenticationProviderActivationEvent",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4d27b37b74d821149553490617d8411231f49df93ac2d7e5d3964de811d70d96"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "39ff203c8a76143dda15da8a773289e74cc5160ea4a81e5ca2fd6dc6bfce5469",
+          "model": {
+            "id": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/editor/common/customEditorLabelService.ts#L195",
       "file": "src/vs/workbench/services/editor/common/customEditorLabelService.ts",
       "line": 195,
@@ -3751,9 +7437,9 @@
           "label": "bound",
           "kind": "bound",
           "verdict": "sat",
-          "sha256": "8a18601c6c6a662b906974850cae6295186a0d9c9d6e01afb1ff5ce34c53b0c8",
+          "sha256": "15ad74c38bbefed1b4d3f12da919f5e8c6bdbc3309b76b5eba5abe4e750c1ae4",
           "model": {
-            "path": "\".........\""
+            "path": "\"..........\""
           }
         }
       ]
@@ -3824,6 +7510,39 @@
     },
     {
       "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/preferences/browser/keybindingsEditorModel.ts#L37",
+      "file": "src/vs/workbench/services/preferences/browser/keybindingsEditorModel.ts",
+      "line": 37,
+      "column": 1,
+      "name": "createKeybindingCommandQuery",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "3e413061ed47b61714efff54569109b15b4c85e9fe89f917996822bbfee8e211"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "49c6b7283bc674fe63327233890323911d95fa0679e24b29534965d3e23baf39",
+          "model": {
+            "commandId": "<utf16 120 x 9007199254740983>",
+            "when": "undefined"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/preferences/common/preferencesValidation.ts#L96",
       "file": "src/vs/workbench/services/preferences/common/preferencesValidation.ts",
       "line": 96,
@@ -3854,6 +7573,230 @@
           }
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/search/node/ripgrepSearchUtils.ts#L12",
+      "file": "src/vs/workbench/services/search/node/ripgrepSearchUtils.ts",
+      "line": 12,
+      "column": 1,
+      "name": "anchorGlob",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a7bcd18e0b4d473b3ecb24c84ab50ccebfd519347495718333e00f9a43d07479"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "24b3461d8aed40bdc8f1026236dbacd3f403b46ef403a8e6b299707267b94bee",
+          "model": {
+            "glob": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/sessions/common/sessionsListStorage.ts#L120",
+      "file": "src/vs/workbench/services/sessions/common/sessionsListStorage.ts",
+      "line": 120,
+      "column": 1,
+      "name": "getOwnedKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "963bf925caf4b97920d9b97a6a33a69906a96c71f49c133dea61ee57278d0d43"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "89605857cb52daa8638a508c751b28219097dc9c9b308e8e119b98679899574e",
+          "model": {
+            "key": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/sessions/common/sessionsListStorage.ts#L124",
+      "file": "src/vs/workbench/services/sessions/common/sessionsListStorage.ts",
+      "line": 124,
+      "column": 1,
+      "name": "getBookkeepingKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "d9e4da607fd5c018439c57562cb25792a9b0868b8def3b20faea580097871b6a"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4a46da3adc37e2dce3a74c9ed4ec067b4a903d8592113c390e9df1cfcdb483f1",
+          "model": {
+            "key": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/sessions/common/sessionsListStorage.ts#L128",
+      "file": "src/vs/workbench/services/sessions/common/sessionsListStorage.ts",
+      "line": 128,
+      "column": 1,
+      "name": "getCombinedBookkeepingKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "12dc43de3c236363b10a37192a6f38389a0bd39cdf360938973a1d93af15eecc"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "12c184cb25a3bda425ffcf95b0146edaf3d1614d78459a33aee1c405660c1a79",
+          "model": {
+            "key": "<utf16 120 x 9007199254740971>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/sessions/common/sessionsListStorage.ts#L132",
+      "file": "src/vs/workbench/services/sessions/common/sessionsListStorage.ts",
+      "line": 132,
+      "column": 1,
+      "name": "getMergedProfileKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "ceaeb00ce2399bbf8f96410f5aa2c334bd2cf625f8c7bd65fbeb5797fb546521"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "f2cc0165ff099fe2f4f55e14cab4fc71ca3b5ab4a7b569d55828b67e49c9ffa7",
+          "model": {
+            "key": "<utf16 120 x 9007199254740972>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/views/browser/viewDescriptorService.ts#L36",
+      "file": "src/vs/workbench/services/views/browser/viewDescriptorService.ts",
+      "line": 36,
+      "column": 1,
+      "name": "getViewContainerStorageId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "d72768aea140078a9998024b500d9d3bb12319dcfd36c21cdad2f754295c8afc"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "6b44f3a919b18f0d106a64f13114e392d2cb165115ed46368d60f6d88b430328",
+          "model": {
+            "viewContainerId": "<utf16 120 x 9007199254740988>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vscode",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/services/views/common/viewContainerModel.ts#L24",
+      "file": "src/vs/workbench/services/views/common/viewContainerModel.ts",
+      "line": 24,
+      "column": 1,
+      "name": "getViewsStateStorageId",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "4388cc1b46ed1962527d9672a711df0d6a0cf8d0064b652a0e78e9a742fb2217"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "3b9b7885cf73f3561c036da5d821f8c1b1d8d0a6b4179fb29825f345b17a2267",
+          "model": {
+            "viewContainerStorageId": "<utf16 120 x 9007199254740986>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "typescript",
@@ -3887,6 +7830,37 @@
         }
       ],
       "abstract": true
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/build/webpack/plugins/jsconfig-paths-plugin.ts#L20",
+      "file": "packages/next/src/build/webpack/plugins/jsconfig-paths-plugin.ts",
+      "line": 20,
+      "column": 1,
+      "name": "hasZeroOrOneAsteriskCharacter",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "f0ad48ec5176277798d5e7ac09cd8fc9f02e6e4c73885da4ed681fdfafe054ab"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "36fd5fe81cce5d1389049c173b5248ef955b9733bc841ff224404a6ad6a638d3",
+          "model": {
+            "str": "\"xxxxxxxxxx\""
+          }
+        }
+      ]
     },
     {
       "project": "next",
@@ -3933,6 +7907,38 @@
           }
         }
       ]
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/app-render/sync-io-messages.ts#L40",
+      "file": "packages/next/src/server/app-render/sync-io-messages.ts",
+      "line": 40,
+      "column": 1,
+      "name": "thirdPartyPackageSentence",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "96d61c133939e6f84b03886e0e75d66c30f8346dad76271b10bce02bac6c04ad"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4e77c4f4b20e84df8e43c39ac12677007f1ed58ff09301d190f7099cb2e3b6cc",
+          "model": {
+            "thirdPartyPackage": "<utf16 120 x 9007199254740956>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "next",
@@ -4072,6 +8078,295 @@
           "sha256": "f468b4d5f4100f68bd2b9d1517877e5fb25ae2ff9ab4f50bba573350f83267f4",
           "model": {
             "route": "<utf16 120 x 9007199254740976>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/lib/router-utils/block-cross-site-dev.ts#L79",
+      "file": "packages/next/src/server/lib/router-utils/block-cross-site-dev.ts",
+      "line": 79,
+      "column": 1,
+      "name": "getBlockedSourceDescription",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "63619560da1c854bae065ed0544654ec55b712298c45b585397d0f832827f123"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "fb525f98efb81e789b68c802361b7760dbda4d35dbdaa1fea63c1cc23ac8b800",
+          "model": {
+            "source": "<utf16 120 x 9007199254740984>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/response-cache/index.ts#L97",
+      "file": "packages/next/src/server/response-cache/index.ts",
+      "line": 97,
+      "column": 1,
+      "name": "createCacheKey",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "777fe89407a2dcd7aa0d251b84ebd1d4905718e17a64fd96f821bf04bef89a37"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "299f67304087d1281485c4b636312a1dc59db6a94992810f79a32bdf760984d4",
+          "model": {
+            "pathname": "<utf16 120 x 9007199254740991>",
+            "invocationID": "\"\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "next",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/use-cache/use-cache-messages.ts#L156",
+      "file": "packages/next/src/server/use-cache/use-cache-messages.ts",
+      "line": 156,
+      "column": 1,
+      "name": "routePrefix",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "2680480ed02d9ed13ee64a1a08ced2002c6e824950ccacdb3fadc8f4474fe2c9"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "becce7c4c97fed600662414a77ad2cd356f1e10a68869cda5c081ecf111ea1f5",
+          "model": {
+            "route": "<utf16 120 x 9007199254740982>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "angular",
+      "source": "https://github.com/angular/angular/blob/8fcdd696dbbdf86276eeb8afe25413fa11e76115/packages/core/src/util/stringify.ts#L45",
+      "file": "packages/core/src/util/stringify.ts",
+      "line": 45,
+      "column": 1,
+      "name": "concatStringsWithSpace",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a306cfabe349251b783d263b098f45d2ead5001b94b514e76c47126d5c6b4802"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "7b83083f2585f953805df00bab1fd63f9dfd589d4b9c09b2b39361cc6445b430",
+          "model": {
+            "before": "<utf16 120 x 9007199254740991>",
+            "after": "\"x\""
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "hono",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/accept.ts#L10",
+      "file": "src/utils/accept.ts",
+      "line": 10,
+      "column": 27,
+      "name": "consumeWhitespace",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "0ca3699d1bda25a0a7ddc5bafcbae5405750aa5fe8e195dbcf5f28503cc2b9df"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "4836a28a318495f2bfbfd12a7bf1520011c7c8ea456b33d7ec51bc6a6618f93c",
+          "model": {
+            "acceptHeader": "\"          \"",
+            "startIndex": "0"
+          }
+        }
+      ]
+    },
+    {
+      "project": "hono",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/accept.ts#L20",
+      "file": "src/utils/accept.ts",
+      "line": 20,
+      "column": 34,
+      "name": "ignoreTrailingWhitespace",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "3139c453717b76bc797b721a6b5791e441135e5bbb445921aed6b209f39bad33"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "ecbdae0c08f6ec7de313854b84e87d839c2d8ff88db3359f62a9d6c33af5c4af",
+          "model": {
+            "acceptHeader": "\"          \"",
+            "startIndex": "9"
+          }
+        }
+      ]
+    },
+    {
+      "project": "hono",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/buffer.ts#L29",
+      "file": "src/utils/buffer.ts",
+      "line": 29,
+      "column": 33,
+      "name": "constantTimeEqualString",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "d50a6e2577e049ccfe02e2316e4a1b070bbd8a20224e5098e482e27f53d5b0b8"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "7924fe20a41a3426790b79e42256e93f115363f310a29efc900fdad2d3e903c1",
+          "model": {
+            "a": "\"xxxxxxxxxx\"",
+            "b": "\"xxxxxxxxxx\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "hono",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/mount.ts#L6",
+      "file": "src/utils/mount.ts",
+      "line": 6,
+      "column": 30,
+      "name": "countTrailingSlashes",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "04f86fd215dc26b90cd104206a8686023373b0791b3230b080052b34d3a4a751"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "362ca1f708eae4e8ce1bfd708a1c9fb197caf885bc305367c41ca28af81d4656",
+          "model": {
+            "path": "\"//////////\""
+          }
+        }
+      ]
+    },
+    {
+      "project": "zod",
+      "source": "https://github.com/colinhacks/zod/blob/a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f/packages/zod/src/v4/core/compile.ts#L1677",
+      "file": "packages/zod/src/v4/core/compile.ts",
+      "line": 1677,
+      "column": 1,
+      "name": "objectGuard",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "c905fb0eb15f3cff3457cca426b5f5b9d5e5261dfb3476e25fae318ba5b8c953"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ab96c8a9e550182cb61a9001541a4feec33242359851660da7a2b234eec54f95",
+          "model": {
+            "accessor": "<utf16 120 x 8936830510563322>"
           }
         }
       ],
@@ -4290,6 +8585,102 @@
           "model": {
             "value": "-1.7800590868057615e-307",
             "result": "false"
+          }
+        }
+      ]
+    },
+    {
+      "project": "pixi",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/rendering/renderers/gl/shader/program/preprocessors/insertVersion.ts#L6",
+      "file": "src/rendering/renderers/gl/shader/program/preprocessors/insertVersion.ts",
+      "line": 6,
+      "column": 1,
+      "name": "insertVersion",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "02883c890cad924b16c2986fe9b866e5aa8096664b179c0f166e03dea326acf0"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ffa4b0812d7ecf75b270853400a0f1fbbf2505dff969bceab83808ab147f8a4e",
+          "model": {
+            "src": "<utf16 120 x 9007199254740976>",
+            "isES300": "true"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "pixi",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/scene/graphics-smooth/shared/batcher/smoothShaderSource.ts#L964",
+      "file": "src/scene/graphics-smooth/shared/batcher/smoothShaderSource.ts",
+      "line": 964,
+      "column": 1,
+      "name": "wgslTextureSampleAndReturn",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "942ff780d5200126b92a4ddd983dfa5cfa3035004c1a8d71203b196e510f3a7e"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "9011b27225045c94afb4008c5e63a59ba9523a72c1c1bfb4de452f0767a23001",
+          "model": {
+            "sampleBranches": "<utf16 120 x 9007199254740768>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "pixi",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/scene/text/canvas/CanvasTextGenerator.ts#L16",
+      "file": "src/scene/text/canvas/CanvasTextGenerator.ts",
+      "line": 16,
+      "column": 1,
+      "name": "countSpaces",
+      "kind": "return",
+      "annotation": "number",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'number'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "957de39818e2b2bdce03a36ae5989be336dc06438105b8577fcb9194367ae07d"
+        },
+        {
+          "label": "bound",
+          "kind": "bound",
+          "verdict": "sat",
+          "sha256": "90d91f947a0ae6830733e13f9e4cb9c37a5af40a1b3db58b960b1616b8a179f9",
+          "model": {
+            "text": "\"xxxxxxxxxx\""
           }
         }
       ]
@@ -4530,6 +8921,38 @@
       ]
     },
     {
+      "project": "toolkit",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/util/serialize.ts#L94",
+      "file": "src/util/serialize.ts",
+      "line": 94,
+      "column": 1,
+      "name": "serializeString",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "48045c3b449ec2e978ee369b332e94f2e93a3f373dd4a42300a9a665acc2089f"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "20e4ff149c0af38bc2cbaf74995a7115e478a681811041b98920c4c6fa8a812e",
+          "model": {
+            "value": "<utf16 120 x 9007199254740990>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
       "project": "remotion",
       "source": "https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/effects/Solid.tsx#L64",
       "file": "packages/core/src/effects/Solid.tsx",
@@ -4559,6 +8982,104 @@
           }
         }
       ]
+    },
+    {
+      "project": "remotion",
+      "source": "https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/effects/webgl2-context-error.ts#L9",
+      "file": "packages/core/src/effects/webgl2-context-error.ts",
+      "line": 9,
+      "column": 34,
+      "name": "webGlContextErrorMessage",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "10990180e7f6c197993df3782f536b18eebccefd2b1aa0eae9a722824cf76232"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "ac70c77ccbf956cb33ac91829f2cfcd55154f7cc09c195f7383a356b18cf6798",
+          "model": {
+            "versionLabel": "\"WebGL2\"",
+            "effectName": "<utf16 120 x 9007199254740703>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vite",
+      "source": "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/vite/src/module-runner/sourcemap/interceptor.ts#L264",
+      "file": "packages/vite/src/module-runner/sourcemap/interceptor.ts",
+      "line": 264,
+      "column": 1,
+      "name": "stringEndsWithMethodName",
+      "kind": "return",
+      "annotation": "boolean",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'boolean'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "7d351c9d1b2e9459848ba1f5c89ae1bf18733c37d886bb73d5ee9a800b71e68c"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "4fb27b270446cbaf334ccc4dd615f359ca0c3c7cc1a03b86f5b924cd92bb0584",
+          "model": {
+            "subject": "\"\"",
+            "pattern": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
+    },
+    {
+      "project": "vite",
+      "source": "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/vite/src/shared/utils.ts#L68",
+      "file": "packages/vite/src/shared/utils.ts",
+      "line": 68,
+      "column": 1,
+      "name": "withTrailingSlash",
+      "kind": "return",
+      "annotation": "string",
+      "status": "refuted",
+      "claims": {
+        "result": "typeof result === 'string'"
+      },
+      "checks": [
+        {
+          "label": "domain",
+          "kind": "domain",
+          "verdict": "sat",
+          "sha256": "a626a6a2811b8d9e42aa0924c01030392a6cc0a1e4b9eece29e52f233273ed5f"
+        },
+        {
+          "label": "returns",
+          "kind": "returns",
+          "verdict": "sat",
+          "sha256": "b30c33aad1b5f35b50b850b8f6876039464e1fbc16e33e33fcdc8f40a0affcc5",
+          "model": {
+            "path": "<utf16 120 x 9007199254740991>"
+          }
+        }
+      ],
+      "abstract": true
     },
     {
       "project": "nest",

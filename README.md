@@ -70,16 +70,16 @@ The parser and translation are trusted. The [witness helper](src/witness.ts) is 
 
 Run `bun run scan ../app/src --details --json` to inventory TypeScript and JavaScript functions, methods and callbacks. A candidate is a body the frontend can translate without additional source dependencies. This command does not invent contracts or run a solver. Unhandled statements, including resource disposal via `using`, are rejected.
 
-[Production compatibility](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The translator handled **7,504 bodies (3.10%)** without added data assumptions, up from 147 at the original revision. Each candidate underwent in-file annotation tests and [concrete comparison](bench/corpus/differential.json) with the solver. Across 198,996 input vectors, 198,833 finished within the iteration budget. Both TypeScript compiler outputs [matched in QuickJS](bench/corpus/runtime.json) on those inputs. Most production code remains outside the model. The separate proof suite checks **216 postconditions on 72 selected bodies across all 32 repositories** and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
+[See per-project results, feature coverage and blockers](docs/production-coverage.md). The [production benchmark](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The translator handled **7,784 bodies (3.22%)** without added data assumptions, up from 147 at the original revision. Each candidate underwent in-file annotation tests and [concrete comparison](bench/corpus/differential.json) with the solver. Across 206,730 input vectors, 206,519 finished within the iteration budget. Both TypeScript compiler outputs [matched in QuickJS](bench/corpus/runtime.json) on those inputs. Most production code remains outside the model. The separate proof suite checks **216 postconditions on 72 selected bodies across all 32 repositories** and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
 
 ```sh
 bun run corpus:prove ky pixi/right remotion/transformOriginKeywordOptions
 bun run corpus:verify
 ```
 
-The [signature audit](docs/signatures.md#pinned-production-results) found 42 false-branch counterexamples and two wrong return types that replayed on both compiler outputs. [Strict multi-file builds](bench/corpus/builds.json) compare declarations and JavaScript across 13 projects. Six of 26 compiler and project combinations had pre-existing diagnostics. Adding comments left the diagnostics and every emitted file unchanged.
+The [signature audit](docs/signatures.md#pinned-production-results) found 43 false-branch counterexamples and two wrong return types that replayed on both compiler outputs. [Strict multi-file builds](bench/corpus/builds.json) compare declarations and JavaScript across 13 projects. Six of 26 compiler and project combinations had pre-existing diagnostics. Adding comments left the diagnostics and every emitted file unchanged.
 
-[The numeric stress test](bench/corpus/finite.json) asks whether finite numeric inputs guarantee a finite result. In Three.js, [smoothstep](https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L168) can return `NaN` for `(1e308, -Number.MAX_VALUE, Number.MAX_VALUE)`. Both differences overflow. The stress test is deliberately stronger than many APIs promise.
+[The numeric stress test](bench/corpus/finite.json) proved that 287 of 401 candidates return finite numbers on finite numeric inputs. Both compiler outputs reproduced 82 nonfinite results and 16 throws. Another 16 exceeded the loop bound. In Three.js, [smoothstep](https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L168) can return `NaN` for `(1e308, -Number.MAX_VALUE, Number.MAX_VALUE)`. Both differences overflow. The stress test is deliberately stronger than many APIs promise.
 
 ### Data assumptions
 
@@ -92,7 +92,7 @@ The [signature audit](docs/signatures.md#pinned-production-results) found 42 fal
 function head<T>(xs: readonly T[]) { return xs[0] }
 ```
 
-Use `dense(xs)` for a present, hole-free array with standard iteration. The checker proves the index is in bounds, including reads in the specification. Use `plainData(p)` for a present, non-array, non-callable object with ordinary, stable data properties that satisfy the declared field types. For methods and getters use `plainData(this)` and for destructured parameters use `plainData($arg0)` or `dense($arg0)`. No getters on the data fields, proxies or mutation during the call. These are explicit caller obligations. Readonly types alone cannot establish them.
+Use `dense(xs)` for a present, hole-free array with standard iteration. The checker proves the index is in bounds, including reads in the specification. For a variable index, a typical precondition is `u32(i) && i < xs.length`. Use `plainData(p)` for a present, non-array, non-callable object with ordinary, stable data properties that satisfy the declared field types. For methods and getters use `plainData(this)` and for destructured parameters use `plainData($arg0)` or `dense($arg0)`. No getters on the data fields, proxies or mutation during the call. These are explicit caller obligations. Readonly types alone cannot establish them.
 
 ## Older TypeScript
 

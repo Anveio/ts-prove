@@ -48,6 +48,13 @@ const totals = {
   changed: 0,
 };
 const results = [];
+const local: {
+  id: string;
+  version: string;
+  jsDigest: string;
+  declarationDigest: string;
+  manifest: Record<string, string>;
+}[] = [];
 type Edit = { at: number; text: string };
 // Single-line insertion preserves ASI, TS directive locations and source lines.
 // Real cases take precedence over an inert marker at the same declaration.
@@ -102,7 +109,9 @@ function editsFor(project: string, file: string, text: string, sites: Site[]) {
   return { after, count: edits.length, contracts: actual.length };
 }
 function outputs(out: string) {
-  const digest = createHash("sha256");
+  const javascript = createHash("sha256"),
+    definitions = createHash("sha256");
+  const manifest: Record<string, string> = {};
   let js = 0,
     declarations = 0;
   for (const name of (readdirSync(out, { recursive: true }) as string[]).sort()) {
@@ -110,9 +119,17 @@ function outputs(out: string) {
     else if (/\.[cm]?jsx?$/.test(name)) js++;
     else continue;
     const data = readFileSync(join(out, name));
+    manifest[name] = createHash("sha256").update(data).digest("hex");
+    const digest = name.match(/\.d\.[cm]?ts$/i) ? definitions : javascript;
     digest.update(name + "\0" + data.length + "\0").update(data);
   }
-  return { js, declarations, digest: digest.digest("hex") };
+  return {
+    js,
+    declarations,
+    jsDigest: javascript.digest("hex"),
+    declarationDigest: definitions.digest("hex"),
+    manifest,
+  };
 }
 for (const p of list) {
   // Use a fresh folder under .cache. TypeScript finds only the checked-in
@@ -215,7 +232,13 @@ for (const p of list) {
           ? actual.emitted.js + " JS + d.ts pairs equal"
           : actual.codes.length + " original diagnostics unchanged",
       );
-      return { version, ...(actual.emitted ? actual.emitted : { codes: actual.codes }) };
+      if (actual.emitted) {
+        const { js, declarations, jsDigest, declarationDigest, manifest } = actual.emitted;
+        console.log("EMIT", p.id, version, jsDigest, declarationDigest);
+        local.push({ id: p.id, version, jsDigest, declarationDigest, manifest });
+        return { version, js, declarations };
+      }
+      return { version, codes: [...actual.codes].sort((a, b) => a - b) };
     });
     results.push({
       id: p.id,
@@ -238,4 +261,11 @@ for (const p of list) {
 }
 assert.equal(totals.cleanPairs + totals.diagnosticPairs, totals.projects * 2);
 console.log(totals);
+// Compiler output is compared byte-for-byte within each platform. Expose
+// the per-file digests for independent checks. The cross-platform snapshot
+// records the comparison outcome, counts and diagnostic code multiset.
+writeFileSync(
+  join(cache, "builds-emit.json"),
+  JSON.stringify({ platform: process.platform, arch: process.arch, local }, null, 2) + "\n",
+);
 snapshot("builds.json", { totals, results });

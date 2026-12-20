@@ -30,6 +30,7 @@
     "corpus:syntax": "bun bench/corpus/conformance.ts",
     "corpus:audit": "bun bench/corpus/placement.ts && bun bench/corpus/differential.ts",
     "corpus:signatures": "bun bench/corpus/signatures.ts",
+    "corpus:report": "bun bench/corpus/report.ts",
     "corpus:finite": "bun bench/corpus/finite.ts",
     "corpus:prove": "bun bench/corpus/prove.ts",
     "corpus:emit": "bun bench/corpus/emit.ts",

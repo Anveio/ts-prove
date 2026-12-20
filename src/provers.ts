@@ -2,7 +2,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import type { Definition } from "./ir.ts";
+import type { Definition, Expr } from "./ir.ts";
+import { units } from "./smt-values.ts";
 import { modelRequest } from "./model.ts";
 import { type Query } from "./smt.ts";
 import { bits } from "./numbers.ts";
@@ -65,12 +66,40 @@ export function solveSamples(inputs: string[]) {
 // iteration. An unsatisfiable sample never establishes the universal bound.
 export function loopWitness(q: Query, d: Definition) {
   if (q.kind !== "bound" || !d.params.length || d.fields?.length) return;
-  for (const n of [42, 0, -1]) {
+  const attempts: [number, string][] = [
+    [42, ""],
+    [0, ""],
+    [-1, ""],
+  ];
+  // Repeat literal delimiters and plain characters on both sides of the
+  // budget. This covers scans in either direction without assuming progress.
+  if (d.params.some((p) => p.sort === "string" || p.kinds?.includes("string"))) {
+    const limit = (d.unroll ?? 8) + 1;
+    const alphabet = new Set(["x", " "]);
+    const seen = new Set<Expr>();
+    function visit(e: Expr) {
+      if (seen.has(e)) return;
+      seen.add(e);
+      if (e.op === "string" && e.text?.length === 1 && alphabet.size < 7) alphabet.add(e.text);
+      if (e.op === "literal" && e.value! >= 9 && e.value! <= 126 && alphabet.size < 6)
+        alphabet.add(String.fromCharCode(e.value!));
+      e.args.forEach(visit);
+    }
+    if (d.bounded) visit(d.bounded);
+    for (const c of alphabet) {
+      const word = c.repeat(limit + 1);
+      attempts.push([0, word], [limit, word], [limit + 1, word], [0, c.repeat(limit * 2 + 2)]);
+    }
+    for (const a of alphabet)
+      for (const b of alphabet)
+        if (a !== b && attempts.length < 80) attempts.push([limit + 1, a.repeat(limit) + b]);
+  }
+  for (const [n, word] of attempts) {
     const smt = q.smt.replace(
       /^\(declare-const (x(\d+)) (Float64|Units|Bool|Int|JS)\)$/gm,
       (_, id, i, sort) => {
         const p = d.params[Number(i)];
-        const empty = q.stringUnit === undefined ? "(as seq.empty Units)" : "0";
+        const empty = units(word, q.stringUnit !== undefined);
         const fallback = p.kinds?.includes("string")
           ? "(VStr " + empty + ")"
           : p.sort === "null"
@@ -94,8 +123,8 @@ export function loopWitness(q: Query, d: Definition) {
     if (smt !== q.smt && foundWitness(smt)) return { ...q, smt };
   }
 }
-export function counterexample(d: Definition, q: Query) {
-  const request = modelRequest(d, q);
+export function counterexample(d: Definition, q: Query, stringLimit?: number) {
+  const request = modelRequest(d, q, stringLimit);
   return request.decode(z3(["-in", "-smt2", "-T:60", "-memory:1024"], request.smt));
 }
 export const project = '{"name":"contracts","native-extensions":["nat"]}\n';

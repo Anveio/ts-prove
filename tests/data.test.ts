@@ -76,7 +76,7 @@ test("array bounds are proved on the path of the read, including inside the spec
         .replace("result,xs[0]", "result,xs[1]"),
     ).query.kind,
   ).toBe("access");
-  expect(() => def(src.replace("xs[0];", "xs[xs.length];"))).toThrow();
+  expect(fail(src.replace("xs[0];", "xs[xs.length];")).query.kind).toBe("access");
   expect(() => def(src.replace("@requires dense(xs)", ""))).toThrow();
 });
 test("for of dense arrays and tuples proves the bound rather than assuming the iteration count", () => {
@@ -98,3 +98,66 @@ test("a dense input length is a uint32 and never negative zero", () => {
   expect(check(def(text)).claims).toBe(1);
   expect(fail(text.replace("u32(result)", "result<4294967295")).model?.result).toBe("4294967295");
 });
+
+test("symbolic reads require a valid integer in range on the executing path", () => {
+  const src = `/** @requires dense(xs) @requires xs.length===2 @requires u32(i)&&i<xs.length
+    @ensures Object.is(result,xs[i]) @ensures i!==0||Object.is(result,xs[0]) */
+  function pick(xs:number[],i:number){return xs[i];}`;
+  expect(check(def(src)).claims).toBe(2);
+  for (const value of ["-1", "0.5", "2", "NaN", "Infinity", "-Infinity", "4294967295"]) {
+    const miss = fail(src.replace("u32(i)&&i<xs.length", "Object.is(i," + value + ")"));
+    expect(miss.query.kind).toBe("access");
+    expect(Object.keys(miss.model!).some((k) => k.includes("?"))).toBe(false);
+  }
+  const negative = src.replace("u32(i)&&i<xs.length", "Object.is(i,-0) && Number.isNaN(xs[0])");
+  expect(check(def(negative)).claims).toBe(2);
+  const counter = fail(negative.replace("Object.is(result,xs[i])", "result===xs[i]"));
+  expect(counter.query.kind).toBe("ensures");
+  expect(counter.model?.["xs[0]"]).toBe("NaN");
+  expect(counter.model?.["i"]).toBe("-0");
+  const guarded = `/** @requires dense(xs) @ensures !u32(i)||i>=xs.length||Object.is(result,xs[i]) */
+  function pick(xs:number[],i:number){if(!Number.isInteger(i)||i<0||i>=xs.length)return;return xs[i];}`;
+  expect(check(def(guarded)).claims).toBe(1);
+  expect(fail(guarded.replace("!Number.isInteger(i)||", "")).query.kind).toBe("access");
+  expect(fail(src.replace("u32(i)&&i<xs.length", "xs[i]===0 && u32(i)&&i<xs.length")).query.kind).toBe(
+    "access",
+  );
+}, 30000);
+
+test("index equality determines when symbolic projections alias", () => {
+  const src = `/** @requires dense(a) @requires dense(b) @requires a===b
+   @requires u32(i)&&i<a.length @requires u32(j)&&j<b.length @requires i===j
+   @ensures Object.is(result,b[j]) */
+ function read(a:number[],b:number[],i:number,j:number){return a[i];}`;
+  expect(check(def(src)).claims).toBe(1);
+  expect(fail(src.replace("@requires a===b", "")).query.kind).toBe("ensures");
+  expect(fail(src.replace("@requires i===j", "")).query.kind).toBe("ensures");
+  expect(
+    fail(
+      src
+        .replace("i===j", "Object.is(i,0)&&Object.is(j,-0)&&Object.is(a[i],-0)")
+        .replace("Object.is(result,b[j])", "Object.is(b[j],0)"),
+    ).model?.["b[0]"],
+  ).toBe("-0");
+  const self = src.replace("b[j]", "a[j]").replace("@requires a===b", "");
+  expect(check(def(self)).claims).toBe(1);
+  const different = src.replace("b:number[]", "b:string[]");
+  expect(fail(different).query.kind).toBe("domain");
+}, 30000);
+
+test("dynamic reads distinguish tuples, known lengths and unmodeled objects", () => {
+  const pair = `/** @requires dense(p) @requires i===0||i===1
+  @ensures i!==1||typeof result==='string' @ensures i!==0||typeof result==='number' */
+  function f(p:readonly [number,string],i:number){return p[i];}`;
+  expect(check(def(pair)).claims).toBe(2);
+  expect(fail(pair.replace("i===0||i===1", "i===2")).query.kind).toBe("access");
+  const fresh = `/** @ensures i!==1||result==='ok' @ensures i===0||i===1||result===undefined */
+ function f(i:number){return [1,'ok'][i];}`;
+  expect(check(def(fresh)).claims).toBe(2);
+  expect(fail(fresh.replace("i!==1", "i!==0")).query.kind).toBe("ensures");
+  expect(() => def(fresh.replace("[1,'ok']", "({ok:1})"))).toThrow(/Dynamic/);
+  const last = `/** @requires dense(xs) @requires xs.length===2 @ensures Object.is(xs[result],xs[1]) */
+   function index(xs:number[]){return xs.length-1;}`;
+  expect(check(def(last)).claims).toBe(1);
+  expect(fail(last.replace("length-1", "length")).query.kind).toBe("access");
+}, 30000);

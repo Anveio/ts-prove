@@ -4,26 +4,26 @@
     "7.1.2"
   ],
   "totals": {
-    "files": 3075,
-    "markers": 7504,
-    "cleanPairs": 6149,
+    "files": 3182,
+    "markers": 7784,
+    "cleanPairs": 6363,
     "diagnosticPairs": 1,
     "changes": 0
   },
   "results": [
     {
       "id": "vscode",
-      "files": 2096,
-      "markers": 5621,
-      "cleanPairs": 4192,
+      "files": 2159,
+      "markers": 5789,
+      "cleanPairs": 4318,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "0e8b0684800f7f02bc3066ff54a253064d13ab6d0583daba712cdde21bfb7d57"
+      "digest": "f0488f36b53ad80468a391d88f6cd3f17000454573bcfd9890544d7bf7794526"
     },
     {
       "id": "typescript",
       "files": 24,
-      "markers": 99,
+      "markers": 101,
       "cleanPairs": 48,
       "diagnosticPairs": 0,
       "changes": 0,
@@ -31,48 +31,48 @@
     },
     {
       "id": "next",
-      "files": 260,
-      "markers": 509,
-      "cleanPairs": 520,
+      "files": 278,
+      "markers": 538,
+      "cleanPairs": 556,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "380224d61863e5aa09b21dda51ced30ef4d52706d1d0f3ae6293f44d190c04be"
+      "digest": "fb469018744f573c237b6849f97f2adcf06bfc83f726d32dfcb1f03e65028522"
     },
     {
       "id": "angular",
-      "files": 58,
-      "markers": 92,
-      "cleanPairs": 116,
+      "files": 60,
+      "markers": 95,
+      "cleanPairs": 120,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "05b8bdc81505a3d539aca436c93fe894a8531bd803fdba8a7d2fa6232eeaf71e"
+      "digest": "26a5ef642a06df085a9cf487a727ea544e3fa359c9f45e0bfd6abe25155b6269"
     },
     {
       "id": "vue",
-      "files": 9,
-      "markers": 12,
-      "cleanPairs": 18,
+      "files": 10,
+      "markers": 15,
+      "cleanPairs": 20,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "d1a268852d53e318ef3912f5e410f88f40230899147ed8cb38f3f6b26f87de60"
+      "digest": "e6eb505794d6843f1f2194a7f1aefcc0ee495f1ca90754ed761519d327866b9b"
     },
     {
       "id": "hono",
-      "files": 27,
-      "markers": 38,
-      "cleanPairs": 54,
+      "files": 29,
+      "markers": 43,
+      "cleanPairs": 58,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "692f6f09fe933c6bb304c2f1f4a51ad4521713e2b56d6e064388b3236577f53b"
+      "digest": "1021c5b6107551b98c31b1e30c53a665c36d2f2f01445aeff0175f20da439831"
     },
     {
       "id": "zod",
-      "files": 9,
-      "markers": 40,
-      "cleanPairs": 18,
+      "files": 10,
+      "markers": 41,
+      "cleanPairs": 20,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "35e484b2486eaacabdd4d75670c1a17ba97ccd481a4dbc7ca5880e4a2848da5d"
+      "digest": "d5c5e878c75f0ce13cd02a39b18927832c481abc9d1a378f30949f4e5ee01c2f"
     },
     {
       "id": "date",
@@ -95,7 +95,7 @@
     {
       "id": "three",
       "files": 174,
-      "markers": 409,
+      "markers": 416,
       "cleanPairs": 347,
       "diagnosticPairs": 1,
       "changes": 0,
@@ -103,12 +103,12 @@
     },
     {
       "id": "pixi",
-      "files": 61,
-      "markers": 97,
-      "cleanPairs": 122,
+      "files": 64,
+      "markers": 103,
+      "cleanPairs": 128,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "79c94a1e111e861470ecf5f10882b569f9aa414ca992fc354f31d74e9936f37c"
+      "digest": "5723baaffe7199c98dc2a0c0c35d8045bf0330a70025ac1c1024f8060ea021be"
     },
     {
       "id": "query",
@@ -121,12 +121,12 @@
     },
     {
       "id": "immer",
-      "files": 5,
-      "markers": 9,
-      "cleanPairs": 10,
+      "files": 6,
+      "markers": 13,
+      "cleanPairs": 12,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "44fcffe09962d442ab6f5e2f1df96fa57f402d3830969eba6cfdebb728562189"
+      "digest": "323726226044204228972bebfc7183634a908c797e1797a3cb58c1d710ea09ce"
     },
     {
       "id": "redux",
@@ -148,17 +148,17 @@
     },
     {
       "id": "pattern",
-      "files": 2,
-      "markers": 12,
-      "cleanPairs": 4,
+      "files": 3,
+      "markers": 13,
+      "cleanPairs": 6,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "2ee7622d2f9dc90962a2ce59cbbd105e76fde2b15d5c809cd8a43252c8115325"
+      "digest": "5cc8fc6f0cbe4d959943d97cc8f6c5e80b4a78ec64de1db328f9122d8c8afd9c"
     },
     {
       "id": "toolkit",
       "files": 74,
-      "markers": 78,
+      "markers": 80,
       "cleanPairs": 148,
       "diagnosticPairs": 0,
       "changes": 0,
@@ -166,12 +166,12 @@
     },
     {
       "id": "remotion",
-      "files": 59,
-      "markers": 128,
-      "cleanPairs": 118,
+      "files": 61,
+      "markers": 133,
+      "cleanPairs": 122,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "d71a1c0fecccdf9d33e3aee922aea025480d6082ad8d8abea0377de7f734f44b"
+      "digest": "e9059cb22302c40a24dfbe6def80f6fe42f4cc18dcda3e1a7fcdfd4f6616f8e8"
     },
     {
       "id": "rxjs",
@@ -184,35 +184,35 @@
     },
     {
       "id": "vite",
-      "files": 39,
-      "markers": 77,
-      "cleanPairs": 78,
+      "files": 41,
+      "markers": 90,
+      "cleanPairs": 82,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "3c49093d6201f904b2f9201ca1800717e53f8a2e57c77f80ca76552cb8ce9ce0"
+      "digest": "398d072e6a31e270591f264719951a2aff6222fed1b61a7f28093ad1da27013c"
     },
     {
       "id": "nest",
-      "files": 32,
-      "markers": 56,
-      "cleanPairs": 64,
+      "files": 38,
+      "markers": 81,
+      "cleanPairs": 76,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "3c6fd6735246f076a60416175f55b794165a939490fa94391e9fc269c39b9fdb"
+      "digest": "b822c0048105bbbfcbfadff5b39c83083841f238dfe9fa53614aeaf05921bb42"
     },
     {
       "id": "trpc",
-      "files": 13,
-      "markers": 30,
-      "cleanPairs": 26,
+      "files": 17,
+      "markers": 34,
+      "cleanPairs": 34,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "9b809d0adfebf7ade25eca627aa1db0a6f4b289dedcb090aecd02e8f198c0e6f"
+      "digest": "792bd740ca30baeaa2c65cbca7bb92285fe1039ad7c87109659cc681585b3d35"
     },
     {
       "id": "is",
       "files": 1,
-      "markers": 13,
+      "markers": 14,
       "cleanPairs": 2,
       "diagnosticPairs": 0,
       "changes": 0,
@@ -283,12 +283,12 @@
     },
     {
       "id": "effector",
-      "files": 7,
-      "markers": 13,
-      "cleanPairs": 14,
+      "files": 8,
+      "markers": 14,
+      "cleanPairs": 16,
       "diagnosticPairs": 0,
       "changes": 0,
-      "digest": "23526a20052e81b63559e63237c9919afaa51f9ff4be7a13943a6140c79f532f"
+      "digest": "a29d468a56abea20c9479ee51a9af024081a74342502355dd2dfaf832cd90175"
     },
     {
       "id": "tslib",

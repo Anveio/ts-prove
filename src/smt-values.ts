@@ -1,4 +1,5 @@
 import type { Expr, Kind, Sort } from "./ir.ts";
+import type { dictionary } from "./lengths.ts";
 import { kinds, requireThat } from "./ir.ts";
 
 const names: Record<Kind, string> = {
@@ -53,7 +54,7 @@ function presence(sort: Kind | "unknown", x: string, byLength: boolean): string 
     case "number":
       return `(not (or (fp.isNaN ${x}) (fp.isZero ${x})))`;
     case "string":
-      return byLength ? `(> ${x} 0)` : `(> (seq.len ${x}) 0)`;
+      return byLength ? `(distinct ${x} 0)` : `(> (seq.len ${x}) 0)`;
     case "bigint":
       return `(distinct ${x} 0)`;
     case "boolean":
@@ -88,10 +89,21 @@ export function equalTerm(sort: Sort, a: string, b: string, same: boolean) {
     return `(ite (and ${is("number", a)} ${is("number", b)}) (fp.eq (getNum ${a}) (getNum ${b})) (= ${a} ${b}))`;
   return `(= ${a} ${b})`;
 }
-export function valueTerm(e: Expr, a: string, b: string, byLength = false): string {
+export function valueTerm(
+  e: Expr,
+  a: string,
+  b: string,
+  byLength = false,
+  dict?: ReturnType<typeof dictionary>,
+): string {
+  const len = (x: string) => (dict ? dict.length(x) : x);
+  if (dict && (e.op === "startsWith" || e.op === "endsWith" || e.op === "includes")) {
+    requireThat(e.args[1].op === "string", "Expected a known literal");
+    return dict.test(a, e.op, e.args[1].text!);
+  }
   switch (e.op) {
     case "string":
-      return units(e.text!, byLength);
+      return dict ? dict.tag(e.text!) : units(e.text!, byLength);
     case "bigint":
       return integerLiteral(e.text!);
     case "undefined":
@@ -113,9 +125,9 @@ export function valueTerm(e: Expr, a: string, b: string, byLength = false): stri
     case "truthy":
       return presence(e.args[0].sort, a, byLength);
     case "length":
-      return `((_ to_fp_unsigned 11 53) RNE ((_ int_to_bv 53) ${byLength ? a : "(seq.len " + a + ")"}))`;
+      return `((_ to_fp_unsigned 11 53) RNE ((_ int_to_bv 53) ${byLength ? len(a) : "(seq.len " + a + ")"}))`;
     case "concat":
-      return byLength ? `(+ ${a} ${b})` : `(seq.++ ${a} ${b})`;
+      return byLength ? `(+ ${len(a)} ${len(b)})` : `(seq.++ ${a} ${b})`;
     case "validLength":
       return `(validLength ${a})`;
     case "startsWith":
@@ -125,8 +137,44 @@ export function valueTerm(e: Expr, a: string, b: string, byLength = false): stri
     case "includes":
       return byLength ? `(<= ${b} ${a})` : `(seq.contains ${a} ${b})`;
     case "charAt":
-      return `(seq.at ${a} ${e.value})`;
+    case "relativeAt":
+    case "charCodeAt": {
+      const relative = e.op === "relativeAt";
+      if (byLength) {
+        requireThat(
+          e.value !== undefined && e.op !== "charCodeAt",
+          "No length abstraction for this code unit read",
+        );
+        if (dict) return dict.at(a, relative ? -e.value : e.value);
+        return relative ? `(ite (>= ${a} ${e.value}) 1 0)` : `(ite (> ${a} ${e.value}) 1 0)`;
+      }
+      let n: string;
+      if (e.value !== undefined) n = relative ? `(- (seq.len ${a}) ${e.value})` : String(e.value);
+      else {
+        const pos = `(ubv_to_int ((_ fp.to_ubv 53) RTZ (fp.abs ${b})))`;
+        const index = relative ? `(ite (fp.lt ${b} (_ +zero 11 53)) (- (seq.len ${a}) ${pos}) ${pos})` : pos;
+        // -1 is always out of range, including when b is NaN, infinite
+        // or too large for the unsigned conversion to be meaningful.
+        n = `(ite (${relative ? "safe" : "index53"} ${b}) ${index} (- 1))`;
+      }
+      if (e.op === "charCodeAt")
+        return `(ite (and (<= 0 ${n}) (< ${n} (seq.len ${a}))) ((_ to_fp_unsigned 11 53) RNE (seq.nth ${a} ${n})) (_ NaN 11 53))`;
+      return `(seq.at ${a} ${n})`;
+    }
+    case "sliceRange": {
+      const size = byLength ? len(a) : `(seq.len ${a})`;
+      const pos = (n: number) =>
+        n < 0 ? `(ite (>= ${size} ${-n}) (- ${size} ${-n}) 0)` : `(ite (>= ${size} ${n}) ${n} ${size})`;
+      const from = pos(e.value!),
+        end = e.text === undefined ? size : pos(Number(e.text));
+      if (byLength) return `(ite (> ${end} ${from}) (- ${end} ${from}) 0)`;
+      return `(seq.extract ${a} ${from} (- ${end} ${from}))`;
+    }
     case "slice":
+      if (byLength) {
+        const n = `(ite (> ${len(a)} ${e.value}) (- ${len(a)} ${e.value}) 0)`;
+        return e.text === undefined ? n : `(ite (< ${n} ${e.text}) ${n} ${e.text})`;
+      }
       return `(seq.extract ${a} ${e.value} ${e.text ?? "(seq.len " + a + ")"})`;
     default:
       throw Error("No model for " + e.op);

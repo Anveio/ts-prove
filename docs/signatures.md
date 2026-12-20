@@ -52,7 +52,7 @@ The [demo](../bench/corpus/guard-demo.ts) supplies its own callers. In the appli
 - The model assumes callers honor the declared parameters, including strict nullability. It uses ordinary ECMAScript values with standard built-ins in initialized modules. A missing or opaque input annotation may be widened to all values. Proofs on that larger domain are valid under the narrower input contract. A possible violation relying on a widened domain is marked unsupported. No `@requires` comment is assumed by these commands.
 - `verified` means all obligations passed under the model. `refuted` can mean a false implication or wrong return value, a possible abrupt completion, or a feasible extra iteration. Read the failing check label. A reachable throw can be intentional. A bound failure calls for a stronger argument or a larger checked bound. No termination verdict is inferred beyond it.
 - `empty`, `unsupported` and `inconclusive` get no proof credit. A missing solver, unknown answer or timeout cannot verify a function. The commands exit unsuccessfully on any gap, parse failure, zero selected declarations or an unexpected `--expect` count. `--json` preserves locations, checks, reasons, model values and whether the input domain was widened.
-- Strings use UTF-16. If nothing observes contents, an integer length in the ECMAScript range suffices. A repeated code unit may witness a violation for content-sensitive checks. A successful proof can never rely on such a restricted sample. A model like `<utf16 120 x 8001>` means 8,001 repetitions of code unit 120. Bounds close to `2^53−1` exceed real engine allocation limits. The audit lists them separately.
+- Strings use UTF-16. If nothing observes contents, an integer length in the ECMAScript range suffices. A repeated code unit may witness a violation for content-sensitive checks. A successful proof can never rely on such a restricted sample. A model like `<utf16 120 x 8001>` means 8,001 repetitions of code unit 120. `<utf16 length 8001>` describes an output by length alone. A displayed prefix followed by an ellipsis omits later units. Bounds close to `2^53−1` exceed real engine allocation limits. The audit lists them separately.
 
 ## Pinned production results
 
@@ -60,9 +60,9 @@ The [demo](../bench/corpus/guard-demo.ts) supplies its own callers. In the appli
 
 | Implementation annotation | Total | Body unsupported | Additional unsupported | Verified | Failing obligation |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Explicit type predicate | 2,959 | 2,486 | 285 | 146 | 42 |
-| Ordinary return | 108,819 | 106,260 | 1,249 | 1,253 | 57 |
+| Explicit type predicate | 2,959 | 2,480 | 290 | 146 | 43 |
+| Ordinary return | 108,819 | 106,068 | 1,273 | 1,283 | 195 |
 
-All 42 predicate failures were false-branch counterexamples. The 57 ordinary failures split into two wrong result types, 35 reachable throws, eight loop-bound failures and 12 theoretical string-length overflows. The 42 predicate failures, two wrong results and 35 throws replayed on both compiler outputs. The 20 other cases have no engine replay. Empty and inconclusive counts were zero.
+All 43 predicate failures were false-branch counterexamples. The 195 ordinary failures split into two wrong result types, 35 reachable throws, 26 loop-bound failures and 132 theoretical string-length overflows. The 43 predicate failures, two wrong results and 35 throws replayed on both compiler outputs. The remaining 158 cases have no engine replay. Empty and inconclusive counts were zero.
 
 Use `bun run corpus:fetch` and `bun run corpus:scan` before `bun run corpus:signatures`. The runner records per-body rows in `.cache/analysis/signatures-all.json` and keeps the exact SMT queries by digest. The [corpus protocol](../bench/corpus/README.md) explains project selection and the other experiments. Counts from different experiments overlap.

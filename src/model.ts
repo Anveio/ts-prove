@@ -3,7 +3,6 @@ import { kinds, requireThat, type Definition, type Sort } from "./ir.ts";
 import { is, project } from "./smt-values.ts";
 import type { Query } from "./smt.ts";
 
-const stringLimit = 32;
 function fromBits(input: string) {
   requireThat(/^#x[0-9a-f]{16}$/i.test(input), "Missing Float64");
   const view = new DataView(new ArrayBuffer(8));
@@ -12,7 +11,11 @@ function fromBits(input: string) {
   return Object.is(v, -0) ? "-0" : String(v);
 }
 // Request typed projections only. Never parse a solver term as executable code.
-export function modelRequest(d: Definition, q: Query) {
+export function modelRequest(d: Definition, q: Query, stringLimit = 32) {
+  requireThat(
+    Number.isInteger(stringLimit) && stringLimit >= 1 && stringLimit <= 8192,
+    "Invalid model string bound",
+  );
   const data: string[] = [],
     names: string[] = [];
   const add = (sort: string, term: string) => {
@@ -26,7 +29,7 @@ export function modelRequest(d: Definition, q: Query) {
     };
   };
   type Reader = (v: Map<string, string>) => string;
-  function read(sort: Sort, x: string): Reader {
+  function read(sort: Sort, x: string, output = false): Reader {
     if (sort === "number") {
       const bits = add("(_ BitVec 64)", `(ite (fp.isNaN ${x}) #x7ff8000000000000 (fp.to_ieee_bv ${x}))`);
       return (v) => fromBits(bits(v));
@@ -42,7 +45,15 @@ export function modelRequest(d: Definition, q: Query) {
         const length = add("Int", x);
         return (v) => {
           const n = Number(length(v));
+          if (n < 0 && q.words) {
+            const word = q.words[-1 - n];
+            requireThat(word !== undefined, "Unknown literal string tag");
+            return JSON.stringify(word);
+          }
           requireThat(Number.isSafeInteger(n) && n >= 0, "Invalid string length");
+          // Length-only reasoning determines the length of a derived
+          // result, but the input filler need not match its contents.
+          if (output && n > 0) return "<utf16 length " + n + ">";
           return n <= stringLimit
             ? JSON.stringify(String.fromCharCode(unit).repeat(n))
             : "<utf16 " + unit + " x " + n + ">";
@@ -68,7 +79,7 @@ export function modelRequest(d: Definition, q: Query) {
         const n = add("Int", project(k, x));
         return (v) => "<" + k + " " + n(v) + ">";
       }
-      return read(k, project(k, x));
+      return read(k, project(k, x), output);
     });
     return (v) => readers[Number(tag(v))](v);
   }
@@ -76,7 +87,11 @@ export function modelRequest(d: Definition, q: Query) {
     p.name,
     read(p.sort, "x" + i),
   ]);
-  if (q.kind === "ensures") items.push(["result", read(d.body.sort, "result")]);
+  if (q.kind === "ensures") items.push(["result", read(d.body.sort, "result", true)]);
+  const positions = (d.projections ?? []).map((p) => ({
+    name: items[p.field][0],
+    get: read("number", "readIndex" + p.field),
+  }));
   const slots = new Map<string, { key: string; get: Reader }[]>();
   if (q.kind === "ensures")
     for (const [id, v] of allocations(d.body)) {
@@ -85,7 +100,7 @@ export function modelRequest(d: Definition, q: Query) {
         tag,
         v.args.map((child, i) => ({
           key: v.op === "newArray" ? "[" + i + "]" : "." + v.keys![i],
-          get: read(child.sort, slot(v, i)),
+          get: read(child.sort, slot(v, i), true),
         })),
       );
     }
@@ -103,6 +118,19 @@ export function modelRequest(d: Definition, q: Query) {
       values.set(m[1], m[2].replace(/^\(-\s+(\d+)\)$/, "-$1"));
     }
     const model = Object.fromEntries(items.map(([k, get]) => [k, get(values)])) as Record<string, string>;
+    for (const p of positions) {
+      const i = Number(p.get(values));
+      const base = p.name.split("[")[0];
+      if (Number.isInteger(i) && i >= 0 && i < Number(model[base + ".length"])) {
+        const key = base + "[" + i + "]";
+        requireThat(
+          !Object.hasOwn(model, key) || model[key] === model[p.name],
+          "Inconsistent input projections",
+        );
+        model[key] = model[p.name];
+      }
+      delete model[p.name];
+    }
     for (const key of Object.keys(model)) {
       const item = key.match(/^([^[]+)\[(\d+)\]$/);
       if (item && Number(model[item[1] + ".length"]) <= Number(item[2])) delete model[key];

@@ -13,12 +13,12 @@
     "onlyParserDiagnostic": 0,
     "onlyCompilerDiagnostic": 55,
     "bodies": 12810,
-    "candidates": 4450,
+    "candidates": 4465,
     "placementFailures": 12,
     "checkedIndividually": 70,
     "emitChanges": 0,
-    "identicalUnits": 1307,
-    "identicalMarkers": 4380
+    "identicalUnits": 1308,
+    "identicalMarkers": 4395
   },
   "categories": {
     "Symbols": {
@@ -439,12 +439,12 @@
       "onlyParserDiagnostic": 0,
       "onlyCompilerDiagnostic": 0,
       "bodies": 1604,
-      "candidates": 291,
+      "candidates": 293,
       "placementFailures": 4,
       "checkedIndividually": 31,
       "emitChanges": 0,
-      "identicalUnits": 126,
-      "identicalMarkers": 260
+      "identicalUnits": 127,
+      "identicalMarkers": 262
     },
     "es7": {
       "fixtures": 45,
@@ -507,12 +507,12 @@
       "onlyParserDiagnostic": 0,
       "onlyCompilerDiagnostic": 1,
       "bodies": 1433,
-      "candidates": 507,
+      "candidates": 511,
       "placementFailures": 1,
       "checkedIndividually": 5,
       "emitChanges": 0,
       "identicalUnits": 110,
-      "identicalMarkers": 502
+      "identicalMarkers": 506
     },
     "externalModules": {
       "fixtures": 227,
@@ -694,12 +694,12 @@
       "onlyParserDiagnostic": 0,
       "onlyCompilerDiagnostic": 12,
       "bodies": 629,
-      "candidates": 292,
+      "candidates": 293,
       "placementFailures": 0,
       "checkedIndividually": 0,
       "emitChanges": 0,
       "identicalUnits": 139,
-      "identicalMarkers": 292
+      "identicalMarkers": 293
     },
     "jsx": {
       "fixtures": 211,
@@ -898,12 +898,12 @@
       "onlyParserDiagnostic": 0,
       "onlyCompilerDiagnostic": 0,
       "bodies": 3765,
-      "candidates": 2079,
+      "candidates": 2087,
       "placementFailures": 2,
       "checkedIndividually": 10,
       "emitChanges": 0,
       "identicalUnits": 328,
-      "identicalMarkers": 2069
+      "identicalMarkers": 2077
     },
     "typings": {
       "fixtures": 9,

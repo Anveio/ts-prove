@@ -1,8 +1,8 @@
 # TypeScript proof support
 
-Run `bun run features` to reproduce these 93 probes. The [source and predicates](../bench/features.ts) specify the exact scope. A row covers its example within the [model assumptions](../AGENTS.md), not every use of a language feature.
+Run `bun run features` to reproduce these 111 probes. The [source and predicates](../bench/features.ts) specify the exact scope. A row covers its example within the [model assumptions](../AGENTS.md), not every use of a language feature.
 
-For each of 59 accepted examples the checker proves the stated property on a nonempty domain and finds a counterexample to its logical negation. Another 8 examples must fail a specific proof obligation and 26 must be rejected for a specific translation error. A crash, timeout or missing model cannot count as a successful test.
+For each of 72 accepted examples the checker proves the stated property on a nonempty domain and finds a counterexample to its logical negation. Another 9 examples must fail a specific proof obligation and 30 must be rejected for a specific translation error. A crash, timeout or missing model cannot count as a successful test.
 
 AnTT rows check the unsigned lowering here. The [native workflow](../.github/workflows/verdict.yml) separately builds the two production translation suites on Linux. JS and TSX probes cover selected bodies in those files. They do not verify application builds or rendering.
 
@@ -54,6 +54,17 @@ AnTT rows check the unsigned lowering here. The [native workflow](../.github/wor
 | 32-bit multiplication and leading zeros | Z3 |
 | BigInt division and remainder | Z3 |
 | UTF-16 code units | Z3 |
+| String index returns undefined out of range | Z3 |
+| Negative relative string index | Z3 |
+| Code units and lone surrogates | Z3 |
+| Dynamic index truncation | Z3 |
+| Negative slice endpoints | Z3 |
+| Substring exchanges endpoints | Z3 |
+| Template with string and boolean parts | Z3 |
+| String concat with primitives | Z3 |
+| Explicit Boolean conversion | Z3 |
+| Explicit Number conversion of boolean | Z3 |
+| Explicit string conversion of a literal | Z3 |
 | String slice | Z3 |
 | String prefix, suffix and search | Z3 |
 | String concatenation with a length bound | Z3 |
@@ -75,6 +86,8 @@ AnTT rows check the unsigned lowering here. The [native workflow](../.github/wor
 | Dense array index with guard | Z3 |
 | Rest parameters and for-of | Z3 |
 | Getter and explicit receiver | Z3 |
+| Symbolic dense reads agree | Z3 |
+| Tuple selection | Z3 |
 | Fresh records, arrays and aliases | Z3 |
 | Fresh literal spread | Z3 |
 
@@ -93,6 +106,7 @@ AnTT rows check the unsigned lowering here. The [native workflow](../.github/wor
 | Reachable throw | Fails returns check |
 | BigInt zero divisor | Fails returns check |
 | Unproved loop limit | Fails bound check |
+| Unchecked symbolic array index | Fails access check |
 | Out-of-bounds array read | Fails access check |
 | Index guard justified only by its own read | Fails access check |
 | Cast used as a runtime guarantee | Fails ensures check |
@@ -114,11 +128,15 @@ AnTT rows check the unsigned lowering here. The [native workflow](../.github/wor
 | Receiver mutation | Rejected at translation |
 | Private slots | Rejected at translation |
 | Decorated class | Rejected at translation |
+| Nullish source of an empty object binding | Rejected at translation |
+| Non-iterable source of an empty array binding | Rejected at translation |
 | Resource disposal | Rejected at translation |
 | Exception handler | Rejected at translation |
 | For-in enumeration | Rejected at translation |
+| Dynamic numeric interpolation | Rejected at translation |
+| String conversion with possible object hooks | Rejected at translation |
 | Unspecified field read | Rejected at translation |
-| Variable index outside the supported fragment | Rejected at translation |
+| Unspecified array access | Rejected at translation |
 | Sparse array literal | Rejected at translation |
 | Dynamic object keys | Rejected at translation |
 | Arbitrary loose equality | Rejected at translation |

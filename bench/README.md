@@ -1,5 +1,7 @@
 # Benchmarking annotation-only verification
 
+For the larger experiment, see [coverage across 32 repositories](../docs/production-coverage.md) and the [reproduction protocol](corpus/README.md). The smaller benchmark below tests historical compatibility and migrations into Rattle.
+
 [Fixture definitions](fixtures.ts) identify each full file by commit and SHA-256. The harness adds only JSDoc comments. It removes those exact comments and checks the original hash before verification. Source files stay in a local cache. The upstream projects do not have to adopt this tool.
 
 ## Local proof checks

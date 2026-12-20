@@ -1,4 +1,5 @@
 import { construct } from "./aggregate.ts";
+import { converted, joinText, textOf, unit, segment } from "./strings.ts";
 import { DataInputs, bindPattern, dataMarkers, markerPattern, receiverType } from "./data.ts";
 import { fileConst, inline } from "./inline.ts";
 import { execute } from "./flow.ts";
@@ -8,7 +9,7 @@ import {
   arithmetic,
   coalesce,
   equality,
-  isIndex,
+  stringValue,
   missing,
   not,
   nullish,
@@ -587,6 +588,12 @@ function readBody(
       if (!constants.includes(found)) constants.push(found);
       return lit(found.value);
     }
+    if (ts.isTemplateExpression(x)) {
+      const parts = [stringValue(x.head.text)];
+      for (const part of x.templateSpans)
+        parts.push(textOf(sub(part.expression)), stringValue(part.literal.text));
+      return joinText(parts, obligation);
+    }
     if (ts.isObjectLiteralExpression(x) || ts.isArrayLiteralExpression(x)) {
       requireThat(!spec, "Specifications cannot create reference values");
       return construct(x, sub, ++expansion.allocations);
@@ -594,6 +601,7 @@ function readBody(
     if (ts.isElementAccessExpression(x)) {
       let base = sub(x.expression);
       if (base.op === "result" && data.has(body!)) base = body!;
+      if (base.sort === "string") return unit(base, "bracket", sub(x.argumentExpression));
       if (ts.isStringLiteral(x.argumentExpression) && data.has(base)) {
         const k = x.argumentExpression.text;
         if (/^(0|[1-9][0-9]*)$/.test(k)) return data.element(base, lit(Number(k)), e, access);
@@ -668,6 +676,11 @@ function readBody(
         requireThat(args.length === 1, "Expected one domain argument");
         return expr(ident(x.expression) as Op, "boolean", expect(args[0], "number"));
       }
+      if (ts.isIdentifier(x.expression) && ["Boolean", "String", "Number"].includes(x.expression.text)) {
+        const name = ident(x.expression);
+        intrinsic(name);
+        return converted(name, args);
+      }
       if (!spec && ts.isIdentifier(x.expression)) {
         const key = ident(x.expression);
         const helper = fileConst(sf, key);
@@ -684,7 +697,7 @@ function readBody(
       }
       if (ts.isPropertyAccessExpression(x.expression) && !x.expression.questionDotToken) {
         const receiver = x.expression.expression,
-          fn = ident(x.expression.name) as Op;
+          fn = ident(x.expression.name) as Op | "substring" | "at";
         if (ts.isIdentifier(receiver) && ["Number", "Object", "Math", "Array"].includes(receiver.text)) {
           const obj = ident(receiver);
           intrinsic(obj);
@@ -693,7 +706,7 @@ function readBody(
             ["isNaN", "isFinite", "isSafeInteger", "isInteger"].includes(fn) &&
             args.length === 1
           )
-            return expr(fn, "boolean", args[0]);
+            return expr(fn as Op, "boolean", args[0]);
           if (obj === "Array" && x.expression.name.text === "isArray" && args.length === 1)
             return tag(args[0], ["array"]);
           if (obj === "Object" && fn === "is" && args.length === 2) return equality("is", args[0], args[1]);
@@ -701,20 +714,28 @@ function readBody(
             if ((fn === "min" || fn === "max") && args.length >= 2)
               return args.map((a) => expect(a, "number")).reduce((a, b) => expr(fn, "number", a, b));
             if ((fn === "imul" && args.length === 2) || (unaryMath.has(fn) && args.length === 1))
-              return expr(fn, "number", ...args.map((a) => expect(a, "number")));
+              return expr(fn as Op, "number", ...args.map((a) => expect(a, "number")));
           }
-        } else if (["startsWith", "endsWith", "includes", "slice", "charAt"].includes(fn)) {
+        } else if (
+          [
+            "startsWith",
+            "endsWith",
+            "includes",
+            "slice",
+            "substring",
+            "charAt",
+            "charCodeAt",
+            "at",
+            "concat",
+          ].includes(fn)
+        ) {
           const input = expect(sub(receiver), "string");
           if (["startsWith", "endsWith", "includes"].includes(fn) && args.length === 1)
-            return expr(fn, "boolean", input, expect(args[0], "string"));
-          if (fn === "charAt" && args.length === 1 && isIndex(args[0]))
-            return { ...expr(fn, "string", input), value: args[0].value };
-          if (fn === "slice" && args.length >= 1 && args.length <= 2 && args.every(isIndex))
-            return {
-              ...expr(fn, "string", input),
-              value: args[0].value,
-              text: args.length === 2 ? String(Math.max(0, args[1].value! - args[0].value!)) : undefined,
-            };
+            return expr(fn as Op, "boolean", input, expect(args[0], "string"));
+          if ((fn === "charAt" || fn === "charCodeAt" || fn === "at") && args.length <= 1)
+            return unit(input, fn, args[0]);
+          if (fn === "slice" || fn === "substring") return segment(input, fn, args);
+          if (fn === "concat") return joinText([input, ...args.map(textOf)], obligation);
         }
       }
     }
@@ -762,6 +783,7 @@ function readBody(
     domains,
     clauses,
     fields: data.fields,
+    projections: data.projections,
     accesses,
     finish: () => data.finish(),
     constants,

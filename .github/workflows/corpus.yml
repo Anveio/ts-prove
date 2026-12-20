@@ -7,6 +7,8 @@ on:
       - '.github/workflows/corpus.yml'
       - 'src/**'
       - 'bench/corpus/**'
+      - 'docs/production-coverage.md'
+      - 'docs/coverage.svg'
       - 'package.json'
       - 'bun.lock'
 permissions:
@@ -42,3 +44,5 @@ jobs:
         run: bun run corpus:signatures
       - name: Check finite input and output contracts for every numeric candidate
         run: bun run corpus:finite
+      - name: Reconcile per-project coverage and figures with the recorded evidence
+        run: bun run corpus:report

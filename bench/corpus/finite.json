@@ -3,14 +3,14 @@
   "resourceLimit": 1000000000,
   "claim": "Number.isFinite(result)",
   "totals": {
-    "bodies": 381,
-    "proved": 284,
-    "nonfinite": 80,
-    "throws": 15,
-    "bound": 2,
+    "bodies": 401,
+    "proved": 287,
+    "nonfinite": 82,
+    "throws": 16,
+    "bound": 16,
     "empty": 0,
     "unknown": 0,
-    "replayed": 95
+    "replayed": 98
   },
   "records": [
     {
@@ -321,6 +321,35 @@
           "verdict": "unsat"
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "file": "src/vs/base/common/buffer.ts",
+      "oid": "5a62520fc2cb3a455d2863b1f660722932c1e95d",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/buffer.ts#L571",
+      "line": 571,
+      "column": 1,
+      "name": "decodeHexChar",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(position) @ensures Number.isFinite(result)",
+      "outcome": "throws",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "fd49f303e4205c8b1ae123414bd4913f49ba08877f0c4e58feca7fa13bdc9c7b",
+          "verdict": "sat"
+        },
+        {
+          "kind": "returns",
+          "sha256": "ffd2de3754001bf8e6347caa1cce367efb7b44089e1c1b08b930290c0f1c3c99",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "str": "\"\"",
+        "position": "0"
+      }
     },
     {
       "project": "vscode",
@@ -1281,6 +1310,35 @@
     },
     {
       "project": "vscode",
+      "file": "src/vs/editor/common/cursor/cursorWordOperations.ts",
+      "oid": "4b7cd34e541e205b1d005cab0a355c92952a1109",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/common/cursor/cursorWordOperations.ts#L616",
+      "line": 616,
+      "column": 2,
+      "name": "_findFirstNonWhitespaceChar",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(startIndex) @ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "bdd8df4a32217a1e5ade6e45e286b75e878112c81a71637c03007243b4060ee4",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "adeebb7915cd8def602e3d7a1fc3156fc5c49877e557e226432446385a539209",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "str": "\"          \"",
+        "startIndex": "0"
+      }
+    },
+    {
+      "project": "vscode",
       "file": "src/vs/editor/common/diff/legacyLinesDiffComputer.ts",
       "oid": "bbd79c0e2743c6937b1cf5c0774197488b68bcd4",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/common/diff/legacyLinesDiffComputer.ts#L166",
@@ -1884,6 +1942,34 @@
     },
     {
       "project": "vscode",
+      "file": "src/vs/editor/contrib/inlineCompletions/browser/model/computeGhostText.ts",
+      "oid": "8a84aa75881122a03160ccd1e2c5b80709912b09",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/contrib/inlineCompletions/browser/model/computeGhostText.ts#L168",
+      "line": 168,
+      "column": 2,
+      "name": "getMaxCharCode",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "6b13faf48c97d07da8c1150263205d0dd295ab80881dec5f9ac7340b2da47679",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "6bac5d869edf6abdf6a88363f6a99bc812d155c850b0c22b85c854c2e7c8af27",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "val": "\"undefined\""
+      }
+    },
+    {
+      "project": "vscode",
       "file": "src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.ts",
       "oid": "16b432582426ab94e02766eba3986510200f2944",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.ts#L280",
@@ -2208,6 +2294,36 @@
     },
     {
       "project": "vscode",
+      "file": "src/vs/platform/agentHost/common/meta/vscode/agentCanvasIconMeta.ts",
+      "oid": "ad60db478361748f6968dd0f5e99e7045eb7abb1",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/meta/vscode/agentCanvasIconMeta.ts#L63",
+      "line": 63,
+      "column": 1,
+      "name": "readUint32",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(offset) @ensures Number.isFinite(result)",
+      "outcome": "nonfinite",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "d5ff57a2edef67d61b12506afd2d5fda6326b9851ef834cc1b1c6b61179f356d",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "sha256": "f08bec41ebf20d7c61a2e101969e3c4f541226aab02fa2391d404cdc66a9a3b2",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "bytes": "\"\"",
+        "offset": "0",
+        "result": "NaN"
+      }
+    },
+    {
+      "project": "vscode",
       "file": "src/vs/platform/agentHost/common/taskEventReplay.ts",
       "oid": "5956166a006b83db29ca659f92ee168eefd416ef",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/common/taskEventReplay.ts#L89",
@@ -2419,6 +2535,66 @@
           "verdict": "unsat"
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotModelRouterTools.ts",
+      "oid": "9cdcaa55797c33ba34abab6b1fbacc2567f568de",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotModelRouterTools.ts#L172",
+      "line": 172,
+      "column": 1,
+      "name": "lineOf",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(offset) @ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "c2437f33e1077b57f53d01c5d283c7ee217c05fc60180c0dce4cbb2a81af3697",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "920563dd68b6fc16145d3d6ec42dfd9f8a09348a11c1672d31fab7527ae2ce67",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "content": "\"undefined\"",
+        "offset": "1.7976931348623157e+308"
+      }
+    },
+    {
+      "project": "vscode",
+      "file": "src/vs/platform/agentHost/node/copilot/copilotTodoStoreTelemetry.ts",
+      "oid": "5fd9c305963356a8c063b377242f4776c6ba0ec5",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/agentHost/node/copilot/copilotTodoStoreTelemetry.ts#L170",
+      "line": 170,
+      "column": 1,
+      "name": "skipQuoted",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(start) @ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "2924dd4a20add5c1f35deb99cc524e0ec66cb29b40428c578ce2bbefbb6b29a6",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "b2e6aa21ea08600dc53da4b068b113ae167cd0526814e5141fb470b8ef1ddc1d",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "query": "\"a\"",
+        "start": "-1e+308",
+        "terminator": "\"a\"",
+        "escape": "\"undefined\""
+      }
     },
     {
       "project": "vscode",
@@ -2808,6 +2984,35 @@
           "verdict": "unsat"
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "file": "src/vs/platform/mcp/common/allowedMcpServers.ts",
+      "oid": "cbd3bc01495502f14c57b84ff45a5af8d30d06e2",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/platform/mcp/common/allowedMcpServers.ts#L265",
+      "line": 265,
+      "column": 1,
+      "name": "findAuthorityEnd",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(authorityStart) @ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "6823c7d72325f0de39886a28e3edfa5b5f17efb5a203a8fb01868c366c2fca78",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "55802d284f68530b06b9229be9337c226f981e00d22aa4e7c4db18f90af5bda9",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "pattern": "\"a\"",
+        "authorityStart": "-1e+308"
+      }
     },
     {
       "project": "vscode",
@@ -4114,6 +4319,31 @@
     },
     {
       "project": "vscode",
+      "file": "src/vs/workbench/contrib/chat/browser/responseSelectionResolver.ts",
+      "oid": "73c0c5110c901655a11a5ef815c38c15938f5ac1",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/responseSelectionResolver.ts#L68",
+      "line": 68,
+      "column": 1,
+      "name": "previousCodePointOffset",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(offset) @ensures Number.isFinite(result)",
+      "outcome": "proved",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "a01e124d7f8d191f31a77021fd671b0a2ac411edd2bfd5634d5569810d932e3a",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "sha256": "15cbf48cad9ccf4ffa5b4bc4750f0c7dbe45ef523d57cff008fa5e1fceb88df7",
+          "verdict": "unsat",
+          "arbitraryCodeUnits": true
+        }
+      ]
+    },
+    {
+      "project": "vscode",
       "file": "src/vs/workbench/contrib/chat/browser/speechToText/dictationMicGlow.ts",
       "oid": "0755d6fa062bb7b7be413112b3ea622b20421292",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/browser/speechToText/dictationMicGlow.ts#L35",
@@ -4833,6 +5063,34 @@
           "verdict": "unsat"
         }
       ]
+    },
+    {
+      "project": "vscode",
+      "file": "src/vs/workbench/contrib/chat/common/widget/annotations.ts",
+      "oid": "68fd9effb1d95da0ca12068a087ebdcdb28a6c03",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/chat/common/widget/annotations.ts#L231",
+      "line": 231,
+      "column": 1,
+      "name": "countLeadingChar",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "1bea8fd217411e25f90c621f196c2db4f6568628b90de37941d1364d23fa3e5e",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "070eff86984004a205ed47f102204517c285aab5061bc8f1cfcc6c35e0167974",
+          "verdict": "sat"
+        }
+      ],
+      "model": {
+        "text": "\"\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\"",
+        "char": "\"\\u0000\""
+      }
     },
     {
       "project": "vscode",
@@ -6403,6 +6661,36 @@
     },
     {
       "project": "vscode",
+      "file": "src/vs/workbench/contrib/snippets/browser/snippetCompletionProvider.ts",
+      "oid": "0a3e49c4cf8ebb962b031788149bc64ca4f95958",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/snippets/browser/snippetCompletionProvider.ts#L224",
+      "line": 224,
+      "column": 1,
+      "name": "firstMatchingColumn",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(endColumn) @ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "22a731c3ef425a6cdedc2a0dd50c5fb72198036b38660f989a2284b4459a701b",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "80fa190a001646bd60bdd4e94a475f28142a01e446fe96ea3889f578261aec28",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "text": "\"false\"",
+        "endColumn": "1.7976931348623157e+308",
+        "prefix": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\""
+      }
+    },
+    {
+      "project": "vscode",
       "file": "src/vs/workbench/contrib/tasks/common/problemMatcher.ts",
       "oid": "479c93d6ce1da434e62a085246cc070f628618fb",
       "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/workbench/contrib/tasks/common/problemMatcher.ts#L503",
@@ -7260,6 +7548,62 @@
     },
     {
       "project": "next",
+      "file": "packages/next/src/shared/lib/bloom-filter.ts",
+      "oid": "d71b789c5ad335a12d8369d210ad43239a95ac68",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/shared/lib/bloom-filter.ts#L2",
+      "line": 2,
+      "column": 1,
+      "name": "murmurhash2",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "f458b9de28be6e78276da986f31c2a26c5691b11eb411aedfba0f9d08978a73d",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "55a625f719af080ba28ed984dffd9e64bf847d1617a3e5a64ace4b7a235a570b",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "str": "\"undefined\""
+      }
+    },
+    {
+      "project": "next",
+      "file": "packages/next/src/shared/lib/hash.ts",
+      "oid": "187beafce8cc0811a29927f7df0eba4ad1c92632",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/shared/lib/hash.ts#L8",
+      "line": 8,
+      "column": 1,
+      "name": "djb2Hash",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "3abca5c62818caf9f1e78143f17204f871b733d264116534fc46894451d23258",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "1c86e4c127f55c5f0f7432b5f5d9eb0789d91d1ecf2676dd9c53ef0c974e0e29",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "str": "\"undefined\""
+      }
+    },
+    {
+      "project": "next",
       "file": "packages/next/src/shared/lib/router/utils/sortable-routes.ts",
       "oid": "8df39d0bea2abaea7335114de31bed74a0b634b0",
       "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/shared/lib/router/utils/sortable-routes.ts#L35",
@@ -7380,6 +7724,64 @@
     },
     {
       "project": "hono",
+      "file": "src/utils/accept.ts",
+      "oid": "18ba20b2f72587672604d9bd63c1d1ecbfa2bbf5",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/accept.ts#L10",
+      "line": 10,
+      "column": 27,
+      "name": "consumeWhitespace",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(startIndex) @ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "4e2effcad36b80eea681039aa239b6a1e255c3a158800b6a069cccf86cc0618d",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "5f08a7a8ba5df70984e792f3c5138515953484359f9ca49fcb2410a4f5c82b1c",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "acceptHeader": "\"          \"",
+        "startIndex": "0"
+      }
+    },
+    {
+      "project": "hono",
+      "file": "src/utils/accept.ts",
+      "oid": "18ba20b2f72587672604d9bd63c1d1ecbfa2bbf5",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/accept.ts#L20",
+      "line": 20,
+      "column": 34,
+      "name": "ignoreTrailingWhitespace",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(startIndex) @ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "bbd12951b2a0e6db20b4ca90efe7cea198138dc7c82c0829b51f0c18d289c358",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "bd2d09ca1c6ddea340a0c361914020b464bbd47858b1dc88e6eadcfe55dd8a5d",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "acceptHeader": "\"          \"",
+        "startIndex": "9"
+      }
+    },
+    {
+      "project": "hono",
       "file": "src/utils/ipaddr.ts",
       "oid": "9ffbd551b493c0c9d6f721a6d8e37fa9a306ebfd",
       "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/ipaddr.ts#L129",
@@ -7401,6 +7803,34 @@
           "verdict": "unsat"
         }
       ]
+    },
+    {
+      "project": "hono",
+      "file": "src/utils/mount.ts",
+      "oid": "018bbab6884e8260e1165636619ab5d0c6ab4920",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/utils/mount.ts#L6",
+      "line": 6,
+      "column": 30,
+      "name": "countTrailingSlashes",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "eadc8bebd41787fba2811f282b357fc8123e5500214a7e20ae5c1689f1fce784",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "6b7c5a7f6e39f2bfb855a85bde3c7638fb3f9d5bd1767e7775602175766324e4",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "path": "\"//////////\""
+      }
     },
     {
       "project": "zod",
@@ -7846,6 +8276,35 @@
     },
     {
       "project": "pixi",
+      "file": "src/compressed-textures/dds/const.ts",
+      "oid": "8d87651ba8796df1f379aab5ea9d72fdd69ccec1",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/compressed-textures/dds/const.ts#L180",
+      "line": 180,
+      "column": 1,
+      "name": "fourCCToInt32",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "nonfinite",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "e0d17395866f9fa78a23d6bc9d4511990bed46285228898e06923ba3d9db1887",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "sha256": "75e5372938713f7cf7c98644777710225ecc640b769bc3dd9cfadfbc3eeb38c4",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "value": "\"\"",
+        "result": "NaN"
+      }
+    },
+    {
+      "project": "pixi",
       "file": "src/maths/matrix/groupD8.ts",
       "oid": "5eadebf9b0cca7831cdb996f708106939d302434",
       "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/maths/matrix/groupD8.ts#L299",
@@ -8145,6 +8604,34 @@
           "verdict": "unsat"
         }
       ]
+    },
+    {
+      "project": "pixi",
+      "file": "src/scene/text/canvas/CanvasTextGenerator.ts",
+      "oid": "2ed9490deeb0c685beb5c64ce16fddbfacabe0e2",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/scene/text/canvas/CanvasTextGenerator.ts#L16",
+      "line": 16,
+      "column": 1,
+      "name": "countSpaces",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "6d06e5a3e68de67a5aec1af2eff721c0815474509bd9aacef39411a5fa745b34",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "fa061566604ef21d6745ce26d35c7d5746422aa41e152e2522a4e57980150c9e",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "text": "\"undefined\""
+      }
     },
     {
       "project": "pixi",
@@ -9280,6 +9767,34 @@
     },
     {
       "project": "remotion",
+      "file": "packages/core/src/random.ts",
+      "oid": "f92822083883443e9adc7ae2e44219986bed3c54",
+      "source": "https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/random.ts#L8",
+      "line": 8,
+      "column": 1,
+      "name": "hashCode",
+      "shape": "expression",
+      "comment": "@ensures Number.isFinite(result)",
+      "outcome": "bound",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "4c8c5e5174640b26ec629e54ee8f569703f1002502af251d5f78d962cc2f6e92",
+          "verdict": "sat"
+        },
+        {
+          "kind": "bound",
+          "sha256": "d34c9cc91641316db5d0f1c625a2dabd265eaa961af58251bf364a5caee01230",
+          "verdict": "sat",
+          "concrete": true
+        }
+      ],
+      "model": {
+        "str": "\"undefined\""
+      }
+    },
+    {
+      "project": "remotion",
       "file": "packages/core/src/sequence-crop.ts",
       "oid": "8121cbd1b1ea6ec30a064cc9dc23c12250bc6c3c",
       "source": "https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/sequence-crop.ts#L21",
@@ -9386,6 +9901,30 @@
       }
     },
     {
+      "project": "vite",
+      "file": "packages/vite/src/node/utils.ts",
+      "oid": "b1a0694c0947701af376b17fdc4a2d37f200a0df",
+      "source": "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/vite/src/node/utils.ts#L495",
+      "line": 495,
+      "column": 1,
+      "name": "lineTerminatorLengthAt",
+      "shape": "expression",
+      "comment": "@requires Number.isFinite(index) @ensures Number.isFinite(result)",
+      "outcome": "proved",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "a95d77a068429f3ad1593286257384101853173f8f689b72f40f100f9c3d6622",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "sha256": "36d2b1508542c490a4eba2125f0e324564365bf1bcd8795d9f09d07af47aa430",
+          "verdict": "unsat"
+        }
+      ]
+    },
+    {
       "project": "nest",
       "file": "packages/core/hooks/utils/get-sorted-hierarchy-levels.ts",
       "oid": "1a71f972b77437505c8a0fa70d6ecf6b5e27e155",
@@ -9444,6 +9983,30 @@
         "b": "-1.7976931348623157e+308",
         "result": "-Infinity"
       }
+    },
+    {
+      "project": "nest",
+      "file": "packages/core/middleware/middleware-module.ts",
+      "oid": "0914f151b95d1688ac7f86253b0102e9dc4703b7",
+      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/middleware/middleware-module.ts#L448",
+      "line": 448,
+      "column": 13,
+      "name": "<anonymous>",
+      "shape": "expression",
+      "comment": "@requires (typeof a!=='number'||Number.isFinite(a)) @requires (typeof b!=='number'||Number.isFinite(b)) @ensures Number.isFinite(result)",
+      "outcome": "proved",
+      "attempted": [
+        {
+          "kind": "domain",
+          "sha256": "b61a2fc831c49e562cddbcb4dd0f1e8af42295ec050d190785e6b7e593f618e3",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "sha256": "6db5bbc5bdc95d56cd3a6740c186522824e6e416ca3d9cc81b98047458a55c97",
+          "verdict": "unsat"
+        }
+      ]
     },
     {
       "project": "math",

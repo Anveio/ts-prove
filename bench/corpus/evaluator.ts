@@ -112,6 +112,11 @@ function execute(
     if (ts.isNumericLiteral(x)) return Number(x.getText(sf).replaceAll("_", ""));
     if (ts.isBigIntLiteral(x)) return BigInt(x.getText(sf).slice(0, -1).replaceAll("_", ""));
     if (ts.isStringLiteralLike(x)) return x.text;
+    if (ts.isTemplateExpression(x)) {
+      let result = x.head.text;
+      for (const p of x.templateSpans) result += String(read(p.expression)) + p.literal.text;
+      return result;
+    }
     if (x.kind === K.TrueKeyword) return true;
     if (x.kind === K.FalseKeyword) return false;
     if (x.kind === K.NullKeyword) return null;
@@ -178,6 +183,9 @@ function execute(
       const values = x.arguments.map(read);
       const f = x.expression;
       if (ts.isIdentifier(f)) {
+        if (f.text === "Boolean") return Boolean(...values);
+        if (f.text === "Number") return Number(...values);
+        if (f.text === "String") return String(...values);
         const callee = dependency(f.text);
         assert.ok(ts.isArrowFunction(callee) || ts.isFunctionExpression(callee));
         return execute(callee, values, limit, dependencies);
@@ -197,6 +205,14 @@ function execute(
           return s.includes(values[0]);
         case "slice":
           return s.slice(values[0], values[1]);
+        case "substring":
+          return s.substring(values[0], values[1]);
+        case "concat":
+          return s.concat(...values);
+        case "charCodeAt":
+          return s.charCodeAt(values[0]);
+        case "at":
+          return s.at(values[0]);
         case "charAt":
           return s.charAt(values[0]);
       }

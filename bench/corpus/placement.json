@@ -1,50 +1,50 @@
 {
   "totals": {
-    "files": 3075,
-    "markers": 7504,
+    "files": 3182,
+    "markers": 7784,
     "clashes": 0
   },
   "results": [
     {
       "id": "vscode",
-      "files": 2096,
-      "markers": 5621,
+      "files": 2159,
+      "markers": 5789,
       "clashes": 0
     },
     {
       "id": "typescript",
       "files": 24,
-      "markers": 99,
+      "markers": 101,
       "clashes": 0
     },
     {
       "id": "next",
-      "files": 260,
-      "markers": 509,
+      "files": 278,
+      "markers": 538,
       "clashes": 0
     },
     {
       "id": "angular",
-      "files": 58,
-      "markers": 92,
+      "files": 60,
+      "markers": 95,
       "clashes": 0
     },
     {
       "id": "vue",
-      "files": 9,
-      "markers": 12,
+      "files": 10,
+      "markers": 15,
       "clashes": 0
     },
     {
       "id": "hono",
-      "files": 27,
-      "markers": 38,
+      "files": 29,
+      "markers": 43,
       "clashes": 0
     },
     {
       "id": "zod",
-      "files": 9,
-      "markers": 40,
+      "files": 10,
+      "markers": 41,
       "clashes": 0
     },
     {
@@ -62,13 +62,13 @@
     {
       "id": "three",
       "files": 174,
-      "markers": 409,
+      "markers": 416,
       "clashes": 0
     },
     {
       "id": "pixi",
-      "files": 61,
-      "markers": 97,
+      "files": 64,
+      "markers": 103,
       "clashes": 0
     },
     {
@@ -79,8 +79,8 @@
     },
     {
       "id": "immer",
-      "files": 5,
-      "markers": 9,
+      "files": 6,
+      "markers": 13,
       "clashes": 0
     },
     {
@@ -97,20 +97,20 @@
     },
     {
       "id": "pattern",
-      "files": 2,
-      "markers": 12,
+      "files": 3,
+      "markers": 13,
       "clashes": 0
     },
     {
       "id": "toolkit",
       "files": 74,
-      "markers": 78,
+      "markers": 80,
       "clashes": 0
     },
     {
       "id": "remotion",
-      "files": 59,
-      "markers": 128,
+      "files": 61,
+      "markers": 133,
       "clashes": 0
     },
     {
@@ -121,26 +121,26 @@
     },
     {
       "id": "vite",
-      "files": 39,
-      "markers": 77,
+      "files": 41,
+      "markers": 90,
       "clashes": 0
     },
     {
       "id": "nest",
-      "files": 32,
-      "markers": 56,
+      "files": 38,
+      "markers": 81,
       "clashes": 0
     },
     {
       "id": "trpc",
-      "files": 13,
-      "markers": 30,
+      "files": 17,
+      "markers": 34,
       "clashes": 0
     },
     {
       "id": "is",
       "files": 1,
-      "markers": 13,
+      "markers": 14,
       "clashes": 0
     },
     {
@@ -187,8 +187,8 @@
     },
     {
       "id": "effector",
-      "files": 7,
-      "markers": 13,
+      "files": 8,
+      "markers": 14,
       "clashes": 0
     },
     {

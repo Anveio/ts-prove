@@ -64,6 +64,7 @@ export function check(d: Definition, id = 0, options: CheckOptions = {}): Result
     for (const index of qs.keys()) {
       const t = performance.now();
       const { q, verdict } = decide(index);
+      if (q.arbitraryCodeUnits) qs[index] = q;
       checks.push({
         kind: q.kind,
         label: q.label,
@@ -142,6 +143,7 @@ export function report(results: Result[], nativeChecked = false) {
         file: "f" + i + "-" + j + ".smt2",
         expected: q.expect,
         sha256: hash(q.smt),
+        ...(q.arbitraryCodeUnits ? { arbitraryCodeUnits: true } : {}),
       })),
       ...(native ? { translation: { name: "verified" + i, width: native.width, paths: native.paths } } : {}),
       status: !checks.length
