@@ -50,6 +50,10 @@ Point the checker at a file in another checkout with `bun run check ../app/src/r
 
 The parser and translation are trusted. The [witness helper](src/witness.ts) is checked against its own four postconditions. The rest of the verifier is outside that proof. Rattle checks its generated program. General floating-point and unknown-value contracts use Z3. A proof applies to the named body under its assumptions. It does not certify call sites, the whole repository, the TypeScript compiler or an arbitrary JavaScript runtime.
 
+## Check coverage before adding contracts
+
+Run `bun run scan ../app/src --details --json` to inventory TypeScript and JavaScript functions, methods and callbacks. A candidate is a body the frontend can translate without additional source dependencies. This command does not invent contracts or run a solver. Unhandled statements, including resource disposal via `using`, are rejected.
+
 ## Older TypeScript
 
 [170 compiler versions](bench/versions.json) from 0.8.0 to 7.1.2 compile the annotated and original [frame-count example](examples/legacy.ts) to identical JavaScript per version with comments stripped. Each output passes four behavior checks. See [raw results](bench/compat.csv). The checker uses its own TypeScript 5.9.3 parser and is type-checked with TypeScript 7.1.2. An old app needs no upgrade.

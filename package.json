@@ -9,7 +9,8 @@
   "scripts": {
     "setup:z3": "python3 -m pip install --only-binary=:all: --target .tools/z3 z3-solver==4.15.4.0",
     "setup:antt": "sh scripts/setup-antt.sh",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "bun node_modules/typescript/bin/tsc --version && bun node_modules/typescript/bin/tsc -p tsconfig.json --noEmit && bun node_modules/ts-parser/bin/tsc --version && bun node_modules/ts-parser/bin/tsc -p tsconfig.json --noEmit",
+    "scan": "bun src/cli.ts scan",
     "check": "bun src/cli.ts check",
     "emit": "bun src/cli.ts emit",
     "test": "bun test tests",

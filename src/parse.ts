@@ -132,6 +132,7 @@ function namedConstant(sf: ts.SourceFile, name: string, includes: ReadonlyMap<st
     const symbols = target.statements.flatMap((s) =>
       ts.isVariableStatement(s) &&
       s.modifiers?.some((m) => m.kind === K.ExportKeyword) &&
+      !(s.declarationList.flags & ts.NodeFlags.Using) &&
       s.declarationList.flags & ts.NodeFlags.Const
         ? s.declarationList.declarations.filter((d) => ts.isIdentifier(d.name) && d.name.text === actual)
         : [],
@@ -167,15 +168,16 @@ function hasBinding(sf: ts.SourceFile, name: string, except?: ts.Node) {
   return shadowed;
 }
 type Fn = ts.FunctionDeclaration | ts.ArrowFunction | ts.FunctionExpression | ts.MethodDeclaration;
-function parseDefinition(
+function readBody(
   sf: ts.SourceFile,
   n: ts.Statement | ts.MethodDeclaration,
-  t: Tag[],
   scope: string,
   includes: ReadonlyMap<string, string>,
   options: ParseOptions,
-): Definition {
+) {
   let fn: Fn, name: string;
+  if (ts.isVariableStatement(n))
+    requireThat(!(n.declarationList.flags & ts.NodeFlags.Using), "Resource disposal is unsupported");
   if (ts.isFunctionDeclaration(n) && n.name) {
     fn = n;
     name = ident(n.name);
@@ -259,6 +261,8 @@ function parseDefinition(
         !ts.isEnumDeclaration(node),
       "Nested declarations are unsupported",
     );
+    if (ts.isVariableDeclarationList(node))
+      requireThat(!(node.flags & ts.NodeFlags.Using), "Resource disposal is unsupported");
     if (ts.isVariableDeclaration(node)) {
       const name = ident(node.name);
       requireThat(!env.has(name), "Local rebinds parameter " + name);
@@ -414,7 +418,7 @@ function parseDefinition(
     : { value: read(fn.body, env), ok: truth(true) };
   const body = checked.value;
   requireThat(body && body.sort !== "unknown", "No primitive return");
-  function clauses(kind: Tag["name"]) {
+  function clauses(t: Tag[], kind: Tag["name"]) {
     const local = new Map(env);
     if (kind === "ensures") local.set("result", expr("result", body!.sort));
     return t
@@ -431,21 +435,35 @@ function parseDefinition(
         }
       });
   }
-  const requires = clauses("requires"),
-    ensures = clauses("ensures");
-  requireThat(ensures.length, "Missing @ensures");
   return {
     name: id,
     line: line(sf, n.getStart()),
     file: sf.fileName,
     params,
     body,
-    requires,
-    ensures,
+    clauses,
     constants,
     returns: checked.ok,
-    sha256: hash(sf.text),
   };
+}
+type Target = ts.Statement | ts.MethodDeclaration;
+export function assessBody(sf: ts.SourceFile, n: Target, options: ParseOptions = {}) {
+  const { body } = readBody(sf, n, "", new Map(), options);
+  return body.sort;
+}
+function parseDefinition(
+  sf: ts.SourceFile,
+  n: Target,
+  t: Tag[],
+  scope: string,
+  includes: ReadonlyMap<string, string>,
+  options: ParseOptions,
+): Definition {
+  const { clauses, ...def } = readBody(sf, n, scope, includes, options);
+  const requires = clauses(t, "requires"),
+    ensures = clauses(t, "ensures");
+  requireThat(ensures.length, "Missing @ensures");
+  return { ...def, requires, ensures, sha256: hash(sf.text) };
 }
 export function parse(
   file: string,

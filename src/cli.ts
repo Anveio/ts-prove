@@ -2,11 +2,13 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { scanPaths } from "./scan.ts";
 import { parse } from "./parse.ts";
 import { check, verifyNative, report, Refuted, writeBundle } from "./check.ts";
 import { requireThat } from "./ir.ts";
 
 const help = `Usage
+  ts-prove scan <paths...> [--details] [--json]   Inventory only. No proof checker runs.
   ts-prove check <files...> [--expect N] [--expect-claims N] [--json] [--out DIR]
   ts-prove emit <files...> --out DIR
   --legacy-bool      Interpret bool as the old TS 0.8 boolean primitive.
@@ -24,6 +26,7 @@ function main() {
     allowPositionals: true,
     strict: true,
     options: {
+      details: { type: "boolean" },
       include: { type: "string", multiple: true },
       out: { type: "string" },
       json: { type: "boolean" },
@@ -39,6 +42,33 @@ function main() {
     console.log(help);
     return;
   }
+  if (command === "scan") {
+    requireThat(
+      files.length && Object.keys(v).every((k) => ["details", "json", "legacy-bool"].includes(k)),
+      help,
+    );
+    const info = scanPaths(files, { legacyBool: v["legacy-bool"] }, v.details);
+    if (v.json) console.log(JSON.stringify(info, null, 2));
+    else {
+      console.log(
+        info.files +
+          " files, " +
+          info.parseFailures +
+          " parse failures, " +
+          info.candidates +
+          " of " +
+          info.bodies +
+          " bodies translated. Inventory only. No proofs were run.",
+      );
+      for (const [k, n] of Object.entries(info.blockers).sort((a, b) => b[1] - a[1])) console.log(n, k);
+      for (const row of info.functions ?? [])
+        console.log(row.file + ":" + row.line, row.name, row.reason || "candidate");
+      for (const { file, error } of info.failures) console.error(file, error);
+    }
+    if (info.parseFailures) process.exitCode = 1;
+    return;
+  }
+  requireThat(!v.details, "--details is only valid with scan");
   requireThat((command === "check" || command === "emit") && files.length, help);
   const emitOnly = command === "emit";
   requireThat(!emitOnly || (v.out && !v.native), "emit requires --out and cannot run --native");
