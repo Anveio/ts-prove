@@ -40,6 +40,27 @@ These are false specifications. For instance, neither clamp can satisfy both ine
 
 ## Source size
 
+### Production contracts
+
+![Token counts across the production proof suite](tokens/source-size.svg)
+
+The [72 comments](tokens/comments.csv) contain 3,942 source tokens for 216 postconditions across 32 repositories. The median is 44.5 tokens. The smallest adds 19 tokens to a Redux identity function. The longest two add 160 each to bounded BigInt reductions in es-toolkit. The [exact contract cases](corpus/cases.ts) include the assumptions, loop limits and controls.
+
+Only five of these bodies have a matching [unsigned Rattle translation](corpus/translated.rt). The inserted comments total 378 tokens and the generated functions total 653, a difference of 275 source tokens (42.1% of the generated text). An expanded conditional in the Remotion clamp accounts for 120 of that difference. These are selected functions with compatible integer semantics. A blank Rattle column means no translation. There is no estimate for rewriting the other 67 or the surrounding applications.
+
+Each comment is tokenized separately with `o200k_base`, including its original indentation and delimiters. Each corresponding generated function includes its contracts and implementation. We exclude existing application text, the driver, generated proof scripts, negative controls and tooling. [Counting the 61 whole files](tokens/files.csv) before and after all 72 annotations gives a slightly different answer. They grew from 551,586 to 555,534 tokens, an increase of 3,948. In 54 files the delta matched the standalone comment count exactly. In seven it differed by one or two tokens because token boundaries changed. No model was timed on a paired rewrite.
+
+To reproduce, use Python 3.10+ with `tiktoken==0.14.0` and the [Bun setup](../README.md#try-it-on-bun), including AnTT. Use a fresh export directory.
+
+```sh
+bun run corpus:prove --out .proofs/production
+python3 bench/tokens/count.py .proofs/production --context
+```
+
+[The script](tokens/count.py) checks the export against the pinned proof suite before comparing the comment counts and chart. With `--context` it uses Bun to [apply the edits](tokens/patches.ts) and compare the whole-file counts too. It checks each annotated source hash separately, then checks that removing all comments restores each original file. Use `--record` only to refresh the measurements after reviewing changes.
+
+### Initial five-function pilot
+
 ![Source tokens](source-tokens.svg)
 
 [Counts](source-tokens.csv) use `o200k_base` separately for each [inserted comment](comments.json) and its complete [generated Rattle function](generated.rt), including contracts. Existing code is retained on the TypeScript side. The comparison excludes the harness, generated proof files, demo, self-check and driver. The observed difference is 189 source tokens, or 35.3% of the generated source. A hand-written Rattle implementation can differ in size.

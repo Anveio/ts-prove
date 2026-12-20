@@ -25,6 +25,60 @@ for (const e of data.issues) {
   e.annotation = row.annotation;
   e.claim = row.claims?.[e.label];
 }
+// These measured tables have only plain, unquoted columns. Reject schema or
+// format changes, including newly quoted CSV fields, instead of guessing.
+function table(path: string, header: string) {
+  const [first, ...rows] = read("bench/tokens/" + path)
+    .trimEnd()
+    .split(/\r?\n/);
+  assert.equal(first, header);
+  return rows.map((line) => {
+    assert.ok(!line.includes('"'));
+    const parts = line.split(",");
+    assert.equal(parts.length, header.split(",").length);
+    return parts;
+  });
+}
+function count(text: string) {
+  assert.match(text, /^[1-9]\d*$/);
+  assert.ok(Number.isSafeInteger(Number(text)));
+  return Number(text);
+}
+const tokenCases = table(
+  "comments.csv",
+  "case,postconditions,added_comment_tokens,rattle_function,generated_rattle_tokens,source",
+);
+assert.equal(tokenCases.length, data.proofs.length);
+const totalsByFile = new Map<string, { bodies: number; added: number }>();
+for (const [i, row] of tokenCases.entries()) {
+  const [id, claims, comment, name, generated, url] = row;
+  const item = data.proofs[i];
+  assert.equal(item.id, id);
+  assert.equal(item.source, url);
+  assert.equal(item.ensures.length, count(claims));
+  assert.equal(item.translation ?? "", name);
+  assert.equal(!!name, !!generated);
+  item.commentTokens = count(comment);
+  if (name) item.rattleTokens = count(generated);
+  const file = url.split("#L")[0];
+  const sum = totalsByFile.get(file) ?? { bodies: 0, added: 0 };
+  totalsByFile.set(file, { bodies: sum.bodies + 1, added: sum.added + item.commentTokens });
+}
+const tokenFiles = table(
+  "files.csv",
+  "file,bodies,before_tokens,after_tokens,delta,separate_comments,source",
+);
+let before = 0,
+  after = 0;
+for (const [, bodies, oldSize, newSize, delta, added, url] of tokenFiles) {
+  assert.deepEqual(totalsByFile.get(url), { bodies: count(bodies), added: count(added) });
+  totalsByFile.delete(url);
+  assert.equal(count(newSize) - count(oldSize), count(delta));
+  before += count(oldSize);
+  after += count(newSize);
+}
+assert.equal(totalsByFile.size, 0);
+data.tokenFiles = { before, after, files: tokenFiles.length };
 const experiments = JSON.parse(read("bench/integration/edits.json")).records;
 const apps = JSON.parse(read("bench/integration/apps.json"));
 assert.equal(experiments.length, changes.length);

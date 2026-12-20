@@ -135,9 +135,13 @@ Reproduce with `bun run compat` using Node and npm. The full matrix downloads hi
 
 `bun run demo` also refutes five tempting claims and replays each counterexample on the pinned declaration. For example, with value 0 and reversed bounds 2 and 1, VS Code returns 1 and Three.js returns 2. The failed contracts show why the ordering assumption matters. They do not establish upstream bugs.
 
-For the five production functions with integer proofs, adding comments took **346 source tokens**. The generated Rattle functions contain **535**. [Benchmark details](bench/README.md) show the scope and timings. Actual agent time and token savings remain unmeasured.
+## How many tokens does a contract take?
 
-![Source tokens for five unsigned translations](bench/source-tokens.svg)
+Across the [72 reviewed bodies](bench/tokens/comments.csv), the added comments took **3,942 source tokens**, with a median of **44.5**. Three.js `lerp` needed 47 for its endpoint conditions. Counting [whole files](bench/tokens/files.csv) instead gives a net increase of 3,948 tokens across the 61 files. Use **Proved contracts** in the offline report to filter by project or function.
+
+Five bodies also translate to unsigned Rattle. Their comments took 378 tokens and their generated functions took 653. [How we counted](bench/README.md#production-contracts) explains the comparison and the separate five-function pilot. Agent time and inference costs remain unmeasured.
+
+![Distribution of added comment tokens and comparison with five generated Rattle functions](bench/tokens/source-size.svg)
 
 ## Incremental TypeScript to Rattle migration
 

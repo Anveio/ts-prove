@@ -13,6 +13,7 @@ on:
       - 'bench/integration/**'
       - 'bench/explorer/**'
       - 'bench/historical/**'
+      - 'bench/tokens/**'
       - 'examples/**'
       - 'tests/**'
       - 'bench/versions.json'
