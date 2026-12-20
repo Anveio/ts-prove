@@ -27,6 +27,15 @@ export function solve(smt: string): "sat" | "unsat" {
   if (out !== "sat" && out !== "unsat") throw Error("Z3 did not decide the obligation. " + out.slice(0, 400));
   return out;
 }
+// The inventory compares many small, fully concrete test vectors. Reset all
+// solver state between them and require exactly one answer for each input.
+export function solveSamples(inputs: string[]) {
+  const out = z3(["-in", "-smt2", "-T:120", "-memory:1024"], inputs.join("\n(reset)\n"));
+  const answers = out.split(/\s+/);
+  if (answers.length !== inputs.length || answers.some((x) => x !== "sat" && x !== "unsat"))
+    throw Error("Incomplete concrete test batch. " + out.slice(0, 250));
+  return answers;
+}
 export function counterexample(d: Definition, q: Query) {
   const request = modelRequest(d, q);
   return request.decode(z3(["-in", "-smt2", "-T:60"], request.smt));

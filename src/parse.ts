@@ -125,7 +125,17 @@ function tagPieces(text: string) {
 }
 function tags(sf: ts.SourceFile, n: ts.Node, seen: Set<number>): Tag[] {
   const all: Tag[] = [];
-  for (const r of ts.getLeadingCommentRanges(sf.text, n.getFullStart()) ?? []) {
+  // Inline callbacks can follow "(" or "return" on the same line. Inserting
+  // a newline after return would change the program through ASI. Only consider
+  // trailing ranges that end on the very same line as this declaration.
+  const leading = ts.getLeadingCommentRanges(sf.text, n.getFullStart()) ?? [];
+  const inline = (ts.getTrailingCommentRanges(sf.text, n.getFullStart()) ?? []).filter(
+    (r) =>
+      r.end <= n.getStart(sf) &&
+      !leading.some((x) => x.pos === r.pos) &&
+      !/[\r\n\u2028\u2029]/.test(sf.text.slice(r.end, n.getStart(sf))),
+  );
+  for (const r of [...inline, ...leading]) {
     const raw = sf.text.slice(r.pos, r.end);
     if (!raw.startsWith("/**") || !/@(?:requires|ensures)\b/.test(raw)) continue;
     const rows = raw.slice(3, -2).split(/\r\n|[\r\n\u2028\u2029]/);
@@ -344,6 +354,7 @@ function readBody(
   const assumptions: Expr[] = [];
   const env: Env = new Map();
   const id = scope + name;
+  const domains: Option[][] = [];
   const params = fn.parameters.map((p, i) => {
     const name = ident(p.name);
     requireThat(
@@ -384,6 +395,7 @@ function readBody(
         ? [{ kind: initial.sort }]
         : typeOptions(type, generics, aliases);
     if (p.questionToken || initial) alternatives.push({ kind: "undefined" });
+    domains.push(alternatives);
     const { parameter, effective } = input(name, i, alternatives, assumptions, initial);
     env.set(name, effective);
     return parameter;
@@ -615,6 +627,7 @@ function readBody(
     file: sf.fileName,
     params,
     body,
+    domains,
     clauses,
     constants,
     assumptions,
@@ -622,6 +635,12 @@ function readBody(
     bounded: checked.bounded,
     unroll: options.unroll ?? 8,
   };
+}
+// Untagged body snapshots are only for the inventory and concrete differential
+// tests. A normal CLI proof always goes through parseDefinition and its clauses.
+export function inspectBody(sf: ts.SourceFile, n: Target, options: ParseOptions = {}) {
+  const { clauses, domains, ...body } = readBody(sf, n, "", new Map(), options);
+  return { domains, body };
 }
 export function assessBody(sf: ts.SourceFile, n: Target, options: ParseOptions = {}) {
   const { body } = readBody(sf, n, "", new Map(), options);
@@ -635,7 +654,7 @@ function parseDefinition(
   includes: ReadonlyMap<string, string>,
   options: ParseOptions,
 ): Definition {
-  const { clauses, ...def } = readBody(sf, n, scope, includes, options);
+  const { clauses, domains, ...def } = readBody(sf, n, scope, includes, options);
   const requires = clauses(t, "requires"),
     ensures = clauses(t, "ensures");
   requireThat(ensures.length, "Missing @ensures");
@@ -651,14 +670,21 @@ export function parse(
   requireThat(!sf.isDeclarationFile, "Declaration files have no executable implementation");
   const seen = literalMarkers(sf),
     defs: Definition[] = [];
+  const scopes = new Map<string, Map<ts.Node, { d: Definition; pos: string }>>();
   function visit(n: ts.Node) {
     if (ts.isFunctionLike(n) && "body" in n && n.body) {
       const entry = targetOf(n);
       if (entry)
         try {
           const clauses = tags(sf, entry, seen);
-          if (clauses.length)
-            defs.push(parseDefinition(sf, entry, clauses, owner(sf, entry), includes, options));
+          if (clauses.length) {
+            const d = parseDefinition(sf, entry, clauses, owner(sf, entry), includes, options);
+            const peers = scopes.get(d.name) ?? new Map<ts.Node, { d: Definition; pos: string }>();
+            requireThat(!peers.has(entry.parent), "Duplicate annotated name in the same scope " + d.name);
+            peers.set(entry.parent, { d, pos: location(sf, entry) });
+            scopes.set(d.name, peers);
+            defs.push(d);
+          }
         } catch (err) {
           throw Error(file + ":" + line(sf, entry.getStart()) + " " + (err as Error).message);
         }
@@ -673,6 +699,10 @@ export function parse(
     );
   }
   requireThat(defs.length, file + " has no contracts");
+  // Separately scoped helpers can share the same display name. Their source
+  // positions give proof reports stable, unambiguous attribution in this file.
+  for (const peers of scopes.values())
+    if (peers.size > 1) for (const { d, pos } of peers.values()) d.name += pos;
   requireThat(new Set(defs.map((d) => d.name)).size === defs.length, "Duplicate annotated name");
   return defs;
 }

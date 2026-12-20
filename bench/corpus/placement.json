@@ -1,0 +1,207 @@
+{
+  "totals": {
+    "files": 2218,
+    "markers": 4657,
+    "clashes": 0
+  },
+  "results": [
+    {
+      "id": "vscode",
+      "files": 1588,
+      "markers": 3599,
+      "clashes": 0
+    },
+    {
+      "id": "typescript",
+      "files": 20,
+      "markers": 74,
+      "clashes": 0
+    },
+    {
+      "id": "next",
+      "files": 149,
+      "markers": 270,
+      "clashes": 0
+    },
+    {
+      "id": "angular",
+      "files": 40,
+      "markers": 56,
+      "clashes": 0
+    },
+    {
+      "id": "vue",
+      "files": 6,
+      "markers": 9,
+      "clashes": 0
+    },
+    {
+      "id": "hono",
+      "files": 17,
+      "markers": 20,
+      "clashes": 0
+    },
+    {
+      "id": "zod",
+      "files": 7,
+      "markers": 27,
+      "clashes": 0
+    },
+    {
+      "id": "date",
+      "files": 27,
+      "markers": 37,
+      "clashes": 0
+    },
+    {
+      "id": "ky",
+      "files": 6,
+      "markers": 9,
+      "clashes": 0
+    },
+    {
+      "id": "three",
+      "files": 76,
+      "markers": 116,
+      "clashes": 0
+    },
+    {
+      "id": "pixi",
+      "files": 40,
+      "markers": 59,
+      "clashes": 0
+    },
+    {
+      "id": "query",
+      "files": 2,
+      "markers": 3,
+      "clashes": 0
+    },
+    {
+      "id": "immer",
+      "files": 4,
+      "markers": 8,
+      "clashes": 0
+    },
+    {
+      "id": "redux",
+      "files": 1,
+      "markers": 1,
+      "clashes": 0
+    },
+    {
+      "id": "zustand",
+      "files": 4,
+      "markers": 5,
+      "clashes": 0
+    },
+    {
+      "id": "pattern",
+      "files": 1,
+      "markers": 8,
+      "clashes": 0
+    },
+    {
+      "id": "toolkit",
+      "files": 71,
+      "markers": 74,
+      "clashes": 0
+    },
+    {
+      "id": "remotion",
+      "files": 44,
+      "markers": 101,
+      "clashes": 0
+    },
+    {
+      "id": "rxjs",
+      "files": 5,
+      "markers": 7,
+      "clashes": 0
+    },
+    {
+      "id": "vite",
+      "files": 23,
+      "markers": 37,
+      "clashes": 0
+    },
+    {
+      "id": "nest",
+      "files": 23,
+      "markers": 41,
+      "clashes": 0
+    },
+    {
+      "id": "trpc",
+      "files": 8,
+      "markers": 13,
+      "clashes": 0
+    },
+    {
+      "id": "is",
+      "files": 1,
+      "markers": 13,
+      "clashes": 0
+    },
+    {
+      "id": "pqueue",
+      "files": 1,
+      "markers": 2,
+      "clashes": 0
+    },
+    {
+      "id": "math",
+      "files": 5,
+      "markers": 5,
+      "clashes": 0
+    },
+    {
+      "id": "radashi",
+      "files": 23,
+      "markers": 23,
+      "clashes": 0
+    },
+    {
+      "id": "floating",
+      "files": 2,
+      "markers": 3,
+      "clashes": 0
+    },
+    {
+      "id": "reactspring",
+      "files": 6,
+      "markers": 9,
+      "clashes": 0
+    },
+    {
+      "id": "reselect",
+      "files": 2,
+      "markers": 2,
+      "clashes": 0
+    },
+    {
+      "id": "lit",
+      "files": 7,
+      "markers": 11,
+      "clashes": 0
+    },
+    {
+      "id": "effector",
+      "files": 5,
+      "markers": 8,
+      "clashes": 0
+    },
+    {
+      "id": "tslib",
+      "files": 0,
+      "markers": 0,
+      "clashes": 0
+    },
+    {
+      "id": "ts2014",
+      "files": 4,
+      "markers": 7,
+      "clashes": 0
+    }
+  ]
+}

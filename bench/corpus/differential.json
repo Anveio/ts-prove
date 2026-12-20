@@ -1,0 +1,343 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "totals": {
+    "bodies": 4657,
+    "vectors": 142984,
+    "noParameters": 1653,
+    "value": 140156,
+    "throw": 2665,
+    "bound": 163
+  },
+  "results": [
+    {
+      "id": "vscode",
+      "bodies": 3599,
+      "vectors": 111229,
+      "noParameters": 1279,
+      "value": 108885,
+      "throw": 2181,
+      "bound": 163,
+      "digest": "f3c065795e40db6b927669264e1ca216d415af2d1d9d8a27483a2da7f4d98240"
+    },
+    {
+      "id": "typescript",
+      "bodies": 74,
+      "vectors": 3089,
+      "noParameters": 20,
+      "value": 3089,
+      "throw": 0,
+      "bound": 0,
+      "digest": "6ee406df886f94f9290bf159ac6454ac04da6f888909f04290d61131783e4752"
+    },
+    {
+      "id": "next",
+      "bodies": 270,
+      "vectors": 5652,
+      "noParameters": 114,
+      "value": 5511,
+      "throw": 141,
+      "bound": 0,
+      "digest": "1fd7790a16824f55ac9ce274d47b6bcdef5655efc3eb0d5d0b95fa1218d343b3"
+    },
+    {
+      "id": "angular",
+      "bodies": 56,
+      "vectors": 1019,
+      "noParameters": 26,
+      "value": 1019,
+      "throw": 0,
+      "bound": 0,
+      "digest": "23a46888a6080b5f3aae487756d5bee6d140914ab475d63ada137ed47d0146d6"
+    },
+    {
+      "id": "vue",
+      "bodies": 9,
+      "vectors": 345,
+      "noParameters": 1,
+      "value": 345,
+      "throw": 0,
+      "bound": 0,
+      "digest": "7d1295a94ddf9d63ad112b523410d25d625431e34e5b6cd7fa94f6d34c5f7e41"
+    },
+    {
+      "id": "hono",
+      "bodies": 20,
+      "vectors": 872,
+      "noParameters": 2,
+      "value": 872,
+      "throw": 0,
+      "bound": 0,
+      "digest": "0da0e4f00813bacdffc51a6ad2db4aa018c7ad5e7f41955d747752224fba8f40"
+    },
+    {
+      "id": "zod",
+      "bodies": 27,
+      "vectors": 1236,
+      "noParameters": 1,
+      "value": 1236,
+      "throw": 0,
+      "bound": 0,
+      "digest": "4ccf859a453249d7b1c13a6f53b8fcdba017bd0609aa802a2df3131d0f138904"
+    },
+    {
+      "id": "date",
+      "bodies": 37,
+      "vectors": 3100,
+      "noParameters": 0,
+      "value": 3100,
+      "throw": 0,
+      "bound": 0,
+      "digest": "216b3b265fd7dae8310891a5d7137d78d8a4ff9ed130d67c33d3315fc7f17c6a"
+    },
+    {
+      "id": "ky",
+      "bodies": 9,
+      "vectors": 229,
+      "noParameters": 4,
+      "value": 229,
+      "throw": 0,
+      "bound": 0,
+      "digest": "5aba05767eec5eebd8802eb6db3c123b8ee9214785ffc3901b4c20cb82b0750f"
+    },
+    {
+      "id": "three",
+      "bodies": 116,
+      "vectors": 1262,
+      "noParameters": 93,
+      "value": 1262,
+      "throw": 0,
+      "bound": 0,
+      "digest": "e19e7e37aa88bedfce0b41fe9128ed329e14f023aed96121871bbe220560ac69"
+    },
+    {
+      "id": "pixi",
+      "bodies": 59,
+      "vectors": 1810,
+      "noParameters": 14,
+      "value": 1798,
+      "throw": 12,
+      "bound": 0,
+      "digest": "c0d0f4230399768f29f29e0f405e8022b10e00adcdb8f4e3014aa48ce445c100"
+    },
+    {
+      "id": "query",
+      "bodies": 3,
+      "vectors": 91,
+      "noParameters": 1,
+      "value": 91,
+      "throw": 0,
+      "bound": 0,
+      "digest": "3b697ebca0ef1c50f52d5c619bbcffd2c87a514b47fe895aa2906d3336112f83"
+    },
+    {
+      "id": "immer",
+      "bodies": 8,
+      "vectors": 304,
+      "noParameters": 0,
+      "value": 304,
+      "throw": 0,
+      "bound": 0,
+      "digest": "b2b105adbac2fb624e532dbb15f046b2a94d3b64648894673deef6e5c7e25326"
+    },
+    {
+      "id": "redux",
+      "bodies": 1,
+      "vectors": 45,
+      "noParameters": 0,
+      "value": 45,
+      "throw": 0,
+      "bound": 0,
+      "digest": "4b1f0c959eec15f0d656517d4ea0136364f75fae59bf7acc7a330cdd60d982a4"
+    },
+    {
+      "id": "zustand",
+      "bodies": 5,
+      "vectors": 181,
+      "noParameters": 1,
+      "value": 181,
+      "throw": 0,
+      "bound": 0,
+      "digest": "b096248e212a281aa31ac981b19fe940005f3e07cd7682333c052c4ffbafcbf0"
+    },
+    {
+      "id": "pattern",
+      "bodies": 8,
+      "vectors": 360,
+      "noParameters": 0,
+      "value": 360,
+      "throw": 0,
+      "bound": 0,
+      "digest": "f15c6eb72cb5e86224b3411826be813bf315d82b435b40f473c536e44c316af4"
+    },
+    {
+      "id": "toolkit",
+      "bodies": 74,
+      "vectors": 2521,
+      "noParameters": 20,
+      "value": 2441,
+      "throw": 80,
+      "bound": 0,
+      "digest": "d4ea81f0467daae396fa79cd21225849e378f5950c2e76f4c9bfe4181fd4973b"
+    },
+    {
+      "id": "remotion",
+      "bodies": 101,
+      "vectors": 2074,
+      "noParameters": 46,
+      "value": 1835,
+      "throw": 239,
+      "bound": 0,
+      "digest": "0512e9dc92c5fcc6ca18ff0e2e6a88940505de83e70b8483466743d686b6a1a5"
+    },
+    {
+      "id": "rxjs",
+      "bodies": 7,
+      "vectors": 403,
+      "noParameters": 0,
+      "value": 403,
+      "throw": 0,
+      "bound": 0,
+      "digest": "871459d1be1d2fadb7a873d0dc415d2809e00a6351af379ce20755ca3ee4547a"
+    },
+    {
+      "id": "vite",
+      "bodies": 37,
+      "vectors": 1021,
+      "noParameters": 16,
+      "value": 1021,
+      "throw": 0,
+      "bound": 0,
+      "digest": "4336c2a3d6599012f519821248a35822e887751b535f751b75c564b725e8da14"
+    },
+    {
+      "id": "nest",
+      "bodies": 41,
+      "vectors": 1421,
+      "noParameters": 10,
+      "value": 1421,
+      "throw": 0,
+      "bound": 0,
+      "digest": "f4e4d616a160d5d586cb629330a15ccaab8e8b71ee156fa948cf37a3d37fb297"
+    },
+    {
+      "id": "trpc",
+      "bodies": 13,
+      "vectors": 589,
+      "noParameters": 1,
+      "value": 589,
+      "throw": 0,
+      "bound": 0,
+      "digest": "92880e08c6238c1c130fd56f13f76086781b1ca1abea17cf2bce63cb9c6f0870"
+    },
+    {
+      "id": "is",
+      "bodies": 13,
+      "vectors": 585,
+      "noParameters": 0,
+      "value": 585,
+      "throw": 0,
+      "bound": 0,
+      "digest": "f2fbd4e5b894acb3dc88b067f7accbb5eabcf7d797ee54d7478afaaa2277cde3"
+    },
+    {
+      "id": "pqueue",
+      "bodies": 2,
+      "vectors": 2,
+      "noParameters": 2,
+      "value": 2,
+      "throw": 0,
+      "bound": 0,
+      "digest": "879f233f34cbb25007be8f167a5dcdfddadb8a3b2d96a1b039c4cbcec455992b"
+    },
+    {
+      "id": "math",
+      "bodies": 5,
+      "vectors": 445,
+      "noParameters": 1,
+      "value": 445,
+      "throw": 0,
+      "bound": 0,
+      "digest": "6bbc5e7314fd24b79c04cfc59a9e9415f9c25a0cd97a4434718cafa5cc277037"
+    },
+    {
+      "id": "radashi",
+      "bodies": 23,
+      "vectors": 1076,
+      "noParameters": 0,
+      "value": 1064,
+      "throw": 12,
+      "bound": 0,
+      "digest": "b7404fa37ab45304384372316b2a26219de9d67bae6541679d1fba5efffb8217"
+    },
+    {
+      "id": "floating",
+      "bodies": 3,
+      "vectors": 16,
+      "noParameters": 0,
+      "value": 16,
+      "throw": 0,
+      "bound": 0,
+      "digest": "653c1cef2ad5fb7726cd86fd1b95322a07aee78b79e4f57db873a280e3730773"
+    },
+    {
+      "id": "reactspring",
+      "bodies": 9,
+      "vectors": 438,
+      "noParameters": 0,
+      "value": 438,
+      "throw": 0,
+      "bound": 0,
+      "digest": "db4e6621d2830242dff3c94e004f7c4c4bb1a242ada963da9f31cc8db2d243b1"
+    },
+    {
+      "id": "reselect",
+      "bodies": 2,
+      "vectors": 178,
+      "noParameters": 0,
+      "value": 178,
+      "throw": 0,
+      "bound": 0,
+      "digest": "01378aca91eed69193cfa18e13ac2355597cbfe5a654cada12fe4854737cac20"
+    },
+    {
+      "id": "lit",
+      "bodies": 11,
+      "vectors": 583,
+      "noParameters": 0,
+      "value": 583,
+      "throw": 0,
+      "bound": 0,
+      "digest": "aeed0b37d09960f5dc0a36915cb4e4a6b3ebb4d056c7dbc217e4a9fc68e5970b"
+    },
+    {
+      "id": "effector",
+      "bodies": 8,
+      "vectors": 321,
+      "noParameters": 0,
+      "value": 321,
+      "throw": 0,
+      "bound": 0,
+      "digest": "16d6a42a787729d92f1492e0b48d2d959e1f32f5ba5baa5c4d79d55eb0d19606"
+    },
+    {
+      "id": "tslib",
+      "bodies": 0,
+      "vectors": 0,
+      "noParameters": 0,
+      "value": 0,
+      "throw": 0,
+      "bound": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "ts2014",
+      "bodies": 7,
+      "vectors": 487,
+      "noParameters": 1,
+      "value": 487,
+      "throw": 0,
+      "bound": 0,
+      "digest": "00b01ff2cec334c9072a578775c64044be1f328b1177604d5e960dd723a608fe"
+    }
+  ]
+}
