@@ -1,0 +1,250 @@
+{
+  "runs": 5,
+  "platform": "darwin",
+  "arch": "arm64",
+  "bun": "1.5.0",
+  "z3": "Z3 version 4.15.4 - 64 bit",
+  "rows": [
+    {
+      "id": "typescript-2014",
+      "url": "https://github.com/microsoft/TypeScript/blob/85ead1e043a7c9102af81510166d865bcbc46de0/src/services/core/mathPrototype.ts",
+      "sha256": "408f9ac51cfca768d986fe0faefc886020b4c2e27414d12af80c0dfdf5260850",
+      "annotatedSha256": "c5ca82b32596692393f12606e7f8d104216d2c297773d204e77570f61918fb3b",
+      "names": [
+        "TypeScript.MathPrototype.max",
+        "TypeScript.MathPrototype.min"
+      ],
+      "codeEdits": 0,
+      "addedBytes": 448,
+      "postconditions": 8,
+      "satDomains": 2,
+      "nativePaths": 4,
+      "checkers": [
+        "Z3",
+        "AnTT"
+      ],
+      "ms": [
+        1118,
+        1350,
+        1163,
+        930,
+        1327
+      ],
+      "medianMs": 1163
+    },
+    {
+      "id": "vscode-u32",
+      "url": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/numbers.ts",
+      "sha256": "2598d701b60fe02af4e6c9b44c2d71cd084ebcf3a2097b4ce7e30b56daef7fe7",
+      "annotatedSha256": "c9a77e40e3c2fb97358bde6306c0b2bda285887ece4a30fc16f9638d1f8c62b2",
+      "names": [
+        "clamp"
+      ],
+      "codeEdits": 0,
+      "addedBytes": 281,
+      "postconditions": 5,
+      "satDomains": 1,
+      "nativePaths": 4,
+      "checkers": [
+        "Z3",
+        "AnTT"
+      ],
+      "ms": [
+        1124,
+        1463,
+        1245,
+        1801,
+        1491
+      ],
+      "medianMs": 1463
+    },
+    {
+      "id": "three-u32",
+      "url": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js",
+      "sha256": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
+      "annotatedSha256": "3807036c45564ef3980f13de7251f797de744ccd9669c2acc5ff4dd708851581",
+      "names": [
+        "clamp"
+      ],
+      "codeEdits": 0,
+      "addedBytes": 281,
+      "postconditions": 5,
+      "satDomains": 1,
+      "nativePaths": 4,
+      "checkers": [
+        "Z3",
+        "AnTT"
+      ],
+      "ms": [
+        1531,
+        1070,
+        919,
+        1130,
+        846
+      ],
+      "medianMs": 1070
+    },
+    {
+      "id": "date-fns",
+      "url": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/hoursToMinutes/index.ts",
+      "sha256": "2ea62f168ec32ad43d9f1d5f02ee30a2621aad15281671637f3c49fc01889ffe",
+      "annotatedSha256": "2cbdf673c38d51e24f934a2eb35e788cfab1211a285b9fef8e28172902d3661c",
+      "names": [
+        "hoursToMinutes"
+      ],
+      "codeEdits": 0,
+      "addedBytes": 120,
+      "postconditions": 2,
+      "satDomains": 1,
+      "nativePaths": 1,
+      "checkers": [
+        "Z3",
+        "AnTT"
+      ],
+      "ms": [
+        636,
+        983,
+        1250,
+        648,
+        645
+      ],
+      "medianMs": 648
+    },
+    {
+      "id": "vscode-finite",
+      "url": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/numbers.ts",
+      "sha256": "2598d701b60fe02af4e6c9b44c2d71cd084ebcf3a2097b4ce7e30b56daef7fe7",
+      "annotatedSha256": "971eb2effb86f46152dd1a29bbf6ec86d62352f8e3518eb2ba02ecf7d81f2294",
+      "names": [
+        "clamp"
+      ],
+      "codeEdits": 0,
+      "addedBytes": 317,
+      "postconditions": 5,
+      "satDomains": 1,
+      "nativePaths": 0,
+      "checkers": [
+        "Z3"
+      ],
+      "ms": [
+        443,
+        640,
+        550,
+        403,
+        431
+      ],
+      "medianMs": 443
+    },
+    {
+      "id": "three-finite",
+      "url": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js",
+      "sha256": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
+      "annotatedSha256": "ee88b4118cf360722655c4537fc1d7a613c82db3b91cfb9e6ec109bf52e76046",
+      "names": [
+        "clamp"
+      ],
+      "codeEdits": 0,
+      "addedBytes": 317,
+      "postconditions": 5,
+      "satDomains": 1,
+      "nativePaths": 0,
+      "checkers": [
+        "Z3"
+      ],
+      "ms": [
+        524,
+        634,
+        594,
+        347,
+        377
+      ],
+      "medianMs": 524
+    },
+    {
+      "id": "ky",
+      "url": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts",
+      "sha256": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
+      "annotatedSha256": "c4e94e88985320bb2ac82ceafa71743b4af0ff21fdc50741163ad82b37843705",
+      "names": [
+        "isNonNegativeNumber"
+      ],
+      "codeEdits": 0,
+      "addedBytes": 239,
+      "postconditions": 4,
+      "satDomains": 1,
+      "nativePaths": 0,
+      "checkers": [
+        "Z3"
+      ],
+      "ms": [
+        40,
+        37,
+        37,
+        39,
+        37
+      ],
+      "medianMs": 37
+    }
+  ],
+  "refutations": [
+    {
+      "test": "reversed-vscode",
+      "clauses": [
+        "@requires value === 0 && min === 2 && max === 1",
+        "@ensures min <= result && result <= max"
+      ],
+      "model": {
+        "value": "0",
+        "min": "2",
+        "max": "1",
+        "result": "1"
+      }
+    },
+    {
+      "test": "reversed-three",
+      "clauses": [
+        "@requires value === 0 && min === 2 && max === 1",
+        "@ensures min <= result && result <= max"
+      ],
+      "model": {
+        "value": "0",
+        "min": "2",
+        "max": "1",
+        "result": "2"
+      }
+    },
+    {
+      "test": "ky-finiteness",
+      "clauses": [
+        "@ensures !result || Number.isFinite(value)"
+      ],
+      "model": {
+        "value": "Infinity",
+        "result": "true"
+      }
+    },
+    {
+      "test": "typescript-negative-zero",
+      "clauses": [
+        "@requires Object.is(a, -0) && Object.is(b, 0)",
+        "@ensures Object.is(result, Math.max(a, b))"
+      ],
+      "model": {
+        "a": "-0",
+        "b": "0",
+        "result": "-0"
+      }
+    },
+    {
+      "test": "date-fns-next-hour",
+      "clauses": [
+        "@requires hours === 71582789",
+        "@ensures result <= 4294967295"
+      ],
+      "model": {
+        "hours": "71582789",
+        "result": "4294967340"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+#[total]
+pub fn verified0(x0: u32, x1: u32) -> u32
+    requires { x0 < x1 }
+    ensures { 0 < result }
+    ensures { (x0 + result) ≡ x1 }
+{
+    (x1 - x0)
+}
+
+#[total]
+pub fn verified1(x0: u32, x1: u32) -> u32
+    ensures { x0 ≤ result }
+    ensures { x1 ≤ result }
+    ensures { x0 < x1 → result ≡ x1 }
+    ensures { x1 ≤ x0 → result ≡ x0 }
+{
+    if x1 <= x0 { x0 } else { x1 }
+}
+
+#[total]
+pub fn verified2(x0: u32, x1: u32) -> u32
+    ensures { result ≤ x0 }
+    ensures { result ≤ x1 }
+    ensures { x0 ≤ x1 → result ≡ x0 }
+    ensures { x1 < x0 → result ≡ x1 }
+{
+    if x0 <= x1 { x0 } else { x1 }
+}
+
+#[total]
+pub fn verified3(x0: u32, x1: u32, x2: u32) -> u32
+    requires { x1 ≤ x2 }
+    ensures { x1 ≤ result }
+    ensures { result ≤ x2 }
+    ensures { x0 < x1 → result ≡ x1 }
+    ensures { x2 < x0 → result ≡ x2 }
+    ensures { x1 ≤ x0 → x0 ≤ x2 → result ≡ x0 }
+{
+    if x0 < x1 { if x1 < x2 { x1 } else { x2 } } else { if x0 < x2 { x0 } else { x2 } }
+}
+
+#[total]
+pub fn verified4(x0: u32, x1: u32, x2: u32) -> u32
+    requires { x1 ≤ x2 }
+    ensures { x1 ≤ result }
+    ensures { result ≤ x2 }
+    ensures { x0 < x1 → result ≡ x1 }
+    ensures { x2 < x0 → result ≡ x2 }
+    ensures { x1 ≤ x0 → x0 ≤ x2 → result ≡ x0 }
+{
+    if x2 < x0 { if x1 < x2 { x2 } else { x1 } } else { if x1 < x0 { x0 } else { x1 } }
+}
+
+#[total]
+pub fn verified5(x0: u32) -> u32
+    requires { x0 ≤ 71582788 }
+    ensures { result ≡ (x0 * 60) }
+    ensures { result ≤ 4294967295 }
+{
+    (x0 * 60)
+}
+
+#[total]
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    let answer0 = verified0(0, 1);
+    let answer1 = verified1(0, 0);
+    let answer2 = verified2(0, 0);
+    let answer3 = verified3(0, 0, 0);
+    let answer4 = verified4(0, 0, 0);
+    let answer5 = verified5(0);
+    if answer0 <= 4294967295 { if answer1 <= 4294967295 { if answer2 <= 4294967295 { if answer3 <= 4294967295 { if answer4 <= 4294967295 { if answer5 <= 4294967295 { 0 } else { 1 } } else { 1 } } else { 1 } } else { 1 } } else { 1 } } else { 1 }
+}

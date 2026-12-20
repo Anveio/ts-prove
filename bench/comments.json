@@ -1,0 +1,45 @@
+[
+  {
+    "id": "typescript-2014",
+    "comments": [
+      "        /**\r\n         * @requires u32(a) && u32(b)\r\n         * @ensures a <= result\r\n         * @ensures b <= result\r\n         * @ensures !(a < b) || result === b\r\n         * @ensures !(b <= a) || result === a\r\n         */\r\n",
+      "        /**\r\n         * @requires u32(a) && u32(b)\r\n         * @ensures result <= a\r\n         * @ensures result <= b\r\n         * @ensures !(a <= b) || result === a\r\n         * @ensures !(b < a) || result === b\r\n         */\r\n"
+    ]
+  },
+  {
+    "id": "vscode-u32",
+    "comments": [
+      "/**\n * @requires u32(value) && u32(min) && u32(max) && min <= max\n * @ensures min <= result\n * @ensures result <= max\n * @ensures !(value < min) || result === min\n * @ensures !(max < value) || result === max\n * @ensures !(min <= value) || (!(value <= max) || result === value)\n */\n"
+    ]
+  },
+  {
+    "id": "three-u32",
+    "comments": [
+      "/**\n * @requires u32(value) && u32(min) && u32(max) && min <= max\n * @ensures min <= result\n * @ensures result <= max\n * @ensures !(value < min) || result === min\n * @ensures !(max < value) || result === max\n * @ensures !(min <= value) || (!(value <= max) || result === value)\n */\n"
+    ]
+  },
+  {
+    "id": "date-fns",
+    "comments": [
+      "/**\n * @requires u32(hours) && hours <= 71582788\n * @ensures result === hours * 60\n * @ensures result <= 4294967295\n */\n"
+    ]
+  },
+  {
+    "id": "vscode-finite",
+    "comments": [
+      "/**\n * @requires Number.isFinite(value) && Number.isFinite(min) && Number.isFinite(max) && min <= max\n * @ensures min <= result\n * @ensures result <= max\n * @ensures !(value < min) || result === min\n * @ensures !(max < value) || result === max\n * @ensures !(min <= value) || (!(value <= max) || result === value)\n */\n"
+    ]
+  },
+  {
+    "id": "three-finite",
+    "comments": [
+      "/**\n * @requires Number.isFinite(value) && Number.isFinite(min) && Number.isFinite(max) && min <= max\n * @ensures min <= result\n * @ensures result <= max\n * @ensures !(value < min) || result === min\n * @ensures !(max < value) || result === max\n * @ensures !(min <= value) || (!(value <= max) || result === value)\n */\n"
+    ]
+  },
+  {
+    "id": "ky",
+    "comments": [
+      "/**\n * @ensures !result || typeof value === 'number'\n * @ensures !result || !Number.isNaN(value)\n * @ensures !(typeof value === 'number' && value < 0) || !result\n * @ensures !(typeof value === 'number' && value === Infinity) || result\n */\n"
+    ]
+  }
+]

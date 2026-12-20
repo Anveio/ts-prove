@@ -1,0 +1,49 @@
+name: Native Rattle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verdict.yml'
+      - 'src/**'
+      - 'scripts/native.sh'
+      - 'bench/native.ts'
+      - 'bench/fixtures.ts'
+      - 'bench/generated.rt'
+      - 'examples/legacy.ts'
+      - 'package.json'
+      - 'bun.lock'
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: latest
+      - run: bun install --ignore-scripts --frozen-lockfile && bun bench/native.ts
+      - name: Check runner architecture
+        run: |
+          test "$(uname -m)" = x86_64
+          grep -qw avx2 /proc/cpuinfo
+          nproc
+          free -h
+          df -h /mnt
+      # Unofficial community bootstrap, pinned to the independently reported hash.
+      - uses: CS21B043/setup-rattle@904e1c6fca6a3562a1964d2b281451dd12ba0316
+        with:
+          commit: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+          cache-proofs: 'false'
+          swap-gb: '16'
+      - name: Verify compiler and sources
+        run: |
+          test "$(git -C "$RATTLE_WORKSPACE" rev-parse HEAD)" = 3237c1496bb7566637d2bacf51c67d8c984d4e56
+          echo "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  $RATTLE_WORKSPACE/build/rattle" | sha256sum --check
+          echo "RATTLE_ROOT=$RATTLE_WORKSPACE" >> "$GITHUB_ENV"
+      - name: Verify the six translated bodies and reject a false return
+        run: bash scripts/native.sh bench/generated.rt --test-mutation
