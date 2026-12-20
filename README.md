@@ -26,6 +26,7 @@ git clone https://github.com/Anveio/ts-prove
 cd ts-prove
 bun install --frozen-lockfile --ignore-scripts
 bun run setup:z3
+bun run lerp                    # try the Three.js regression
 bun run check examples/finite.ts
 bun run check examples/rounding.ts --json  # intentional failure
 ```
@@ -40,6 +41,22 @@ bun run self  # checks the verifier’s own arithmetic helper
 ```
 
 Point the checker at a file in another checkout with `bun run check ../app/src/range.ts`. No package, runtime wrapper, tsconfig change or compiler plugin goes in the app. Use `Z3` and `ANTT` for absolute paths to existing checker binaries.
+
+## A regression that passed the Three.js tests
+
+All 2,163 passing Three.js core tests stayed green after we replaced the body of [`lerp`](https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L117) in a local copy. Both forms interpolate the same way over the real numbers.
+
+```js
+// Original
+return (1 - t) * x + t * y
+
+// Experimental edit
+return x + (y - x) * t
+```
+
+With `x = 1e308`, `y = -1e308` and `t = 0`, the subtraction overflows. Multiplying the resulting infinity by zero produces `NaN`. The original returns `x`. The endpoint condition `@ensures t !== 0 || result === x` rejected the edit.
+
+`bun run lerp` checks the original and the edit with Z3 and replays both compiler outputs. `bun run edits` covers [seven experiments](bench/integration/README.md) including a regression our original specification missed. Across the original and comment-only copies, 9,008 upstream tests passed per copy with identical test identities and outcomes. Only selected suites ran.
 
 ## Try an existing type guard
 
@@ -70,7 +87,7 @@ The parser and translation are trusted. The [witness helper](src/witness.ts) is 
 
 Run `bun run scan ../app/src --details --json` to inventory TypeScript and JavaScript functions, methods and callbacks. A candidate is a body the frontend can translate without additional source dependencies. This command does not invent contracts or run a solver. Unhandled statements, including resource disposal via `using`, are rejected.
 
-[See per-project results, feature coverage and blockers](docs/production-coverage.md). The [production benchmark](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The translator handled **7,784 bodies (3.22%)** without added data assumptions, up from 147 at the original revision. Each candidate underwent in-file annotation tests and [concrete comparison](bench/corpus/differential.json) with the solver. Across 206,730 input vectors, 206,519 finished within the iteration budget. Both TypeScript compiler outputs [matched in QuickJS](bench/corpus/runtime.json) on those inputs. Most production code remains outside the model. The separate proof suite checks **216 postconditions on 72 selected bodies across all 32 repositories** and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
+[See per-project results, feature coverage and blockers](docs/production-coverage.md). Run `bun run explore` to generate an offline, searchable HTML report from the recorded evidence. The [production benchmark](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The translator handled **7,784 bodies (3.22%)** without added data assumptions, up from 147 at the original revision. Each candidate underwent in-file annotation tests and [concrete comparison](bench/corpus/differential.json) with the solver. Across 206,730 input vectors, 206,519 finished within the iteration budget. Both TypeScript compiler outputs [matched in QuickJS](bench/corpus/runtime.json) on those inputs. Most production code remains outside the model. The separate proof suite checks **216 postconditions on 72 selected bodies across all 32 repositories** and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
 
 ```sh
 bun run corpus:prove ky pixi/right remotion/transformOriginKeywordOptions

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "three",
+    "repo": "mrdoob/three.js",
+    "ref": "3927a1ffcee160651548290b611850d55962bc1b",
+    "kit": "three",
+    "bodies": 2,
+    "claims": 4,
+    "files": [
+      {
+        "path": "src/math/MathUtils.js",
+        "cases": [
+          "three/lerp",
+          "three/inverseLerp"
+        ],
+        "before": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
+        "after": "2d2333b13fda819a3670de94fd5f0d8a248fafb3bec2db67aafcd4884776b5a8",
+        "edit": "27e42ea5a65620ea58fc22bdb56f2a82ec234b12dbf79c99416ffc3496a2dcc0"
+      }
+    ],
+    "experiment": "three/lerp",
+    "runnerEntries": 1,
+    "baseline": {
+      "passed": 2163,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 1
+    },
+    "before": "6c46a4755639ecfbda4a04ecf722be8ef3075896b096f83e099b96f0ea0130e7",
+    "after": "6c46a4755639ecfbda4a04ecf722be8ef3075896b096f83e099b96f0ea0130e7",
+    "edit": "6c46a4755639ecfbda4a04ecf722be8ef3075896b096f83e099b96f0ea0130e7",
+    "failed": [],
+    "resources": {
+      "requests": 1031,
+      "unchanged": 1030
+    }
+  },
+  {
+    "id": "reselect",
+    "repo": "reduxjs/reselect",
+    "ref": "0b05892b9f4ff2433271fce4dd898871b878de68",
+    "kit": "reselect",
+    "bodies": 1,
+    "claims": 3,
+    "files": [
+      {
+        "path": "src/lruMemoize.ts",
+        "cases": [
+          "reselect/referenceEqualityCheck"
+        ],
+        "before": "bafb0e75efa2d0f4ac4b0b965dccf2aaf57467a4bc7096f5fc8237c43b5523d0",
+        "after": "618527557e4702216735f3b86880040abd0070cb80c771e074d45475d981e440",
+        "edit": "3bd4e21d09528be1bc80df945ef7d3a6880a5e90c8a7d43886e711ab7e0c2a29"
+      }
+    ],
+    "experiment": "reselect/referenceEqualityCheck",
+    "runnerEntries": 20,
+    "baseline": {
+      "passed": 402,
+      "failed": 0,
+      "skipped": 2,
+      "todo": 3
+    },
+    "before": "fe329b4a1d9856eceebd97288d9976cbb93c44c0bab2f55612406b48705b321a",
+    "after": "fe329b4a1d9856eceebd97288d9976cbb93c44c0bab2f55612406b48705b321a",
+    "edit": "fe329b4a1d9856eceebd97288d9976cbb93c44c0bab2f55612406b48705b321a",
+    "failed": []
+  },
+  {
+    "id": "ky",
+    "repo": "sindresorhus/ky",
+    "ref": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+    "kit": "ky",
+    "bodies": 2,
+    "claims": 7,
+    "files": [
+      {
+        "path": "source/utils/is.ts",
+        "cases": [
+          "ky/isNonArrayObject",
+          "ky/isObject"
+        ],
+        "before": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
+        "after": "058545eeb4d43e9244d77fcfbe32766bc4809aa692fe4be57f4e108e2284e4cc",
+        "edit": "29b0ecebba3a007ded1faf4b74756db9a37d784cc68de9d477f2bb7a5606f15d"
+      }
+    ],
+    "experiment": "ky/isObject",
+    "runnerEntries": 1,
+    "baseline": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "before": "6942e2dba540f1fd71dd35300b75d8f8228e3249564c005f97aa912661fc2bfb",
+    "after": "6942e2dba540f1fd71dd35300b75d8f8228e3249564c005f97aa912661fc2bfb",
+    "edit": "6942e2dba540f1fd71dd35300b75d8f8228e3249564c005f97aa912661fc2bfb",
+    "failed": []
+  },
+  {
+    "id": "radashi",
+    "repo": "radashi-org/radashi",
+    "ref": "3abe94b3660ae28caf9b7bf859a541b2fecea373",
+    "kit": "v2",
+    "bodies": 3,
+    "claims": 12,
+    "files": [
+      {
+        "path": "src/number/inRange.ts",
+        "cases": [
+          "radashi/inRange"
+        ],
+        "before": "ae59dc2abc8063f35c5f55c2da215885c4975be0efd415ff4dda2ef851dec8a5",
+        "after": "4c00467efcda1de814b8c74041708ac624a38f8e53caf64cac7a023a1c0f8291",
+        "edit": "1a1c3208ae226e1b51459de1037591ef752d12a08c2a9602364c1e1f7cdec3fc"
+      },
+      {
+        "path": "src/number/clamp.ts",
+        "cases": [
+          "radashi/clamp"
+        ],
+        "before": "f962b5483ae9252f77b20dbb0f264027781857cd9ad61ea07ef86ac555b6bafa",
+        "after": "a367226bfa429c024e7d51797b5b09952d175c1e032897bf7a1513355a632e93",
+        "edit": "a367226bfa429c024e7d51797b5b09952d175c1e032897bf7a1513355a632e93"
+      },
+      {
+        "path": "src/array/isArrayEqual.ts",
+        "cases": [
+          "radashi/isArrayEqual"
+        ],
+        "before": "02852433caed6635f023733e19cc10d0fade0497a5450105da813e4360a8f52e",
+        "after": "fd630fd54e1dcd9dc2be4f91d2ef15ebb739f739abcefb7aa9dfcf93b884ffb6",
+        "edit": "fd630fd54e1dcd9dc2be4f91d2ef15ebb739f739abcefb7aa9dfcf93b884ffb6"
+      }
+    ],
+    "experiment": "radashi/inRange",
+    "runnerEntries": 158,
+    "baseline": {
+      "passed": 880,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "before": "bc109457c4f068b9590668f18f622fcda3773d79589c56d2b2f84747926f9508",
+    "after": "bc109457c4f068b9590668f18f622fcda3773d79589c56d2b2f84747926f9508",
+    "edit": "42fb1f4975d8dc333719b0f70bc5824a365f5f35eff6fe0fca559b85cf0b1be8",
+    "failed": [
+      "tests/number/inRange.test.ts / inRange handles the exclusive end of the range",
+      "tests/number/inRange.test.ts / inRange handles two params"
+    ]
+  },
+  {
+    "id": "is",
+    "repo": "sindresorhus/is",
+    "ref": "e9c026c611c1160eaad50da00be4e676b626018f",
+    "kit": "is",
+    "bodies": 2,
+    "claims": 7,
+    "files": [
+      {
+        "path": "source/index.ts",
+        "cases": [
+          "is/isFiniteNumber",
+          "is/isFalsy"
+        ],
+        "before": "0a52c323413367a0a71c1d45b148b34de8e77173f35e4d273642e5a8e9118cb2",
+        "after": "c6cf09760c160ec586e78cac8c9e05f75311083d9a04e53227357b95424239f6",
+        "edit": "3c8e15962a2342d7fc3280802ffd2cd63a2cbab8fb75d4de71754558bb435179"
+      }
+    ],
+    "experiment": "is/isFiniteNumber",
+    "runnerEntries": 1,
+    "baseline": {
+      "passed": 118,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "before": "dfd403e51cec59aa0309131c1db7c7095ba71d4e6906c4d4d9ce3d3b36d81384",
+    "after": "dfd403e51cec59aa0309131c1db7c7095ba71d4e6906c4d4d9ce3d3b36d81384",
+    "edit": "5aa0a12c2a4e675231af3cb4d5a698f186a5e733f4d0e7a43c44ca1ec4484aaa",
+    "failed": [
+      "custom assertion message",
+      "is.finiteNumber"
+    ]
+  },
+  {
+    "id": "toolkit",
+    "repo": "toss/es-toolkit",
+    "ref": "84ae12b596ffd2460eddc4f9691fa4cb44d886e2",
+    "kit": "v4",
+    "bodies": 8,
+    "claims": 28,
+    "files": [
+      {
+        "path": "src/bigint/clamp.ts",
+        "cases": [
+          "toolkit/clamp"
+        ],
+        "before": "a993a5d5fd7951d9bc6e3f66f7c77a949f0e447a60dd93b62076c9fc0703b413",
+        "after": "444ad33113354c9ef7255ba827fa19b8e13db5e7bd29fc4c0174b234f299e6f3",
+        "edit": "444ad33113354c9ef7255ba827fa19b8e13db5e7bd29fc4c0174b234f299e6f3"
+      },
+      {
+        "path": "src/bigint/inRange.ts",
+        "cases": [
+          "toolkit/inRange"
+        ],
+        "before": "d7f0985db86e2d7b2b59fe9ef2ae876d73c21ca5b50749d45872d6c7b9bfe185",
+        "after": "0903218f8a307610743902e18bc24c83e91a2e13d89484f265aee9e707842f28",
+        "edit": "0903218f8a307610743902e18bc24c83e91a2e13d89484f265aee9e707842f28"
+      },
+      {
+        "path": "src/predicate/isLength.ts",
+        "cases": [
+          "toolkit/isLength"
+        ],
+        "before": "c3ce1d4c8faf583251c6f3d3404c2a003a0d49c60ed295a29139fcd4de781f1f",
+        "after": "e9a6d46328f097b1a24c706206293aea4b307d1877373263a0ea5e6b5e3bb51e",
+        "edit": "0cf930320960258f03871237496c4cffb093122df131954a5fdf4344e91f5ecf"
+      },
+      {
+        "path": "src/bigint/min.ts",
+        "cases": [
+          "toolkit/min"
+        ],
+        "before": "c7fc4b7a6226e43d9e815a942f16cb52541f46d14bed4c28ebe0aa20d5ec38cd",
+        "after": "1f5fc3f5535007c7e2c8fa6875d047a263d6500c7ca3d61a91aa31792672fe5f",
+        "edit": "1f5fc3f5535007c7e2c8fa6875d047a263d6500c7ca3d61a91aa31792672fe5f"
+      },
+      {
+        "path": "src/bigint/max.ts",
+        "cases": [
+          "toolkit/max"
+        ],
+        "before": "028d36f0070d8fee8e230d85af2885e8c85987231360222ca53f83d8b987546e",
+        "after": "9d47cae31742f23c8860de6be411b318e20fc0f21787c27d3c713d35e88d57b1",
+        "edit": "9d47cae31742f23c8860de6be411b318e20fc0f21787c27d3c713d35e88d57b1"
+      },
+      {
+        "path": "src/bigint/sum.ts",
+        "cases": [
+          "toolkit/sumBigInt"
+        ],
+        "before": "b0a59e11f8e35098e14f4eabc0b6fc938bd57728107b9a0a36573b47af5ce041",
+        "after": "6ade876631fd4f44064ebf82d95bb8e8c8e5e18ebf6eb4b3a080fbe6e57c6bd0",
+        "edit": "6ade876631fd4f44064ebf82d95bb8e8c8e5e18ebf6eb4b3a080fbe6e57c6bd0"
+      },
+      {
+        "path": "src/math/sum.ts",
+        "cases": [
+          "toolkit/sumNumber"
+        ],
+        "before": "932fb45fe749f343a198e093a9c4fc1628aa8c21204957cf481e038903347507",
+        "after": "27c61e0a902b8ad0938638086d5f8b5dd650babbd5116559a0168aa1413c6d41",
+        "edit": "27c61e0a902b8ad0938638086d5f8b5dd650babbd5116559a0168aa1413c6d41"
+      },
+      {
+        "path": "src/array/head.ts",
+        "cases": [
+          "toolkit/head"
+        ],
+        "before": "f796f7f9512467b51f63bbe7c0dd8fd76595aa0c7735dc49f2bb6321131ff2bc",
+        "after": "a60c0556e5d96288378f9e82ed8b35235d4037ff395b02f64249c20bc16f7068",
+        "edit": "a60c0556e5d96288378f9e82ed8b35235d4037ff395b02f64249c20bc16f7068"
+      }
+    ],
+    "experiment": "toolkit/isLength",
+    "runnerEntries": 711,
+    "baseline": {
+      "passed": 5343,
+      "failed": 0,
+      "skipped": 1,
+      "todo": 0
+    },
+    "before": "ca505c32699414207a27911ec6a3240ba77fe32ecdb5ca6679955cda6de2454e",
+    "after": "ca505c32699414207a27911ec6a3240ba77fe32ecdb5ca6679955cda6de2454e",
+    "edit": "cc4d1535cf5ac3f84c5a4eeaec1da893e2a62107dabd7bc1108b4ebc9c159f90",
+    "failed": [
+      "src/compat/array/forEach.spec.ts / forEach `_.forEach` should use `isArrayLike` to determine whether a value is array-like",
+      "src/compat/array/forEachRight.spec.ts / forEachRight should use `isArrayLike` to determine whether a value is array-like",
+      "src/compat/array/map.spec.ts / map iteration methods `map` should use `isArrayLike` to determine whether a value is array-like",
+      "src/compat/array/reduce.spec.ts / reduce should use `isArrayLike` to determine whether a value is array-like",
+      "src/compat/array/reduceRight.spec.ts / reduceRight should use `isArrayLike` to determine whether a value is array-like",
+      "src/compat/array/size.spec.ts / size should not treat objects with lengths larger than `MAX_SAFE_INTEGER` as array-like",
+      "src/compat/predicate/isEmpty.spec.ts / isEmpty should not treat objects with lengths larger than `MAX_SAFE_INTEGER` as array-like",
+      "src/predicate/isLength.spec.ts / isLength should return `false` for non-lengths"
+    ]
+  },
+  {
+    "id": "redux",
+    "repo": "reduxjs/redux",
+    "ref": "82edd722b27385c2a42713d4ce4b30c8cf512b5b",
+    "kit": "v4",
+    "bodies": 1,
+    "claims": 2,
+    "files": [
+      {
+        "path": "src/compose.ts",
+        "cases": [
+          "redux/emptyComposition"
+        ],
+        "before": "26dbcb584c805af6ddd3b600df251afa19650048c4108ac86e0193332a5303ef",
+        "after": "1b123ef0c511c3b69b2de81f4aa0fbfe1988df29be0ab278ea43ba9825a51b5c",
+        "edit": "cce873a677a017d3ecd9acde0bcd72a4c7858143ee9c74b05dfc4720ab7dcf04"
+      }
+    ],
+    "experiment": "redux/emptyComposition",
+    "runnerEntries": 9,
+    "baseline": {
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "before": "ba6c98dce1e982afa72cd51d8a8a8725bce0bf0487a84114208095c07a230e09",
+    "after": "ba6c98dce1e982afa72cd51d8a8a8725bce0bf0487a84114208095c07a230e09",
+    "edit": "ba6c98dce1e982afa72cd51d8a8a8725bce0bf0487a84114208095c07a230e09",
+    "failed": []
+  }
+]

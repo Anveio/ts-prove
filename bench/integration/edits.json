@@ -1,0 +1,292 @@
+{
+  "compilers": [
+    "5.9.3",
+    "7.1.2"
+  ],
+  "records": [
+    {
+      "id": "three/lerp",
+      "source": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L117",
+      "original": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
+      "modified": "2d5d9e28aa6f19136fb7216ee06c5fe721ab3d4718f016c57ebb0c328a5fdbe1",
+      "baseline": [
+        {
+          "sha256": "41d03a660f396751a1a354025608ae65242c73210ee431d02a4299bc221ffd28",
+          "verdict": "sat"
+        },
+        {
+          "sha256": "1d5356462353a5c87a780eb5a0d192f962a64c8ceb9f619662915a0a22c94d94",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "be9735d6482d7b278136b9ea8b5fed7bc7a834fbb9df181b82ab6c09d9bec963",
+          "verdict": "unsat"
+        }
+      ],
+      "proof": {
+        "failed": "t!==0||result===x",
+        "model": {
+          "x": "1.6238484434851028e+298",
+          "y": "-1.7976931348336946e+308",
+          "t": "-0",
+          "result": "NaN"
+        },
+        "violation": {
+          "sha256": "4bc79250b405e12a31d2c4d136a9a4c8ff211ad4d363ea3bb314a03b21a13d5d",
+          "verdict": "sat"
+        }
+      }
+    },
+    {
+      "id": "reselect/referenceEqualityCheck",
+      "source": "https://github.com/reduxjs/reselect/blob/0b05892b9f4ff2433271fce4dd898871b878de68/src/lruMemoize.ts#L24",
+      "original": "bafb0e75efa2d0f4ac4b0b965dccf2aaf57467a4bc7096f5fc8237c43b5523d0",
+      "modified": "9cb40b41582bade2d54ea0dfa860c293575aac1df5cbf7b4b0d9660ad9ff1f91",
+      "baseline": [
+        {
+          "sha256": "85a36df193ed7ecb7907157fcfdef3db48fb022f6dc44133127f9048c6e97ee9",
+          "verdict": "sat"
+        },
+        {
+          "sha256": "eb7ca6e53bdfaad5e53b93ec6c6c21358765655cec7d86b6322d88ef3c744c07",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "150320b62da447df1d5f6bc9e6deefc32d4ac1adf9a97d7d10e16e57325a923a",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "243ba78a2a7357df8bbaf7d2dd60f1cede7eb8fdc3194d72f16d247360b15208",
+          "verdict": "unsat"
+        }
+      ],
+      "proof": {
+        "failed": "!Number.isNaN(a)||!result",
+        "model": {
+          "a": "NaN",
+          "b": "NaN",
+          "result": "true"
+        },
+        "violation": {
+          "sha256": "123bcc1919eb6010e921a851d0b54ea46f5eb51c87c3ec19820efa65bec93207",
+          "verdict": "sat"
+        }
+      }
+    },
+    {
+      "id": "ky/isObject",
+      "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L2",
+      "original": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
+      "modified": "e02f009dc87cba4e747a6593e14a3cd86fdf21434b2bd3a832848ab12e58015a",
+      "baseline": [
+        {
+          "sha256": "b6fa440e2d87eea452e18fea9ea93f88b03c57ef060550085eb978c9d7223ef7",
+          "verdict": "sat"
+        },
+        {
+          "sha256": "707a5b4dc1bf92d47d2d6219591dd6eca04ae1f090ed4fc0c13e23c6db751150",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "40da6165359231af0c95401afb8b63d494b08565f0c567ae1b976a83d7521a01",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "ea734de36a1f8f4767255fb44875041b8958e3448cd6ad2f7fd09dfaf3ed4b6e",
+          "verdict": "unsat"
+        }
+      ],
+      "proof": {
+        "failed": "!result || value !== null",
+        "model": {
+          "value": "null",
+          "result": "true"
+        },
+        "violation": {
+          "sha256": "bbf12f6bf40f2b14cdab9e5f97c1793b4c38636a56d88adc809560eac3ea8e58",
+          "verdict": "sat"
+        }
+      }
+    },
+    {
+      "id": "radashi/inRange",
+      "source": "https://github.com/radashi-org/radashi/blob/3abe94b3660ae28caf9b7bf859a541b2fecea373/src/number/inRange.ts#L38",
+      "original": "ae59dc2abc8063f35c5f55c2da215885c4975be0efd415ff4dda2ef851dec8a5",
+      "modified": "ac542b28f1947ccc86d2f20ac27af8a05dc4451f080cc00a709d17b5f0cb7919",
+      "baseline": [
+        {
+          "sha256": "f4c8e799510cbbe069783616fc1654c48f9f49692bfd83cd58b33c9e816eb360",
+          "verdict": "sat"
+        },
+        {
+          "sha256": "9a5514ec4fd5c42a730ccd3f0682879cff69415ea24c7e88a014e0acf3b0ed96",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "6f0e8fc70f7da26bb11ebcc48f4558e08ba0f510716773da731b03d42fd516c9",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "75db1a85c116e7991d8887e26c0934f28d5ac31717d60f6a383afe32c5eae636",
+          "verdict": "unsat"
+        }
+      ],
+      "proof": {
+        "failed": "start!==end||!result",
+        "model": {
+          "number": "1.0175742140138507e+136",
+          "start": "1.0175742140138507e+136",
+          "end": "1.0175742140138507e+136",
+          "result": "true"
+        },
+        "violation": {
+          "sha256": "f991320c5f8187101c403db2afd15fc23d6e0f429c9f1e87a215b342064b5e0e",
+          "verdict": "sat"
+        }
+      }
+    },
+    {
+      "id": "is/isFiniteNumber",
+      "source": "https://github.com/sindresorhus/is/blob/e9c026c611c1160eaad50da00be4e676b626018f/source/index.ts#L625",
+      "original": "0a52c323413367a0a71c1d45b148b34de8e77173f35e4d273642e5a8e9118cb2",
+      "modified": "e1e3a101c92bee9c45a4bb78bfba9c6d16ef44fe149e4a778faaf4523b756daa",
+      "baseline": [
+        {
+          "sha256": "73d0de01ede64b8d66dfd7e6a9f19675f634e9a675ca99709e67b6449b3898b4",
+          "verdict": "sat"
+        },
+        {
+          "sha256": "eb2849f3c70a88a9e43310cf6536d35f560f5c6bf5747c151d5c84897b272bcd",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "5cf7c3d4241afd45bddff3b03e8e75f1a50f200b81e0976d09394d6738342c56",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "6d5592b515f64538ec6d2f63dac0d866c50f1089e397ea4759216e3070a12e0f",
+          "verdict": "unsat"
+        }
+      ],
+      "proof": {
+        "failed": "!result || !Number.isNaN(value)",
+        "model": {
+          "value": "NaN",
+          "result": "true"
+        },
+        "violation": {
+          "sha256": "de36d765e60f02645e2c50cf3f4fa71f9ce508daf8e49fd24a7d537e319f6670",
+          "verdict": "sat"
+        }
+      }
+    },
+    {
+      "id": "toolkit/isLength",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/predicate/isLength.ts#L22",
+      "original": "c3ce1d4c8faf583251c6f3d3404c2a003a0d49c60ed295a29139fcd4de781f1f",
+      "modified": "63e4a87c11de889259fcce1de55f487934e42e5876cf03465f0e0d808fc4f8c8",
+      "baseline": [
+        {
+          "sha256": "125017ab4ab2a34cdb9b1810ed4fe8a9002a8904840ff9de41bbbc9819e79bb3",
+          "verdict": "sat"
+        },
+        {
+          "sha256": "875cb07526fc9a6ceb0bad3031ed905b96fd818df4e88f265ffc175fd7269e93",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "039a8542cc5482345f0ed8a893ae75cb28b9a068edbb02241dd88bd1880d8f66",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "a5496f8b638344559332096237ea066a9e1e8945f0df92a42319cc4d9ed14d2a",
+          "verdict": "unsat"
+        }
+      ],
+      "proof": {
+        "verified": [
+          {
+            "sha256": "ca78efead17058bc4cd363bf0976d6823649ad4a86d541ed2731401e0895f2b9",
+            "verdict": "sat"
+          },
+          {
+            "sha256": "bffeb8678100408c8a151d2098a5c0afb957a94b7856016c494fbe22a4457642",
+            "verdict": "unsat"
+          },
+          {
+            "sha256": "f48a2e62de9b97b886f22f359b644073072854800df0063e0a9fcefa0bdb07d9",
+            "verdict": "unsat"
+          },
+          {
+            "sha256": "380c5363c47aef35fb9288603dae318f5828883c5df8bc27aa89adc9a7758476",
+            "verdict": "unsat"
+          }
+        ]
+      },
+      "followup": {
+        "baseline": [
+          {
+            "sha256": "f6030fd06591d433e82b2bd34baba59cfb7ba715036dd3599ca9d3258d2d7321",
+            "verdict": "sat"
+          },
+          {
+            "sha256": "260605db82a3b933d1e57dce17fedfdc9822a5524a6446a0d99ecc8165e63034",
+            "verdict": "unsat"
+          },
+          {
+            "sha256": "956000b858e21331294b9173418056b893b9ee16a35238575355afaf4f1f9c41",
+            "verdict": "unsat"
+          },
+          {
+            "sha256": "5a145a1fab45fd1fc576df318fa70af055ef8868adf7d04cabe3e4fab58f1b33",
+            "verdict": "unsat"
+          },
+          {
+            "sha256": "3be988f090230142b1b61165b793ec98c0c4155face6c0c614750cc3afdbede4",
+            "verdict": "unsat"
+          }
+        ],
+        "failed": "!result || Number.isSafeInteger(value)",
+        "model": {
+          "value": "9015995347763200",
+          "result": "true"
+        },
+        "violation": {
+          "sha256": "e1d91387c8c5646301919d865ee8933a104ea8cbf4d6b0700b0cd946b62bc250",
+          "verdict": "sat"
+        }
+      }
+    },
+    {
+      "id": "redux/emptyComposition",
+      "source": "https://github.com/reduxjs/redux/blob/82edd722b27385c2a42713d4ce4b30c8cf512b5b/src/compose.ts#L49",
+      "original": "26dbcb584c805af6ddd3b600df251afa19650048c4108ac86e0193332a5303ef",
+      "modified": "8b473258785c2c77d64fb735661236e39177f72e5c566bdbe950516cc3b3190f",
+      "baseline": [
+        {
+          "sha256": "b38ee871a2ad643afb71f310e08268e9faef833b2f004fbe983a3d8b9551f1a9",
+          "verdict": "sat"
+        },
+        {
+          "sha256": "eb152ebc66083c093f2abd5e315fd00d33d781dbfd2ea5011c002224cfa180e3",
+          "verdict": "unsat"
+        },
+        {
+          "sha256": "241a01d6332b84ca6b7f2ea4d2d5f129ab7927a0df22afbd761221b12b8e3ccc",
+          "verdict": "unsat"
+        }
+      ],
+      "proof": {
+        "failed": "Object.is(result,arg)",
+        "model": {
+          "arg": "null",
+          "result": "undefined"
+        },
+        "violation": {
+          "sha256": "e43feba91503adeeb8749388220f44e23a1194579471a63ecd503b4c13cbafb8",
+          "verdict": "sat"
+        }
+      }
+    }
+  ]
+}

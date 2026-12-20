@@ -2,7 +2,7 @@
 
 Suppose a TypeScript service already computes the number of frames in a half-open interval. An agent is about to change the arithmetic. The behavior you want to preserve is that the number of frames is positive and that advancing from the start by that many frames reaches the end.
 
-For a first pass on a larger project, run `bun run scan ../app/src/range.ts` to find supported bodies and `bun run guards ../app/src/range.ts` to check [existing type predicates](signatures.md) without edits. The [production survey](production-coverage.md) shows where translation currently stops. Start with pure, synchronous functions whose callers can establish all input assumptions.
+For a first pass on a larger project, run `bun run scan ../app/src/range.ts` to find supported bodies and `bun run guards ../app/src/range.ts` to check [existing type predicates](signatures.md) without edits. The [production survey](production-coverage.md) shows where translation currently stops. Start with pure, synchronous functions whose callers can establish all input assumptions. See the [Three.js endpoint example](../bench/integration/README.md) for a change that passes ordinary tests and fails an IEEE 754 contract.
 
 ## 1. State the caller's promise
 

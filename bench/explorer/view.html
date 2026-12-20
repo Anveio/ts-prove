@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>TypeScript in production · ts-prove</title>
+    <style>
+      :root {
+        --ink: #162d33;
+        --muted: #536669;
+        --blue: #14508c;
+        --pine: #096252;
+        --mint: #d3f2df;
+        --lime: #c9f085;
+        --paper: #fafbf8;
+        --light: #f1f4f0;
+        --line: #d7dfdb;
+        --rust: #9d411e;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 1rem;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      a {
+        color: var(--pine);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        background: none;
+        appearance: none;
+        padding: 0;
+      }
+      a:hover,
+      button:hover {
+        text-decoration: underline;
+      }
+      :focus-visible {
+        outline: 3px solid #2e91d1 !important;
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1280px;
+        padding: 0 4.4%;
+        margin: auto;
+      }
+      header {
+        background: #112e32;
+        color: white;
+      }
+      .brand,
+      .row,
+      .toolbar,
+      nav,
+      .navset,
+      .metric,
+      .key,
+      .tile {
+        display: flex;
+        align-items: center;
+      }
+      .brand {
+        justify-content: space-between;
+        padding: 22px 0;
+        border-bottom: 1px solid #395154;
+      }
+      .logo {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font: 600 19px var(--mono);
+        color: white;
+        text-decoration: none;
+        letter-spacing: -0.6px;
+      }
+      .logo svg {
+        width: 30px;
+        height: 30px;
+      }
+      .micro,
+      .eyebrow,
+      .kicker,
+      th,
+      .crumb,
+      .tag,
+      .badge,
+      .small {
+        font: 600 11px/1.5 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .eyebrow {
+        color: #b6c9c8;
+        letter-spacing: 0.09em;
+      }
+      .brand .eyebrow {
+        border-left: 1px solid #526c6d;
+        margin-left: 5px;
+        padding-left: 18px;
+      }
+      header a {
+        color: #d9ede9;
+        text-decoration: none;
+      }
+      header a:hover,
+      .logo:hover {
+        text-decoration: underline;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 9%;
+        align-items: center;
+        padding: 46px 0 49px;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(38px, 4.35vw, 61px);
+        line-height: 1.03;
+        letter-spacing: -0.043em;
+        font-weight: 610;
+      }
+      .intro {
+        font-size: 16px;
+        color: #cadada;
+        line-height: 1.6;
+        max-width: 57ch;
+        margin-top: 18px;
+      }
+      .score {
+        color: var(--lime);
+        font-size: clamp(56px, 6.2vw, 84px);
+        font-weight: 540;
+        letter-spacing: -0.065em;
+        line-height: 1.05;
+      }
+      .score small {
+        color: inherit;
+        font-size: 0.59em;
+        letter-spacing: -0.05em;
+      }
+      .meter {
+        position: relative;
+        height: 13px;
+        border-radius: 2px;
+        background: #39585b;
+        margin: 17px 0 10px;
+        overflow: hidden;
+      }
+      .meter span {
+        display: block;
+        height: 100%;
+        background: var(--lime);
+      }
+      .heroaside {
+        font-size: 14px;
+        color: #bbd2d1;
+      }
+      .heroaside b {
+        font-weight: 650;
+        color: #fff;
+      }
+      .caption {
+        font-size: 12.5px;
+        color: #bcd0ce;
+        margin-top: 4px;
+      }
+      .strap {
+        background: #eaf0ea;
+        border-bottom: 1px solid var(--line);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 23px 0;
+        gap: 18px;
+      }
+      .tile {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1px;
+        text-align: left;
+        border-left: 1px solid #c7d4cc;
+        padding-left: 22px;
+        font-size: 13px;
+        color: #415b5a;
+      }
+      .tile:first-child {
+        border: none;
+        padding-left: 0;
+      }
+      .tile strong {
+        font-size: 27px;
+        line-height: 1.25;
+        letter-spacing: -0.035em;
+        font-weight: 610;
+        color: var(--ink);
+      }
+      .tile em {
+        font-style: normal;
+        font-size: 12px;
+        color: #586a63;
+      }
+      .tile:hover strong {
+        color: var(--pine);
+      }
+      .tile:hover {
+        text-decoration: none;
+      }
+      .tile:hover span {
+        text-decoration: underline;
+      }
+      nav {
+        border-bottom: 1px solid #bfcac5;
+        margin-top: 24px;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      nav button {
+        min-height: 48px;
+        padding: 10px 0 12px;
+        font-weight: 550;
+        border-bottom: 3px solid transparent;
+        color: var(--muted);
+        line-height: 1.2;
+      }
+      nav button[aria-pressed="true"] {
+        border-color: var(--pine);
+        color: var(--pine);
+      }
+      nav button:hover {
+        text-decoration: none;
+        color: var(--pine);
+      }
+      .row {
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      #panel {
+        margin: 30px 0 52px;
+        min-height: 400px;
+      }
+      h2,
+      h3 {
+        line-height: 1.19;
+        letter-spacing: -0.036em;
+        font-weight: 610;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      h3 {
+        font-size: 21px;
+      }
+      h4 {
+        font-size: 16px;
+        line-height: 1.38;
+        letter-spacing: -0.015em;
+      }
+      p.detail,
+      .note,
+      small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      p.detail {
+        max-width: 86ch;
+        margin-top: 8px;
+      }
+      .note {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .toolbar {
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 20px 0 16px;
+      }
+      select,
+      input {
+        min-height: 40px;
+        padding: 7px 10px;
+        background: #fff;
+        font-size: 14px;
+        min-width: 0;
+        border: 1px solid #bfcec8;
+        border-radius: 6px;
+      }
+      input[type="search"] {
+        width: 240px;
+      }
+      .toolbar label {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        font-size: 14px;
+      }
+      input[type="checkbox"] {
+        min-height: auto;
+        margin: 0;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--pine);
+      }
+      .toolbar #readout {
+        font: 12px var(--mono);
+        margin-left: auto;
+        color: var(--muted);
+      }
+      .comparison {
+        display: grid;
+        grid-template-columns: minmax(0, 1.85fr) minmax(305px, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .sheet,
+      .case,
+      .side,
+      .pane,
+      details {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        min-width: 0;
+      }
+      .sheet {
+        overflow: hidden;
+      }
+      table {
+        table-layout: fixed;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 11px 13px;
+        vertical-align: middle;
+        text-align: right;
+        border-bottom: 1px solid #e4e9e6;
+      }
+      th {
+        text-align: right;
+        background: #f1f5f2;
+        color: #4c6362;
+        letter-spacing: 0.025em;
+        height: 44px;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        word-break: break-word;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      td button {
+        font-weight: 580;
+        text-align: left;
+        width: 100%;
+        color: var(--blue);
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      td .owner {
+        font-size: 11px;
+        font-weight: 400;
+        display: block;
+        color: var(--muted);
+      }
+      #projects tbody tr {
+        cursor: pointer;
+      }
+      tbody tr:hover {
+        background: #f4f9f6;
+      }
+      tbody tr.selected {
+        background: #e3f3ea;
+        box-shadow: inset 3px 0 var(--pine);
+      }
+      .track {
+        width: 100%;
+        height: 8px;
+        border-radius: 2px;
+        background: #e7eeea;
+        overflow: hidden;
+        display: inline-block;
+        vertical-align: middle;
+        text-align: left;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        background: #18806a;
+        border-radius: 2px;
+      }
+      .track i.amber {
+        background: #bc693e;
+      }
+      .metric {
+        gap: 10px;
+        justify-content: flex-end;
+      }
+      .metric span {
+        min-width: 56px;
+      }
+      .side {
+        position: sticky;
+        top: 14px;
+        padding: 20px 22px;
+        background: #fff;
+      }
+      .side h3 {
+        overflow-wrap: anywhere;
+      }
+      .side .row {
+        gap: 4px;
+      }
+      .side .kicker,
+      .kicker {
+        color: var(--pine);
+        margin-bottom: 7px;
+      }
+      .side .stat {
+        font-weight: 580;
+        letter-spacing: -0.055em;
+        font-size: 34px;
+        line-height: 1.1;
+        color: var(--pine);
+        margin: 18px 0 4px;
+      }
+      .side .note {
+        margin: 5px 0;
+      }
+      .rule {
+        border-top: 1px solid var(--line);
+        margin: 17px 0;
+      }
+      .side .mini {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .mini b {
+        font-size: 18px;
+        color: var(--ink);
+        display: block;
+        font-weight: 570;
+      }
+      .mini div {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .side .jump,
+      .jump {
+        color: var(--pine);
+        font-weight: 560;
+        font-size: 14px;
+      }
+      .side .linkset {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px 12px;
+        margin-top: 12px;
+      }
+      .barlabel {
+        font-size: 13px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        overflow-wrap: anywhere;
+      }
+      .bar {
+        margin: 10px 0 0;
+      }
+      .bar .track {
+        display: block;
+        height: 5px;
+        margin-top: 4px;
+      }
+      .side h4 {
+        font-size: 14px;
+      }
+      .side .crumb {
+        letter-spacing: 0.015em;
+        text-transform: none;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+      .panelgrid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .pane {
+        padding: 23px;
+        min-width: 0;
+      }
+      .pane h3 + .note {
+        margin: 8px 0 15px;
+      }
+      .pane .bar {
+        margin-top: 17px;
+      }
+      .case {
+        padding: 18px 20px;
+        overflow-wrap: anywhere;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .case .row {
+        align-items: start;
+        gap: 6px;
+      }
+      .case a {
+        color: var(--blue);
+      }
+      .case .micro {
+        color: var(--muted);
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 500;
+      }
+      .tag,
+      .badge {
+        font-size: 11px;
+        color: var(--pine);
+        background: #e4f4e9;
+        border-radius: 4px;
+        padding: 3px 7px;
+        letter-spacing: 0;
+        text-transform: none;
+        display: inline-block;
+      }
+      .tag.warn {
+        background: #faeee5;
+        color: #984117;
+      }
+      .tag.quiet {
+        background: #eef1f4;
+        color: #506275;
+      }
+      .tag.blue {
+        background: #e9f0fa;
+        color: #245d8f;
+      }
+      pre,
+      .mono,
+      code {
+        font: 13px/1.65 var(--mono);
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        margin: 0;
+      }
+      pre {
+        background: #f4f7f5;
+        color: #213f3c;
+        padding: 12px;
+        border-radius: 6px;
+      }
+      .cases {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .label {
+        font: 600 11px var(--mono);
+        color: #4a6261;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      label.select {
+        font-size: 13px;
+      }
+      .pager {
+        margin: 20px auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+      .pager button,
+      .toggle {
+        padding: 8px 12px;
+        border: 1px solid #cadad2;
+        background: white;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+        text-decoration: none;
+      }
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+      .group {
+        margin-top: 18px;
+      }
+      .probe {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        border-top: 1px solid #e1e8e4;
+        padding: 11px 0;
+        font-size: 14px;
+      }
+      .probe .tag {
+        flex: none;
+      }
+      .featureCols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .featureCols h4 {
+        margin: 0 0 12px;
+      }
+      .empty {
+        padding: 40px 18px;
+        background: var(--light);
+        color: var(--muted);
+        text-align: center;
+        border-radius: 6px;
+      }
+      details {
+        margin: 14px 0;
+        padding: 16px 20px;
+      }
+      summary {
+        font-weight: 600;
+      }
+      details p {
+        margin: 10px 0;
+      }
+      .details {
+        padding-top: 5px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin: 45px 0 24px;
+        padding-top: 21px;
+      }
+      footer p {
+        margin: 8px 0;
+      }
+      .footlinks {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 980px) {
+        .wrap {
+          padding: 0 3.2%;
+        }
+        .hero {
+          gap: 5%;
+        }
+        .comparison {
+          grid-template-columns: minmax(0, 1.6fr) minmax(276px, 1fr);
+          gap: 14px;
+        }
+        .side {
+          padding: 16px;
+        }
+        .metric .track {
+          display: none;
+        }
+        .tile {
+          padding-left: 14px;
+        }
+        .stats {
+          gap: 10px;
+        }
+        .tile em {
+          font-size: 11px;
+        }
+        .project-table td,
+        .project-table th {
+          padding: 10px 8px;
+        }
+        .heroaside .caption {
+          font-size: 12px;
+        }
+        nav {
+          gap: 19px;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 0 5%;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 29px 0 28px;
+          gap: 19px;
+        }
+        h1 {
+          font-size: clamp(36px, 8vw, 48px);
+        }
+        h1 br {
+          display: none;
+        }
+        .score {
+          font-size: 47px;
+        }
+        .intro {
+          font-size: 15px;
+          margin-top: 14px;
+        }
+        .meter {
+          margin: 12px 0 8px;
+          height: 10px;
+        }
+        .brand {
+          padding: 15px 0;
+        }
+        .brand .eyebrow {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+          padding: 17px 0;
+          gap: 14px;
+        }
+        .tile {
+          padding-left: 11px;
+          gap: 0;
+        }
+        .tile:nth-child(odd) {
+          padding: 0;
+          border: none;
+        }
+        .tile strong {
+          font-size: 22px;
+        }
+        .tile em {
+          font-size: 11px;
+        }
+        nav {
+          margin-top: 14px;
+          gap: 0 19px;
+        }
+        nav button {
+          font-size: 14px;
+          padding: 8px 0;
+          min-height: 41px;
+        }
+        #panel {
+          margin: 22px 0 32px;
+        }
+        h2 {
+          font-size: 25px;
+        }
+        .comparison,
+        .cases,
+        .panelgrid,
+        .featureCols {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          position: relative;
+          top: auto;
+          scroll-margin-top: 12px;
+        }
+        .sheet {
+          scroll-margin-top: 12px;
+        }
+        .metric .track {
+          display: inline-block;
+        }
+        .heroaside .caption {
+          font-size: 12px;
+        }
+        .toolbar {
+          gap: 8px;
+        }
+        .toolbar #readout {
+          margin-left: 0;
+          width: 100%;
+        }
+        input[type="search"] {
+          flex: 1 0 100%;
+          width: 100%;
+        }
+        input,
+        select {
+          font-size: 16px;
+          max-width: 100%;
+        }
+        .project-table th,
+        .project-table td,
+        th,
+        td {
+          padding: 10px 7px;
+          font-size: 13px;
+        }
+        th,
+        .project-table th {
+          font-size: 10px;
+        }
+        .probe {
+          align-items: start;
+          flex-wrap: wrap;
+          gap: 5px;
+        }
+      }
+      @media (max-width: 520px) {
+        .metric .track {
+          display: none;
+        }
+        .metric span {
+          min-width: 0;
+        }
+        .metric {
+          gap: 0;
+        }
+        .project-table th,
+        .project-table td {
+          padding: 10px 6px;
+        }
+        .tile {
+          font-size: 12px;
+        }
+        .case,
+        .pane {
+          padding: 15px;
+        }
+        .kicker {
+          font-size: 10px;
+        }
+        .tinyhide {
+          display: none;
+        }
+        .toolbar label {
+          font-size: 13px;
+        }
+        .brand .micro {
+          font-size: 10px;
+        }
+        .owner {
+          font-size: 10px;
+        }
+        .heroaside .caption {
+          font-size: 12px;
+        }
+      }
+      @media (min-width: 761px) {
+        .narrow {
+          display: none;
+        }
+      }
+      @media print {
+        nav,
+        .toolbar,
+        .pager,
+        .tile em,
+        .side button {
+          display: none;
+        }
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        .case,
+        .pane,
+        .side,
+        tr {
+          break-inside: avoid;
+        }
+        .side {
+          position: static;
+        }
+        .hero {
+          padding: 20px 0;
+        }
+        .wrap {
+          padding: 0 1%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <a class="logo" href="https://github.com/Anveio/ts-prove" target="_blank" rel="noreferrer"
+            ><svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="1" y="1" width="30" height="30" rx="7" fill="#c9f085" />
+              <path
+                d="M7 16 13 22 25 9"
+                fill="none"
+                stroke="#112e32"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >ts-prove<span class="eyebrow">Production study</span></a
+          ><a
+            class="micro"
+            id="version"
+            href="https://github.com/Anveio/ts-prove"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub ↗</a
+          >
+        </div>
+        <div class="hero">
+          <div>
+            <h1>
+              How much TypeScript<br />
+              can we verify?
+            </h1>
+            <p class="intro" id="intro"></p>
+          </div>
+          <div class="heroaside" id="heroaside"></div>
+        </div>
+      </div>
+    </header>
+    <div class="strap">
+      <div class="wrap"><div class="stats" id="stats"></div></div>
+    </div>
+    <main class="wrap">
+      <noscript
+        >Open this file with JavaScript enabled to explore the bundled measurements. No network is
+        required.</noscript
+      >
+      <nav id="nav" aria-label="Report sections"></nav>
+      <section id="panel" tabindex="-1" aria-labelledby="title"></section>
+      <footer>
+        <div class="footlinks" id="links"></div>
+        <p class="note">
+          All charts and search filters work offline. Source links open the pinned GitHub revisions.
+          Percentages use callable bodies in the selected roots, including callbacks and nested functions.
+          Different checks can cover the same body.
+        </p>
+        <p class="note">
+          A solver verdict depends on the translator and its assumptions. These experiments do not measure
+          time saved by an agent, certify a repository, or run its whole application.
+        </p>
+      </footer>
+    </main>
+    <script id="report" type="application/json">
+      /*EVIDENCE*/
+    </script>
+    <script>
+      "use strict";
+
+      const $ = (id) => document.getElementById(id),
+        d = JSON.parse($("report").textContent),
+        s = d.summary;
+      const n = (x) => Number(x).toLocaleString("en-US"),
+        pct = (a, b = 1) => (b ? ((100 * a) / b).toFixed(2) + "%" : "—");
+      const esc = (x) =>
+        String(x).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const link = (url, txt) =>
+        /^https:\/\/github\.com\//.test(url)
+          ? `<a target="_blank" rel="noreferrer" href="${esc(url)}">${esc(txt)} ↗</a>`
+          : esc(txt);
+      const repo = "https://github.com/Anveio/ts-prove",
+        at = repo + "/blob/" + d.revision + "/",
+        sum = (a, k) => a.reduce((t, v) => t + v[k], 0);
+      const projects = new Map(d.rows.map((r) => [r.id, r]));
+      const project = (x) => projects.get(x),
+        name = (x) => project(x)?.name || x;
+      const fmt = (x) => esc(n(x)),
+        topPercent = pct(s.candidates, s.bodies),
+        limit = 12,
+        L = s.signatures;
+      const tabs = {
+        projects: "Projects",
+        edits: "Seven edits",
+        language: "Language features",
+        gaps: "Blockers",
+        issues: "Counterexamples",
+        proofs: "Proved contracts",
+        numbers: "Finite numbers",
+        method: "Method",
+      };
+      const types = {
+        whenFalse: "False branch",
+        whenTrue: "True branch",
+        result: "Wrong return type",
+        returns: "Throw",
+        bound: "Loop limit",
+        abstract: "Theoretical length",
+      };
+      const numeric = {
+        proved: "Proved finite",
+        nonfinite: "Nonfinite result",
+        throws: "Throw",
+        bound: "Loop limit",
+      };
+      const sortName = (a, b) => a.name.localeCompare(b.name);
+      const reasons = {
+        "expression/ThisKeyword": "Receiver access",
+        "declaration/Constructor": "Constructor declaration",
+        "expression/CallExpression": "Unsupported call",
+        "expression/property": "Property access",
+        nonlocal: "Nonlocal name",
+        "async-generator-decorator": "Async, generator or decorator",
+        "statement/ExpressionStatement": "Effectful statement",
+        "generic-or-reserved": "Generic or reserved form",
+        "expression/NewExpression": "Constructor call",
+        "statement/IfStatement": "If statement",
+        "expression/ElementAccessExpression": "Indexed read",
+        "statement/TryStatement": "Try statement",
+        "expression/ArrowFunction": "Closure",
+        "statement/ForOfStatement": "For-of loop",
+        "other-unsupported": "Other unsupported syntax",
+        "untyped-or-unsupported-type": "Unsupported type",
+        helper: "Helper call",
+      };
+      const reason = (k) =>
+        reasons[k] ||
+        k
+          .replace(/^expression\//, "")
+          .replace(/^statement\//, "")
+          .replaceAll("-", " ");
+      const track = (value, total, color = "") =>
+        `<div class="track" aria-hidden="true"><i class="${color}" style="width:${Math.min(100, (100 * value) / Math.max(1, total))}%"></i></div>`;
+      const bar = (title, v, den, c = "") =>
+        `<div class="bar"><div class="barlabel"><span>${esc(title)}</span><b>${fmt(v)}</b></div>${track(v, den, c)}</div>`;
+      const tag = (t, c = "") => `<span class="tag ${c}">${esc(t)}</span>`;
+      const choices = (o, current) =>
+        Object.entries(o)
+          .map(
+            ([id, text]) =>
+              `<option value="${esc(id)}"${id === current ? " selected" : ""}>${esc(text)}</option>`,
+          )
+          .join("");
+      const select = (id, label, options, current = "") =>
+        `<select id="${id}" aria-label="${label}">${choices(options, current)}</select>`;
+      const search = (ph) => `<input type="search" id="query" aria-label="${ph}" placeholder="${ph}">`;
+      const resultCount = '<div role="status" id="readout"></div>';
+      const head = (t, detail) => `<h2 id="title">${t}</h2><p class="detail">${detail}</p>`;
+      const more = (tab, text, pr = "", filter = "") =>
+        `<button class="jump" data-go="${tab}" data-p="${esc(pr)}" data-filter="${esc(filter)}">${esc(text)} →</button>`;
+      const noResults = '<p class="empty">No matches. Try a different filter or clear the search.</p>';
+      const priority = (e) => (e.abstract ? "abstract" : e.label);
+      const direct = d.issues.filter((e) => ["whenFalse", "whenTrue", "result"].includes(e.label)).length;
+      const nav = $("nav"),
+        panel = $("panel");
+      let tab = "projects",
+        selected = "vscode",
+        state = { sort: "bodies", exclude: false, q: "" },
+        page = 0;
+      $("version").textContent = (d.revision === "main" ? "Source" : d.revision.slice(0, 7)) + " · GitHub ↗";
+      $("version").href = repo + "/tree/" + d.revision;
+      $("intro").textContent =
+        "All " +
+        n(s.files) +
+        " selected files parsed across " +
+        s.projects +
+        " repositories. For most functions, calls, state or other unsupported behavior still prevent a proof.";
+      $("heroaside").innerHTML =
+        `<div class="score">${topPercent.slice(0, -1)}<small>%</small></div><div class="meter"><span style="width:${topPercent}"></span></div><div><b>${fmt(s.candidates)} of ${fmt(s.bodies)} bodies</b> translated without extra assumptions</div><div class="caption">Each property still needs its own proof. Median per snapshot is ${s.median.toFixed(2)}%.</div>`;
+      $("stats").innerHTML = [
+        [
+          "proofs",
+          s.postconditions,
+          "Postconditions proved",
+          s.proofBodies + " selected bodies, " + s.projects + " repositories",
+        ],
+        [
+          "declarations",
+          L.return.verified + L.predicate.verified,
+          "Declarations proved",
+          n(L.predicate.verified) + " guards and " + n(L.return.verified) + " returns",
+        ],
+        ["issues", direct, "Type counterexamples", "Reproduced in both compiler outputs"],
+        ["method", s.runtime.evaluations, "JS executions matched", "Two compilers, extracted bodies"],
+      ]
+        .map(
+          ([k, v, a, b]) =>
+            `<button class="tile" data-go="${k}"><strong>${fmt(v)}</strong><span>${a}</span><em>${b}</em></button>`,
+        )
+        .join("");
+      nav.innerHTML = Object.entries(tabs)
+        .map(([k, t]) => `<button data-go="${k}">${t}</button>`)
+        .join("");
+      $("links").innerHTML = [
+        link(repo + "/tree/" + d.revision, "Source"),
+        link(at + "docs/production-coverage.md", "Data tables"),
+        link(at + "docs/support.md", "Feature matrix"),
+        link(at + "bench/corpus/README.md", "Reproduction protocol"),
+        link(at + "docs/signatures.md", "Signature checks"),
+      ].join("");
+      function drawProjects() {
+        panel.innerHTML =
+          head(
+            "Translation by project",
+            `We counted each callable body in the selected source roots, including nested functions. Select a row for its proof checks and first blockers. Bars run from 0 to ${limit}%.`,
+          ) +
+          `<div class="toolbar">${search("Find a repository")}${select("sort", "Sort projects", { bodies: "Most bodies", rate: "Highest share", low: "Lowest share", translated: "Most translated", claims: "Most claims", name: "A to Z" }, state.sort)}
+  <label><input id="omit" type="checkbox" ${state.exclude ? "checked" : ""}>Exclude VS Code</label>${resultCount}</div>
+  <div class="comparison"><div class="sheet" id="grid"><table class="project-table" id="projects" aria-label="Project translation rates"><colgroup><col style="width:33%"><col style="width:19%"><col style="width:20%"><col style="width:28%"></colgroup>
+  <thead><tr><th>Project</th><th>Bodies</th><th>Translated</th><th>Share</th></tr></thead><tbody id="body"></tbody></table><div id="empty"></div></div>
+  <aside class="side" id="side" aria-label="Selected project" tabindex="-1"></aside></div>
+  <p class="note group">The two TypeScript snapshots have different source roots. VS Code supplies ${pct(project("vscode").bodies, s.bodies)} of all bodies. The original translator accepted ${fmt(s.before)} on the same set. Acceptance alone gives no proof credit.</p>`;
+        $("query").value = state.q;
+        function rows() {
+          state = { sort: $("sort").value, exclude: $("omit").checked, q: $("query").value };
+          const list = d.rows.filter(
+            (r) =>
+              (!state.exclude || r.id != "vscode") &&
+              [r.name, r.id].join(" ").toLowerCase().includes(state.q.trim().toLowerCase()),
+          );
+          list.sort((a, b) =>
+            state.sort === "name"
+              ? sortName(a, b)
+              : state.sort === "low"
+                ? a.rate - b.rate
+                : b[state.sort] - a[state.sort] || sortName(a, b),
+          );
+          if (!list.find((r) => r.id === selected) && list.length) selected = list[0].id;
+          $("readout").textContent =
+            list.length +
+            " trees · " +
+            n(sum(list, "translated")) +
+            " / " +
+            n(sum(list, "bodies")) +
+            " · " +
+            pct(sum(list, "translated"), sum(list, "bodies"));
+          $("body").innerHTML = list
+            .map((r) => {
+              const [owner, p] = r.name.split("/");
+              return `<tr data-id="${esc(r.id)}"><td><button aria-controls="side" aria-label="Details for ${esc(r.name)}">${esc(p)}<span class="owner">${esc(owner)}</span></button></td><td>${fmt(r.bodies)}</td><td>${fmt(r.translated)}</td><td><div class="metric">${track(r.rate * 100, limit)}<span>${pct(r.rate)}</span></div></td></tr>`;
+            })
+            .join("");
+          $("empty").innerHTML = list.length ? "" : noResults;
+          $("side").hidden = !list.length;
+          if (list.length) details();
+        }
+        function details() {
+          const r = project(selected);
+          document.querySelectorAll("#body tr").forEach((tr) => {
+            const on = tr.dataset.id === selected;
+            tr.classList.toggle("selected", on);
+            tr.querySelector("button").setAttribute("aria-pressed", String(on));
+          });
+          const issues = d.issues.filter((i) => i.project === selected),
+            high = issues.filter((i) => ["result", "whenFalse", "whenTrue"].includes(i.label));
+          const top = r.blockers.slice(0, 3);
+          $("side").innerHTML =
+            `<div class="row"><div class="kicker">Selected source tree</div><div class="crumb">${link(r.url, r.url.split("/").pop().slice(0, 7))}</div></div>
+    <h3>${esc(r.name)}</h3><p class="note">${fmt(r.files)} files · ${fmt(r.lines)} lines</p>
+    <div class="stat">${pct(r.rate)}</div><p class="note">${fmt(r.translated)} translated, up from ${fmt(r.before)} in the initial version. ${fmt(r.bodies - r.translated)} outside the model.</p>
+    <div class="rule"></div><div class="mini"><div><b>${fmt(r.claims)}</b>claims on ${fmt(r.cases)} bodies</div><div><b>${fmt(r.guards.verified + r.returns.verified)}</b>declarations proved</div><div><b>${fmt(high.length)}</b>type counterexamples</div><div><b>${fmt(r.evaluations)}</b>JS executions</div></div>
+    <div class="linkset">${r.cases ? more("proofs", "Contracts", r.id) : ""}${d.edits.some((e) => e.project === r.id) ? more("edits", "Test comparison", r.id) : ""}${issues.length ? more("issues", "Findings", r.id, high.length ? "direct" : "all") : ""}${r.number ? more("numbers", "Numbers", r.id) : ""}</div>
+    <div class="rule"></div><h4>Most common blockers</h4>${top.map(([k, v]) => bar(reason(k), v, top[0][1], "amber")).join("") || '<p class="note">None</p>'}
+    <div class="rule"></div><div class="label">Strict builds</div><p class="note">${r.build ? r.build.map((b) => esc(b.version) + " · " + (b.codes?.length ? b.codes.length + " original diagnostics" : "clean, identical emit")).join("<br>") : "Outside the 13 strict build profiles."}</p>
+    <p class="crumb">${r.roots.map(esc).join(", ")}</p>
+    <button class="jump narrow" id="back">↑ Back to table</button>`;
+          $("back").onclick = () => {
+            document.querySelector("tr.selected button").focus();
+          };
+        }
+        $("body").onclick = (e) => {
+          const tr = e.target.closest("tr");
+          if (!tr) return;
+          selected = tr.dataset.id;
+          details();
+          if (matchMedia("(max-width:760px)").matches) {
+            $("side").focus({ preventScroll: true });
+            $("side").scrollIntoView({ block: "start" });
+          }
+        };
+        $("query").oninput = rows;
+        $("sort").onchange = rows;
+        $("omit").onchange = rows;
+        rows();
+      }
+
+      function drawGaps() {
+        const failed = s.bodies - s.candidates;
+        const parts = [
+          ["Constant or implicit undefined", s.constant],
+          ["Direct argument", s.direct],
+          ["Object or array", s.aggregate],
+          ["Computed value", s.computed],
+        ];
+        panel.innerHTML =
+          head(
+            "Why translation stopped",
+            `Of ${fmt(s.bodies)} bodies, ${fmt(failed)} had at least one blocker. The inventory counts only the first blocker per body. Fixing it may expose another.`,
+          ) +
+          `<div class="panelgrid group"><div class="pane"><h3>First reason for rejection</h3><p class="note">Bar lengths show shares of rejected bodies.</p>${d.problems
+            .slice(0, 10)
+            .map(([k, v]) => bar(reason(k) + " · " + pct(v, failed), v, failed, "amber"))
+            .join("")}</div>
+ <div class="stack"><div class="pane"><h3>What the translator accepted</h3><p class="note">Bar lengths show shares of the ${fmt(s.candidates)} candidates.</p>${parts.map(([k, v]) => bar(k + " · " + pct(v, s.candidates), v, s.candidates)).join("")}</div>
+ <div class="pane"><h3>What remains outside the model</h3><p class="detail">Most unresolved calls, effects, promises, generators and mutable shared state have no semantics in this checker. A body containing an unmodeled operation can only qualify when the checker can avoid that operation, for example on an unreachable path.</p>
+ <p class="detail">Some explicit contracts can help. A stable, hole-free array can be checked with <code>@requires dense(xs)</code> and a proved index bound. The inventory adds no such assumptions.</p><div class="group">${more("language", "Review the feature checks")}</div></div></div></div>
+ <details><summary>All ${d.problems.length} blocker categories</summary>${d.problems.map(([k, v]) => bar(k, v, failed, "amber")).join("")}</details>`;
+      }
+      function drawLanguage() {
+        const cat = (x) =>
+          x.status.startsWith("Z3") ? "pass" : x.status.startsWith("Fails") ? "fail" : "no";
+        const count = (x) => d.probes.filter((v) => cat(v) == x).length;
+        panel.innerHTML =
+          head(
+            "Which features work?",
+            `In ${d.probes.length} targeted probes, ${count("pass")} examples proved their properties and refuted their negations. Another ${count("fail")} had to fail a specific obligation and ${count("no")} had to be refused. A passing example covers only the tested form.`,
+          ) +
+          `<div class="toolbar">${select("mode", "Feature view", { examples: "Targeted probes", incidence: "Production incidence" })}${search("Find a language feature")}${select("filter", "Outcome", { all: "All outcomes", pass: "Proved", fail: "Expected proof failure", no: "Unsupported" })}${resultCount}</div><div id="featuredata"></div>`;
+        function render() {
+          const a = $("query").value.trim().toLowerCase(),
+            probes = $("mode").value === "examples";
+          $("filter").hidden = !probes;
+          if (probes) {
+            const items = d.probes.filter(
+              (x) =>
+                (x.name + " " + x.category + " " + x.status).toLowerCase().includes(a) &&
+                ($("filter").value === "all" || cat(x) === $("filter").value),
+            );
+            $("readout").textContent = n(items.length) + " of " + n(d.probes.length) + " probes";
+            const groups = [...new Set(items.map((x) => x.category))].map(
+              (k) =>
+                `<div class="pane"><h4>${esc(k)}</h4>${items
+                  .filter((x) => x.category === k)
+                  .map(
+                    (x) =>
+                      `<div class="probe"><span>${esc(x.name)}</span>${tag(x.status, cat(x) === "pass" ? "" : cat(x) === "fail" ? "warn" : "quiet")}</div>`,
+                  )
+                  .join("")}</div>`,
+            );
+            $("featuredata").innerHTML = !items.length
+              ? noResults
+              : `<p class="note">Inspect the ${link(at + "bench/features.ts", "exact code and claims")}. AnTT checks individual declarations for the unsigned subset.</p><div class="featureCols group">${[0, 1].map((i) => '<div class="stack">' + groups.filter((_, idx) => idx % 2 === i).join("") + "</div>").join("")}</div>`;
+          } else {
+            const f = d.features.filter(([k]) => k.toLowerCase().includes(a));
+            $("readout").textContent = f.length + " features";
+            $("featuredata").innerHTML =
+              `<p class="note">A body may contain multiple features. A successful translation can skip an unused or unreachable occurrence. All bars use a 0–100% scale. These rates do not measure full language support.</p>` +
+              (f.length
+                ? `<div class="sheet group"><table><colgroup><col style="width:32%"><col style="width:21%"><col style="width:21%"><col style="width:26%"></colgroup><thead><tr><th>Feature</th><th>Seen</th><th>Translated</th><th>Share</th></tr></thead><tbody>${f.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${fmt(v.seen)}</td><td>${fmt(v.candidates)}</td><td><div class="metric">${track(v.candidates, v.seen)}<span>${pct(v.candidates, v.seen)}</span></div></td></tr>`).join("")}</tbody></table></div>`
+                : noResults);
+          }
+        }
+        $("query").oninput = render;
+        $("mode").onchange = render;
+        $("filter").onchange = render;
+        render();
+      }
+      const model = (e) =>
+        e.model
+          ? `<pre>${Object.entries(e.model)
+              .map(([k, v]) => esc(k) + " = " + esc(v))
+              .join("\n")}</pre>`
+          : "";
+      const pathLabel = (url) => url.replace(/^.*\/blob\/[0-9a-f]+\//, "").replace("#L", " · line ");
+      const detailText = (k) => {
+        if (k === "abstract") return "Extreme theoretical UTF-16 length. No real-engine replay.";
+        if (k === "bound") return "A ninth iteration is possible. No nontermination claim or engine replay.";
+        if (k === "returns" || k === "throws") return "An input can throw. Throws can be intentional.";
+        if (k === "whenFalse") return "The guard can reject a member of the declared type.";
+        if (k === "result") return "A normal return falls outside the declared result type.";
+        if (k === "nonfinite")
+          return "The finite-input stress claim failed. Check the API’s actual input limits.";
+        return "";
+      };
+      function card(e) {
+        const proven = tab === "proofs",
+          num = tab === "numbers";
+        const k = num ? e.outcome : priority(e);
+        const title = proven ? (e.translation ? "Z3 + native Rattle" : "Z3") : num ? numeric[k] : types[k];
+        const c = proven || k === "proved" ? "" : k === "bound" || k === "abstract" ? "quiet" : "warn";
+        const extra = proven
+          ? ""
+          : num
+            ? '<div class="note"><code>' + esc(e.comment.replaceAll(" @", "\n@")) + "</code></div>"
+            : '<div class="note">Declared <code>' + esc(e.annotation) + "</code></div>";
+        const note =
+          k !== "bound" && k !== "abstract" && k !== "proved" && !proven
+            ? " Replayed on both compiler outputs."
+            : "";
+        const specs = proven
+          ? [
+              ...(e.requires || []).map((q) => "@requires " + q),
+              ...e.ensures.map((q) => "@ensures " + q),
+            ].join("\n")
+          : "";
+        return `<article class="case"><div class="row"><span class="label">${esc(name(e.project))}</span>${tag(title, c)}</div>
+ <h3>${esc(e.name)}</h3>
+ <div class="micro">${link(e.source, pathLabel(e.source))}</div>
+ ${extra}
+ ${proven ? "<pre>" + esc(specs) + '</pre><p class="note">Nonempty domain. A separate false claim was refuted and reproduced.</p>' : model(e) + (e.claim ? '<div class="note">Failed <code>' + esc(e.claim) + "</code></div>" : "") + '<p class="note">' + esc((k === "proved" ? "Normal finite result under the modeled domain." : detailText(k)) + note) + "</p>"}</article>`;
+      }
+      function drawCases(pr, filter) {
+        const isProof = tab === "proofs",
+          isNum = tab === "numbers";
+        const all = isProof
+          ? d.proofs.map((e) => ({
+              ...e,
+              project: e.id.split("/")[0],
+              name: e.id.slice(e.id.indexOf("/") + 1),
+            }))
+          : isNum
+            ? d.numbers
+            : d.issues;
+        const options = isProof
+          ? { all: "All contracts", native: "Native Rattle subset", z3: "Z3 only" }
+          : isNum
+            ? { all: "All outcomes", ...numeric }
+            : {
+                direct: "Type counterexamples",
+                all: "All failing obligations",
+                whenFalse: "False branch",
+                result: "Wrong return type",
+                returns: "Throws",
+                bound: "Loop limit",
+                abstract: "Theoretical lengths",
+              };
+        const choices = Object.fromEntries([
+          ["", "All projects"],
+          ...d.rows
+            .filter((r) => all.some((z) => z.project === r.id))
+            .sort(sortName)
+            .map((x) => [x.id, x.name]),
+        ]);
+        const f = s.finite;
+        const heading = isProof
+          ? head(
+              "Properties proved on existing bodies",
+              `${fmt(s.postconditions)} hand-specified postconditions on ${s.proofBodies} selected bodies in ${s.proofFiles} files. Each retained the original implementation. A contract can prove a useful implication even when the declared type is too strong. The unsigned subset has ${s.translations} native translations.`,
+            )
+          : isNum
+            ? head(
+                "Do finite inputs guarantee a finite output?",
+                `We checked all ${f.bodies} candidates with statically numeric results. ${f.proved} proved finite, ${f.nonfinite} returned a nonfinite value and ${f.throws} could throw. ${f.bound} exceeded the loop bound. The stress test assumes finite numeric inputs and can exceed an API’s documented domain.`,
+              )
+            : head(
+                "When a type declaration is too strong",
+                `Both compiler outputs reproduced ${L.predicate.refuted} false-branch counterexamples and ${direct - L.predicate.refuted} wrong return types. These are isolated calls. An application can have narrower input guarantees. Use the filter to inspect throws, loop bounds and theoretical lengths separately.`,
+              );
+        panel.innerHTML =
+          heading +
+          `<div class="toolbar">${search("Find a function or path")}${select("project", "Project", choices, pr)}${select("filter", "Outcome", options, filter)}${resultCount}</div>
+ ${tab === "issues" ? "<details><summary>Which declarations passed?</summary><p>Of " + n(L.predicate.total) + " explicit predicates, " + n(L.predicate.verified) + " verified. Of " + n(L.return.total) + " explicit ordinary returns, " + n(L.return.verified) + " verified. Together " + n(L.predicate.blocked + L.return.blocked + L.predicate.unsupported + L.return.unsupported) + " declarations were outside the model. Another " + n(L.noExplicit) + " bodies lacked an explicit return type.</p><p>These checks use each declaration as written. A function can have a sound one-way implication and still be unsound in the false branch of a type guard.</p></details>" : ""}
+ <div id="legend"  class="note"></div><div id="cases" class="cases group"></div><div id="pages" class="pager"></div>`;
+        function render(reset = true) {
+          if (reset) page = 0;
+          const selected = $("project").value,
+            opt = $("filter").value,
+            q = $("query").value.trim().toLowerCase();
+          const rows = all.filter(
+            (r) =>
+              (!selected || r.project === selected) &&
+              [
+                r.name,
+                name(r.project),
+                r.source,
+                r.annotation,
+                r.comment,
+                ...(r.ensures || []),
+                ...(r.requires || []),
+              ]
+                .join(" ")
+                .toLowerCase()
+                .includes(q) &&
+              (opt === "all" ||
+                (isProof
+                  ? (opt === "native") === !!r.translation
+                  : isNum
+                    ? opt === r.outcome
+                    : opt === "direct"
+                      ? ["result", "whenTrue", "whenFalse"].includes(r.label)
+                      : priority(r) === opt)),
+          );
+          const score = (r) =>
+            r.name === "isNonNegativeNumber"
+              ? 0
+              : r.name === "optionalString"
+                ? 1
+                : r.name === "valueValidatesAsType"
+                  ? 2
+                  : r.name === "smoothstep"
+                    ? 3
+                    : 4;
+          rows.sort((a, b) => score(a) - score(b));
+          $("readout").textContent = n(rows.length) + " of " + n(all.length) + " cases";
+          $("legend").innerHTML = isProof
+            ? "All preconditions are caller obligations. Proofs also rely on the parameter types and the checker’s data model."
+            : isNum
+              ? "A nonfinite result includes NaN and both infinities. Replayed values are solver witnesses."
+              : `A guard declared <code>x is number</code> promises that a false result excludes every number allowed by the input type. ${link(at + "docs/signatures.md", "Read the Ky demo")}`;
+          const per = 10,
+            pages = Math.ceil(rows.length / per);
+          $("cases").innerHTML = rows.length
+            ? rows
+                .slice(page * per, (page + 1) * per)
+                .map(card)
+                .join("")
+            : noResults;
+          $("pages").innerHTML =
+            pages > 1
+              ? `<button id="prev" ${page === 0 ? "disabled" : ""}>← Back</button><span class="note">Page ${page + 1} of ${pages}</span><button id="next" ${page === pages - 1 ? "disabled" : ""}>Next →</button>`
+              : "";
+          if (pages > 1)
+            for (const [k, inc] of [
+              ["prev", -1],
+              ["next", 1],
+            ])
+              $(k).onclick = () => {
+                page += inc;
+                render(false);
+                $("legend").scrollIntoView({ block: "start" });
+                $("query").focus({ preventScroll: true });
+              };
+        }
+        $("query").oninput = render;
+        $("project").onchange = render;
+        $("filter").onchange = render;
+        render();
+      }
+      function drawEdits(pr) {
+        const entries = [...d.edits].sort((a, b) => Number(b.project === pr) - Number(a.project === pr)),
+          passing = entries.reduce((a, v) => a + v.baseline.passed, 0),
+          misses = entries.filter((x) => !x.failed && x.claim),
+          both = entries.filter((x) => x.failed && x.claim),
+          tests = entries.filter((x) => x.failed && !x.claim);
+        const scopes = {
+          three: "Core QUnit in Chrome",
+          ky: "Retry decisions only",
+          reselect: "Runtime tests",
+          is: "Node runtime tests",
+          radashi: "Runtime tests",
+          redux: "Runtime tests",
+          toolkit: "Source specs",
+        };
+        const label = (x) => (x.claim ? (x.failed ? "Both caught it" : "Proof only") : "Tests only");
+        panel.innerHTML =
+          head(
+            "Seven deliberate edits",
+            `${fmt(passing)} upstream tests passed on the original copies and again after adding comments. Test names, skips and TODOs matched. We then changed one expression per project. These seven hand-picked edits illustrate different failure modes. They cannot estimate general detection rates.`,
+          ) +
+          `<div class="toolbar">${select("editview", "Detected by", { all: "All seven edits", proof: "Proof only (" + misses.length + ")", both: "Both (" + both.length + ")", tests: "Tests only (" + tests.length + ")" })}${link(at + "bench/integration/README.md", "Scope and how to reproduce")}${resultCount}</div>
+ <div class="cases" id="editcards"></div>
+ <div class="pane group"><h3>Reproduce with Bun</h3><p class="detail">After setting up the checker and Z3, replay the solver and compiler comparison. The full upstream tests use separate locked dependencies.</p><pre class="group">bun run lerp
+bun run edits</pre></div>`;
+        function redraw() {
+          const items = { all: entries, proof: misses, both, tests }[$("editview").value];
+          $("readout").textContent = items.length + " of " + entries.length + " examples";
+          $("editcards").innerHTML = items
+            .map(
+              (e) => `<article class="case">
+  <div class="row"><span class="label">${esc(name(e.project))}</span>${tag(label(e), e.claim ? (e.failed ? "blue" : "") : "warn")}</div>
+  <h3>${link(e.source, e.id.split("/")[1])}</h3>
+  <p class="note">${esc(scopes[e.project])} · ${fmt(e.baseline.passed)} passed originally · ${fmt(e.failed)} failed after the edit</p>
+  <pre>− ${esc(e.from)}<br>+ ${esc(e.to)}</pre>
+  <div><div class="label">Witness</div><code>(${esc(e.args.join(", "))})</code><p>Original <code>${esc(e.before)}</code> → Edited <code>${esc(e.after)}</code></p></div>
+  ${e.claim ? '<div><div class="label">Violated postcondition</div><code>' + esc(e.claim) + "</code></div>" : "<p>The original contract had no upper bound. After the test failure we added a fourth condition and proved it for the original.</p><pre>" + esc(e.extra) + "</pre>"}
+  ${e.project === "three" ? '<p class="note">The subtraction overflows. Multiplying infinity by zero gives NaN. The original expression preserves the endpoint.</p>' : ""}
+  ${e.model ? "<details><summary>Solver witness</summary>" + model(e) + "</details>" : ""}
+  </article>`,
+            )
+            .join("");
+        }
+        $("editview").onchange = redraw;
+        redraw();
+      }
+
+      function drawMethod() {
+        const b = s.builds,
+          c = s.compile,
+          t = s.syntax,
+          r = s.runtime;
+        const rows = [
+          [
+            "Source selection",
+            `We pinned ${s.snapshots} source trees in ${s.projects} repositories and checked file identities. The included roots have ${fmt(s.lines)} lines in ${fmt(s.files)} files. Both TypeScript snapshots count in the denominator. This is a convenience sample with uneven project sizes.`,
+            "bench/corpus/pins.json",
+            "Source roots",
+          ],
+          [
+            "What a proof covers",
+            `The checker translates supported bodies to solver expressions. Z3 must establish nonempty inputs, normal return, loop and access bounds where relevant, and absence of violations. The contracts rely on declared types, ordinary data and standard built-ins. AnTT and native Rattle cover the unsigned subset. The translator remains trusted.`,
+            "AGENTS.md",
+            "Model assumptions",
+          ],
+          [
+            "Syntax and placement",
+            `The separate syntax probe covered ${fmt(t.fixtures)} TypeScript fixtures with ${fmt(t.units)} source units, including invalid code. Both parsers were clean on ${fmt(t.bothClean)} units, both reported diagnostics on ${fmt(t.bothDiagnostic)}, and the compiler alone flagged ${fmt(t.onlyCompilerDiagnostic)}. ${fmt(t.checkedIndividually)} markers needed individual checks in ${t.placementFailures} ambiguous files. Emit changes on tested clean units totaled ${t.emitChanges}.`,
+            "bench/corpus/conformance.json",
+            "Syntax results",
+          ],
+          [
+            "File emission",
+            `TypeScript 5.9.3 and 7.1.2 separately transpiled ${fmt(c.files)} marked files before and after insertion. With comments stripped, ${fmt(c.cleanPairs)} compiler and file pairs were clean, with ${c.diagnosticPairs} unchanged diagnostic pair in Three.js. Standalone transpilation skips dependency type-checking.`,
+            "bench/corpus/compile.json",
+            "Emit results",
+          ],
+          [
+            "Strict project builds",
+            `Across ${b.projects} selected source graphs we inserted ${fmt(b.markers)} comments, including ${b.contracts} contracts. There were ${b.cleanPairs} clean compiler and project pairs with ${fmt(b.identicalJavaScript)} identical JS files and ${fmt(b.identicalDeclarations)} identical declarations. ${b.diagnosticPairs} pairs retained baseline errors. The profiles use explicit strict compiler settings and real imports. They skip upstream scripts and application tests.`,
+            "bench/corpus/builds.json",
+            "Build results",
+          ],
+          [
+            "Concrete cross-checks",
+            `On ${fmt(r.vectors)} inputs, ground solver terms matched an independent evaluator sharing the parser. ${fmt(r.value)} returned, ${fmt(r.throw)} threw and ${fmt(r.boundSkipped)} ran past the loop budget. The in-budget samples matched ${fmt(r.evaluations)} executions of isolated compiler outputs in QuickJS WebAssembly. Samples are useful translation tests. Only proof queries range over the modeled domain.`,
+            "bench/corpus/runtime.json",
+            "Runtime results",
+          ],
+          [
+            "Historical compilers",
+            "A small frame-count fixture retained its comment-free output in 170 compiler versions from 0.8.0 through 7.1.2. A real 2014 source file compiled unchanged on 166. Four versions rejected the original file. The proof tool uses its own parser. Passing these fixtures does not establish universal source compatibility.",
+            "bench/compat.csv",
+            "Per-version observations",
+          ],
+          [
+            "How to reproduce",
+            "From the matching ts-prove checkout use the commands in the benchmark protocol to reproduce the measurements, including each annotated body’s negative control. To generate this explorer from the committed observations, run the command below. No solvers are needed to view the saved measurements.",
+            "bench/corpus/README.md",
+            "Full protocol",
+          ],
+        ];
+        panel.innerHTML =
+          head(
+            "How to read the evidence",
+            "Translation, testing and proof answer different questions. Each figure links to its own data or protocol.",
+          ) +
+          `<div class="panelgrid group">${rows.map(([title, text, path, label], i) => `<div class="pane"><div class="kicker">0${i + 1}</div><h3>${title}</h3><p class="detail">${text}</p>${i === rows.length - 1 ? '<pre class="group">bun bench/explorer/build.ts</pre>' : ""}<p class="group">${link(at + path, label)}</p></div>`).join("")}</div>`;
+      }
+      function show(t, pr = "", filter = "", jump = true) {
+        tab = t;
+        for (const b of nav.children) b.setAttribute("aria-pressed", String(b.dataset.go === tab));
+        if (tab === "projects") drawProjects();
+        else if (tab === "language") drawLanguage();
+        else if (tab === "edits") drawEdits(pr);
+        else if (tab === "gaps") drawGaps();
+        else if (tab === "method") drawMethod();
+        else drawCases(pr, filter);
+        if (jump) {
+          nav.scrollIntoView({ block: "start" });
+          panel.focus({ preventScroll: true });
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-go]");
+        if (!b) return;
+        const { go, p = "", filter = "" } = b.dataset;
+        if (go === "declarations") {
+          show("issues");
+          panel.querySelector("details").open = true;
+        } else show(go, p, filter);
+      });
+      show("projects", "", "", false);
+    </script>
+  </body>
+</html>

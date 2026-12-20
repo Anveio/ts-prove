@@ -119,12 +119,16 @@
         {
           "version": "5.9.3",
           "js": 156,
-          "declarations": 156
+          "declarations": 156,
+          "jsDigest": "26b5eff99cd57b5e8f6b318bca87ec529c218bb3140c901a40cb564384f71e54",
+          "declarationDigest": "1ee6951b085595bb2a6acc43c00bbfd0954129c534726c69fe3a59d50db12786"
         },
         {
           "version": "7.1.2",
           "js": 156,
-          "declarations": 156
+          "declarations": 156,
+          "jsDigest": "26b5eff99cd57b5e8f6b318bca87ec529c218bb3140c901a40cb564384f71e54",
+          "declarationDigest": "b8fe7c52d3bac7fdabafb335570df70b620d7ea00fd52baa5bb0cb42d627cae9"
         }
       ]
     },
@@ -282,7 +286,9 @@
         {
           "version": "7.1.2",
           "js": 1334,
-          "declarations": 1334
+          "declarations": 1334,
+          "jsDigest": "1a712a01b6ce90d99c8e83b1982d34259642de73c9d9b121eac79d64687c1516",
+          "declarationDigest": "c9f8589df6198164b1086ffa9f17cbf4837781b02f753e7fa23aa5d621a1d4fe"
         }
       ]
     },
@@ -298,12 +304,16 @@
         {
           "version": "5.9.3",
           "js": 31,
-          "declarations": 31
+          "declarations": 31,
+          "jsDigest": "b04d4efbe7ecb9e78a0212fdc435dd44773d99b27c918dfa89198b45f8044d86",
+          "declarationDigest": "1be450ce30c09b8209f4e9c205153b6d7cbb1caa27363e42ba9173629dedbe79"
         },
         {
           "version": "7.1.2",
           "js": 31,
-          "declarations": 31
+          "declarations": 31,
+          "jsDigest": "b04d4efbe7ecb9e78a0212fdc435dd44773d99b27c918dfa89198b45f8044d86",
+          "declarationDigest": "c55116bc9301fe69724d9e7756a57940d5efe1fa458c290919c1a1d6e7928a94"
         }
       ]
     },
@@ -319,12 +329,16 @@
         {
           "version": "5.9.3",
           "js": 23,
-          "declarations": 23
+          "declarations": 23,
+          "jsDigest": "8deac96164d2ca7a6f36f84720710418d8e34488e8527379384f730601801527",
+          "declarationDigest": "b294d1a9481d2c368f0387ecd826419c06a89a58e404cdf4303e706a2038f1e2"
         },
         {
           "version": "7.1.2",
           "js": 23,
-          "declarations": 23
+          "declarations": 23,
+          "jsDigest": "8deac96164d2ca7a6f36f84720710418d8e34488e8527379384f730601801527",
+          "declarationDigest": "2be533c1c94b7003248aeaa5be1f9e74e530943b4f17da1c9f2c5c0ebe3a514e"
         }
       ]
     },
@@ -384,12 +398,16 @@
         {
           "version": "5.9.3",
           "js": 17,
-          "declarations": 17
+          "declarations": 17,
+          "jsDigest": "9543d25fa7848fea661f84e53b82a105271dd8807cbf750efb5d0427ab8fb127",
+          "declarationDigest": "24c8b7e8274d7ee9ead3b4d1456c6d24ff65cbc74f1e687a5464ee804a5eac3a"
         },
         {
           "version": "7.1.2",
           "js": 17,
-          "declarations": 17
+          "declarations": 17,
+          "jsDigest": "9543d25fa7848fea661f84e53b82a105271dd8807cbf750efb5d0427ab8fb127",
+          "declarationDigest": "24c8b7e8274d7ee9ead3b4d1456c6d24ff65cbc74f1e687a5464ee804a5eac3a"
         }
       ]
     },
@@ -405,12 +423,16 @@
         {
           "version": "5.9.3",
           "js": 20,
-          "declarations": 20
+          "declarations": 20,
+          "jsDigest": "cf0fa5093b30bca66cd068e5f4480d0f57301e0a5cc9ec7ecc3499f9827aff1a",
+          "declarationDigest": "d2b08dd8b530c7cab7ad4d599a9304054e307147cd081d470cb3808a3bd667fe"
         },
         {
           "version": "7.1.2",
           "js": 20,
-          "declarations": 20
+          "declarations": 20,
+          "jsDigest": "cf0fa5093b30bca66cd068e5f4480d0f57301e0a5cc9ec7ecc3499f9827aff1a",
+          "declarationDigest": "672084effc9c4a081aa0d40fcb660a3fb65392042d691a9526ce24ab8bd1d3db"
         }
       ]
     },
@@ -443,7 +465,9 @@
         {
           "version": "5.9.3",
           "js": 856,
-          "declarations": 856
+          "declarations": 856,
+          "jsDigest": "74442c7361c8585a50a79c6d450274a7c3fc98c51c840d1f5e46da13881352f2",
+          "declarationDigest": "ae1c40277724e41e89a0eed1b7e861e7008efef5c3cb9635313879b662ed9490"
         },
         {
           "version": "7.1.2",
@@ -468,12 +492,16 @@
         {
           "version": "5.9.3",
           "js": 3,
-          "declarations": 3
+          "declarations": 3,
+          "jsDigest": "c21babe33c9ea6b4ca1dc6537e1b9d93dcf9394a094e9973daf34e0ac5c068ac",
+          "declarationDigest": "5543c3ad53ef7f652191f799a048509d42d451315c8bddb9f6bafa7714899dee"
         },
         {
           "version": "7.1.2",
           "js": 3,
-          "declarations": 3
+          "declarations": 3,
+          "jsDigest": "641975ce3561d214e14c4eaa22a5584f428f88f9cd6d93db8e0a5d7fcb415f55",
+          "declarationDigest": "86841e1605a357f9647df56e42b2b06e3ac25889f5112cb082c390b2454cd513"
         }
       ]
     },
@@ -489,12 +517,16 @@
         {
           "version": "5.9.3",
           "js": 5,
-          "declarations": 5
+          "declarations": 5,
+          "jsDigest": "0123feeb52aeca1219384bd92945eaef4eb1b4abd4df5996b48525dcdc3d41ad",
+          "declarationDigest": "ea3aa2b6cd15c669bd78eeda6ba7bef093822cf422dbe6a508b88c561df88f32"
         },
         {
           "version": "7.1.2",
           "js": 5,
-          "declarations": 5
+          "declarations": 5,
+          "jsDigest": "0123feeb52aeca1219384bd92945eaef4eb1b4abd4df5996b48525dcdc3d41ad",
+          "declarationDigest": "ea3aa2b6cd15c669bd78eeda6ba7bef093822cf422dbe6a508b88c561df88f32"
         }
       ]
     },
@@ -510,12 +542,16 @@
         {
           "version": "5.9.3",
           "js": 167,
-          "declarations": 167
+          "declarations": 167,
+          "jsDigest": "d1c00e1761fc172946e53777560c5a47532399240111bed549beacfbede6da55",
+          "declarationDigest": "02106017bec5bf48496d0e2776a9864945ba56695969c16be2e27220f8c5df0a"
         },
         {
           "version": "7.1.2",
           "js": 167,
-          "declarations": 167
+          "declarations": 167,
+          "jsDigest": "f31590ff5f9bcdb97375a3029792ba5b4972bba1d137b3d395561e664d00241d",
+          "declarationDigest": "44ae56bf15b7237bd54433a365badb0871761a07cfd4165f417a19b2179feb98"
         }
       ]
     },
@@ -531,12 +567,16 @@
         {
           "version": "5.9.3",
           "js": 13,
-          "declarations": 13
+          "declarations": 13,
+          "jsDigest": "092c70cce2b63156cf0b0aff3a0e613a041eeb2b56a00c763966d7b285cab0e5",
+          "declarationDigest": "e0679ddb166b7c7f44724f10950592d019526b2aeb2e33b08a1974870b71a202"
         },
         {
           "version": "7.1.2",
           "js": 13,
-          "declarations": 13
+          "declarations": 13,
+          "jsDigest": "092c70cce2b63156cf0b0aff3a0e613a041eeb2b56a00c763966d7b285cab0e5",
+          "declarationDigest": "62abad3e60189b9ba2aa8bd29b22f4746872adae213afe04787fd058549078c9"
         }
       ]
     }

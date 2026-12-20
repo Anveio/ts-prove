@@ -236,7 +236,7 @@ for (const p of list) {
         const { js, declarations, jsDigest, declarationDigest, manifest } = actual.emitted;
         console.log("EMIT", p.id, version, jsDigest, declarationDigest);
         local.push({ id: p.id, version, jsDigest, declarationDigest, manifest });
-        return { version, js, declarations };
+        return { version, js, declarations, jsDigest, declarationDigest };
       }
       return { version, codes: [...actual.codes].sort((a, b) => a - b) };
     });
@@ -261,9 +261,9 @@ for (const p of list) {
 }
 assert.equal(totals.cleanPairs + totals.diagnosticPairs, totals.projects * 2);
 console.log(totals);
-// Compiler output is compared byte-for-byte within each platform. Expose
-// the per-file digests for independent checks. The cross-platform snapshot
-// records the comparison outcome, counts and diagnostic code multiset.
+// Compare exact files before and after on this host. Cross-platform checks
+// also retain the JS and declaration digests. Normalize diagnostic order
+// between hosts and keep individual hashes for local review.
 writeFileSync(
   join(cache, "builds-emit.json"),
   JSON.stringify({ platform: process.platform, arch: process.arch, local }, null, 2) + "\n",

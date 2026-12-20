@@ -10,6 +10,8 @@ on:
       - 'bench/*.ts'
       - 'docs/support.md'
       - 'bench/corpus/**'
+      - 'bench/integration/**'
+      - 'bench/explorer/**'
       - 'examples/**'
       - 'tests/**'
       - 'bench/versions.json'

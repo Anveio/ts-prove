@@ -14,6 +14,9 @@
     "typecheck": "bun node_modules/typescript/bin/tsc --version && bun node_modules/typescript/bin/tsc -p tsconfig.json --noEmit && bun node_modules/ts-parser/bin/tsc --version && bun node_modules/ts-parser/bin/tsc -p tsconfig.json --noEmit",
     "guards": "bun src/cli.ts guards",
     "signatures": "bun src/cli.ts signatures",
+    "lerp": "bun bench/integration/edits.ts three",
+    "edits": "bun bench/integration/edits.ts",
+    "explore": "bun bench/explorer/build.ts",
     "guard:demo": "bun bench/corpus/guard-demo.ts",
     "scan": "bun src/cli.ts scan",
     "check": "bun src/cli.ts check",
@@ -34,7 +37,7 @@
     "corpus:finite": "bun bench/corpus/finite.ts",
     "corpus:prove": "bun bench/corpus/prove.ts",
     "corpus:emit": "bun bench/corpus/emit.ts",
-    "corpus:verify": "bun run corpus:emit && bun run corpus:prove && bun run guard:demo",
+    "corpus:verify": "bun run corpus:emit && bun run corpus:prove && bun run guard:demo && bun run edits && bun run explore",
     "self": "bun src/cli.ts check src/witness.ts --require-rattle --expect 1 --expect-claims 4",
     "verify": "bun run typecheck && bun run test && bun run features && bun run self && bun run demo"
   },
