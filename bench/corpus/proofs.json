@@ -276,7 +276,7 @@
       "id": "ky/isObject",
       "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L2",
       "sha256": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
-      "annotatedSha256": "1504420f2baaad63dc64bc1eb9abe75769f4f5e6418c8f4bbd3f6cf08d85880b",
+      "annotatedSha256": "5fefbb754583973ed62aea2d35772f4d9ed7e8d9ce2f50094e17fc388fac374c",
       "requires": [],
       "ensures": [
         "!result || value !== null",
@@ -317,7 +317,7 @@
       "id": "ky/isNonArrayObject",
       "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L5",
       "sha256": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
-      "annotatedSha256": "ac278130556a7171b7aa590d21353af1ec34741ecd5f992ff20bc6883512dca5",
+      "annotatedSha256": "9339dc4632f2f9c13d1ec22cd0adea5cd311f5b395265113403552da315db6d3",
       "requires": [],
       "ensures": [
         "!result || value !== null",

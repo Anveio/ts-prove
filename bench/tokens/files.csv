@@ -4,7 +4,7 @@ next/packages/next/src/client/components/segment-cache/cache.ts,1,37488,37574,86
 remotion/packages/core/src/timeline-position-state.ts,1,1170,1249,79,79,https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/timeline-position-state.ts
 reactspring/packages/shared/src/clamp.ts,1,29,97,68,68,https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/shared/src/clamp.ts
 vscode/src/vs/editor/common/config/editorOptions.ts,1,62798,62873,75,75,https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/common/config/editorOptions.ts
-ky/source/utils/is.ts,2,600,702,102,102,https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts
+ky/source/utils/is.ts,2,600,701,101,102,https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts
 query/packages/query-core/src/utils.ts,1,5862,5907,45,45,https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/utils.ts
 typescript/src/compiler/core.ts,2,22052,22132,80,80,https://github.com/microsoft/TypeScript/blob/c63de15a992d37f0d6cec03ac7631872838602cb/src/compiler/core.ts
 is/source/index.ts,2,18101,18194,93,91,https://github.com/sindresorhus/is/blob/e9c026c611c1160eaad50da00be4e676b626018f/source/index.ts

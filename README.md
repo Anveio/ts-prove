@@ -94,6 +94,8 @@ bun run corpus:prove ky pixi/right remotion/transformOriginKeywordOptions
 bun run corpus:verify
 ```
 
+Ky’s [production lint and distribution check](bench/integration/README.md#ky-lint-and-distribution) also caught a placement issue. Put proof comments above next-line directives and existing JSDoc. Builds that retain comments can change emitted declarations and source maps.
+
 The [signature audit](docs/signatures.md#pinned-production-results) found 43 false-branch counterexamples and two wrong return types that replayed on both compiler outputs. [Strict multi-file builds](bench/corpus/builds.json) compare declarations and JavaScript across 13 projects. Six of 26 compiler and project combinations had pre-existing diagnostics. Adding comments left the diagnostics and every emitted file unchanged.
 
 [The numeric stress test](bench/corpus/finite.json) proved that 287 of 401 candidates return finite numbers on finite numeric inputs. Both compiler outputs reproduced 82 nonfinite results and 16 throws. Another 16 exceeded the loop bound. In Three.js, [smoothstep](https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L168) can return `NaN` for `(1e308, -Number.MAX_VALUE, Number.MAX_VALUE)`. Both differences overflow. The stress test is deliberately stronger than many APIs promise.
@@ -137,7 +139,7 @@ Reproduce with `bun run compat` using Node and npm. The full matrix downloads hi
 
 ## How many tokens does a contract take?
 
-Across the [72 reviewed bodies](bench/tokens/comments.csv), the added comments took **3,942 source tokens**, with a median of **44.5**. Three.js `lerp` needed 47 for its endpoint conditions. Counting [whole files](bench/tokens/files.csv) instead gives a net increase of 3,948 tokens across the 61 files. Use **Proved contracts** in the offline report to filter by project or function.
+Across the [72 reviewed bodies](bench/tokens/comments.csv), the added comments took **3,942 source tokens**, with a median of **44.5**. Three.js `lerp` needed 47 for its endpoint conditions. Counting [whole files](bench/tokens/files.csv) instead gives a net increase of 3,947 tokens across the 61 files. Use **Proved contracts** in the offline report to filter by project or function.
 
 Five bodies also translate to unsigned Rattle. Their comments took 378 tokens and their generated functions took 653. [How we counted](bench/README.md#production-contracts) explains the comparison and the separate five-function pilot. Agent time and inference costs remain unmeasured.
 

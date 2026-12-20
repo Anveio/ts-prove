@@ -81,8 +81,8 @@
           "ky/isObject"
         ],
         "before": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
-        "after": "058545eeb4d43e9244d77fcfbe32766bc4809aa692fe4be57f4e108e2284e4cc",
-        "edit": "29b0ecebba3a007ded1faf4b74756db9a37d784cc68de9d477f2bb7a5606f15d"
+        "after": "38d37fe5ae2eca706f506de4d0f150e79a291808e1d1c65f187f763d390a7a3d",
+        "edit": "21e82cb8a04eb6212c81e58d82c1e94b236fed5a30932a88b659e3308f783e42"
       }
     ],
     "experiment": "ky/isObject",

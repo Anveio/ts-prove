@@ -37,6 +37,20 @@ Three skips and four TODOs were unchanged. The count of 9,008 excludes both. Ky 
 
 **The es-toolkit result matters.** Our three original conditions require accepted inputs to be nonnegative integers and zero to be accepted. They say nothing about an upper bound. Its own [test](https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/predicate/isLength.spec.ts) supplies `Number.MAX_SAFE_INTEGER + 1`. We then added `@ensures !result || Number.isSafeInteger(value)`. The unchanged implementation proved it and the edit failed. We keep that later check separate from the six original detections.
 
+## Ky lint and distribution
+
+Ky has two [next-line lint directives](https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L1) before the guards in this experiment. Placing the contracts between the directives and the declarations caused two XO errors and two unused-directive warnings in the file. We kept both original lines together by moving each contract above the directive. The [insertion helper](../fixtures.ts) now does this, and the [regression tests](../../tests/corpus.test.ts) cover combinations with JSDoc and CRLF line endings.
+
+We ran a separate local comparison with the pinned Ky `source` tree, its [package configuration](https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/package.json) and [distribution config](https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/tsconfig.dist.json). We used Node 26.15.1, XO 1.2.3, TypeScript 5.9.3, `@sindresorhus/tsconfig` 8.1.0, `@types/node` 25.3.0 and `@type-challenges/utils` 0.1.1. Each command ran on both the original tree and the corrected comment-only copy in clean output directories.
+
+| Command | Observation |
+| --- | --- |
+| `xo --no-cache source` | Both exited successfully with the same seven existing warnings. The annotated file was clean. |
+| `tsc -p tsconfig.dist.json` | Both passed. Of 93 outputs, `utils/is.js`, `utils/is.d.ts` and `utils/is.js.map` changed. The config preserves comments and embeds source. |
+| `tsc -p tsconfig.dist.json --removeComments --sourceMap false --inlineSources false` | All 31 JavaScript files and 31 declarations matched byte for byte. |
+
+[The recorded file hashes and exit statuses](ky-build.json) cover this local run. They include the original and annotated source identities, dependency versions and each emitted file. These are separate checks on Ky’s source directory. The runtime count in the table above covers only its retry-decision suite.
+
 ## Reproduce the solver comparison
 
 From [a prepared checkout](../../README.md#try-it-on-bun), run these commands with Bun and Z3.

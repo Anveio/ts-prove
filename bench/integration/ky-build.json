@@ -1,0 +1,833 @@
+{
+  "repo": "sindresorhus/ky",
+  "ref": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+  "path": "source/utils/is.ts",
+  "before": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
+  "after": "38d37fe5ae2eca706f506de4d0f150e79a291808e1d1c65f187f763d390a7a3d",
+  "configs": {
+    "package.json": "eed20e01ab9e70680cb08c4677412f37b3fc97d77cbbf102ce5f2d0c153b9f70",
+    "tsconfig.json": "95078d6c0746e5f77b4ee36a86548a516869a1b8ba5e14c8b2dda11ce9401d94",
+    "tsconfig.dist.json": "49b1a6a8a387bf71f17b78c77d7c7731ed8c5dc7d584e78ee166441801a5e492"
+  },
+  "runtime": "Node 26.15.1 on macOS arm64",
+  "dependencies": {
+    "@sindresorhus/tsconfig": "8.1.0",
+    "@type-challenges/utils": "0.1.1",
+    "@types/node": "25.3.0",
+    "typescript": "5.9.3",
+    "xo": "1.2.3"
+  },
+  "lint": {
+    "command": "xo --no-cache source",
+    "beforeExitCode": 0,
+    "afterExitCode": 0,
+    "warningsPerCopy": 7,
+    "unchangedReportSha256": "920bd3f28cba55112e95503f685d1aa4172ad121309ee761f4f521eb0eb3007f",
+    "placementTest": {
+      "command": "xo --no-cache source/utils/is.ts",
+      "beforeExitCode": 0,
+      "afterExitCode": 0,
+      "misplacedSha256": "058545eeb4d43e9244d77fcfbe32766bc4809aa692fe4be57f4e108e2284e4cc",
+      "misplacedWarnings": 2,
+      "misplacedErrors": 2,
+      "misplacedExitCode": 1
+    }
+  },
+  "builds": [
+    {
+      "command": "tsc -p tsconfig.dist.json",
+      "beforeExitCode": 0,
+      "afterExitCode": 0,
+      "changed": [
+        "utils/is.d.ts",
+        "utils/is.js",
+        "utils/is.js.map"
+      ],
+      "outputs": [
+        {
+          "file": "core/Ky.d.ts",
+          "before": "30883d15aacb7f881330b8d1076101d09f9848ff05619f6e11af2b2525ffb730",
+          "after": "30883d15aacb7f881330b8d1076101d09f9848ff05619f6e11af2b2525ffb730"
+        },
+        {
+          "file": "core/Ky.js",
+          "before": "ac4f087ba94c29778b73d420c5986fea7749394ad7633306eb596edba259fe3d",
+          "after": "ac4f087ba94c29778b73d420c5986fea7749394ad7633306eb596edba259fe3d"
+        },
+        {
+          "file": "core/Ky.js.map",
+          "before": "858caa822bf5a974123996d41d2bc8b842297714b8e3f42d0d8a50644c8589ad",
+          "after": "858caa822bf5a974123996d41d2bc8b842297714b8e3f42d0d8a50644c8589ad"
+        },
+        {
+          "file": "core/constants.d.ts",
+          "before": "1459f843a8f12e0b4e7bdffc4fb9c0705b73c39019ec9e53f6b48ed04603f5bb",
+          "after": "1459f843a8f12e0b4e7bdffc4fb9c0705b73c39019ec9e53f6b48ed04603f5bb"
+        },
+        {
+          "file": "core/constants.js",
+          "before": "7499062c1311aabfd263c08a0667597e994cdc7006f03c185876f9ad5fc77823",
+          "after": "7499062c1311aabfd263c08a0667597e994cdc7006f03c185876f9ad5fc77823"
+        },
+        {
+          "file": "core/constants.js.map",
+          "before": "d63cc7f990fce76f7343fd6bea3025aa082c64e0c79cb5e864be216272124927",
+          "after": "d63cc7f990fce76f7343fd6bea3025aa082c64e0c79cb5e864be216272124927"
+        },
+        {
+          "file": "core/retry-timing.d.ts",
+          "before": "598e7ab023b45c511940eaa9dbe374d9020e0e3cf6de5480c992014182f4bb56",
+          "after": "598e7ab023b45c511940eaa9dbe374d9020e0e3cf6de5480c992014182f4bb56"
+        },
+        {
+          "file": "core/retry-timing.js",
+          "before": "e9ee11ca6f1bbe60417b2062a9da4d115a2bcd3aca2a3f3e63e3fba17288d224",
+          "after": "e9ee11ca6f1bbe60417b2062a9da4d115a2bcd3aca2a3f3e63e3fba17288d224"
+        },
+        {
+          "file": "core/retry-timing.js.map",
+          "before": "469c143b87ee073493de642cf09f0c412e7fc880797628d19c339f9677d40e08",
+          "after": "469c143b87ee073493de642cf09f0c412e7fc880797628d19c339f9677d40e08"
+        },
+        {
+          "file": "errors/ForceRetryError.d.ts",
+          "before": "dd045c14ed6a52ad068e86a1e784a198a516b83a0125ee7c3aa41543e1231e15",
+          "after": "dd045c14ed6a52ad068e86a1e784a198a516b83a0125ee7c3aa41543e1231e15"
+        },
+        {
+          "file": "errors/ForceRetryError.js",
+          "before": "6359375a90d6906f3d3bf685c37ecc1dac5c5a5ca88122bc115c3de40a918292",
+          "after": "6359375a90d6906f3d3bf685c37ecc1dac5c5a5ca88122bc115c3de40a918292"
+        },
+        {
+          "file": "errors/ForceRetryError.js.map",
+          "before": "b92563d0610072f7bc3491ea55706cfeda71f10d191c52012bc990354f43cc67",
+          "after": "b92563d0610072f7bc3491ea55706cfeda71f10d191c52012bc990354f43cc67"
+        },
+        {
+          "file": "errors/HTTPError.d.ts",
+          "before": "38442395b558ff794a6d66fa40431ff0704e030eb2c78a6e918641445567fcaa",
+          "after": "38442395b558ff794a6d66fa40431ff0704e030eb2c78a6e918641445567fcaa"
+        },
+        {
+          "file": "errors/HTTPError.js",
+          "before": "c428842775943e5c90da3d25c39222ec65649800354fbf4728421d3b0e507cb0",
+          "after": "c428842775943e5c90da3d25c39222ec65649800354fbf4728421d3b0e507cb0"
+        },
+        {
+          "file": "errors/HTTPError.js.map",
+          "before": "72c4693d1686eafed6098cdf876459785e560e47998ab5af6248ecaee9dc90f6",
+          "after": "72c4693d1686eafed6098cdf876459785e560e47998ab5af6248ecaee9dc90f6"
+        },
+        {
+          "file": "errors/KyError.d.ts",
+          "before": "9746027b2dbc5f892fd1b67610241c739bf3c27d1ad01ee398906f2fe8a2122d",
+          "after": "9746027b2dbc5f892fd1b67610241c739bf3c27d1ad01ee398906f2fe8a2122d"
+        },
+        {
+          "file": "errors/KyError.js",
+          "before": "b46e5137772516bb91bff3a04f480af574d1e2392c44e8959025f3965c5502cc",
+          "after": "b46e5137772516bb91bff3a04f480af574d1e2392c44e8959025f3965c5502cc"
+        },
+        {
+          "file": "errors/KyError.js.map",
+          "before": "7f4da8a05922cb1462114f3d7348b02f1955499aec51993ebac85c3e2ad4daad",
+          "after": "7f4da8a05922cb1462114f3d7348b02f1955499aec51993ebac85c3e2ad4daad"
+        },
+        {
+          "file": "errors/NetworkError.d.ts",
+          "before": "092e9849102c7b5853a70030ab2abffc391c4a7d9c9cbfc0b5b7ddb1ecb2cb03",
+          "after": "092e9849102c7b5853a70030ab2abffc391c4a7d9c9cbfc0b5b7ddb1ecb2cb03"
+        },
+        {
+          "file": "errors/NetworkError.js",
+          "before": "5ebafd205e49ab78e8ef79efa237976337612857416ad7b1a559c27f367c0c56",
+          "after": "5ebafd205e49ab78e8ef79efa237976337612857416ad7b1a559c27f367c0c56"
+        },
+        {
+          "file": "errors/NetworkError.js.map",
+          "before": "298b03d51953f71add7e9efa4cde39ece297364959e41710f2d945de9dd3a297",
+          "after": "298b03d51953f71add7e9efa4cde39ece297364959e41710f2d945de9dd3a297"
+        },
+        {
+          "file": "errors/NonError.d.ts",
+          "before": "393727b85aabf1c58acf36a72f70a06ddf4259a04e9f5fced0bcf0517687c41e",
+          "after": "393727b85aabf1c58acf36a72f70a06ddf4259a04e9f5fced0bcf0517687c41e"
+        },
+        {
+          "file": "errors/NonError.js",
+          "before": "5bf339305ba6b3187a61d06245078e8d8401b11b9ec88fabc1f79d38f18b763d",
+          "after": "5bf339305ba6b3187a61d06245078e8d8401b11b9ec88fabc1f79d38f18b763d"
+        },
+        {
+          "file": "errors/NonError.js.map",
+          "before": "eb569ca9bc9d7a4362bdc5b26eab32bef759009fdd8448d003eb501a1e4c012f",
+          "after": "eb569ca9bc9d7a4362bdc5b26eab32bef759009fdd8448d003eb501a1e4c012f"
+        },
+        {
+          "file": "errors/ResponseSizeError.d.ts",
+          "before": "c4d57124ea3785fff55c671eef7ca7762cad3a132d54d8f79d61b2fe286fa652",
+          "after": "c4d57124ea3785fff55c671eef7ca7762cad3a132d54d8f79d61b2fe286fa652"
+        },
+        {
+          "file": "errors/ResponseSizeError.js",
+          "before": "bb45d5f39f39febda91ef8f8c06fe612e96ba76a2c0c882f32526e28ca495c29",
+          "after": "bb45d5f39f39febda91ef8f8c06fe612e96ba76a2c0c882f32526e28ca495c29"
+        },
+        {
+          "file": "errors/ResponseSizeError.js.map",
+          "before": "18e8a2e232515c32ec1cdab4984e9224d8bc6b83ab41b562b1e506abd0bc3a27",
+          "after": "18e8a2e232515c32ec1cdab4984e9224d8bc6b83ab41b562b1e506abd0bc3a27"
+        },
+        {
+          "file": "errors/SchemaValidationError.d.ts",
+          "before": "66824b34902555b12264bf0aaeb600dfa7a48973d65687c1b1bbf5afaa846db7",
+          "after": "66824b34902555b12264bf0aaeb600dfa7a48973d65687c1b1bbf5afaa846db7"
+        },
+        {
+          "file": "errors/SchemaValidationError.js",
+          "before": "5b488bd7e65b49427f35efc8c23befc59288a0174df7ec9ec270dbb8b13b16df",
+          "after": "5b488bd7e65b49427f35efc8c23befc59288a0174df7ec9ec270dbb8b13b16df"
+        },
+        {
+          "file": "errors/SchemaValidationError.js.map",
+          "before": "a052770cef500389debda1991e78d08a5ae1bf49fd38976b472476d7b39467ca",
+          "after": "a052770cef500389debda1991e78d08a5ae1bf49fd38976b472476d7b39467ca"
+        },
+        {
+          "file": "errors/TimeoutError.d.ts",
+          "before": "9e3745f5883d05c6dedc2cbd89d423dbda0b69c27242f8ea87f6572fa4267dd7",
+          "after": "9e3745f5883d05c6dedc2cbd89d423dbda0b69c27242f8ea87f6572fa4267dd7"
+        },
+        {
+          "file": "errors/TimeoutError.js",
+          "before": "332df4eae23cec381f2d953b97649b8850b1613e157f2c7871ca41afa4c5c890",
+          "after": "332df4eae23cec381f2d953b97649b8850b1613e157f2c7871ca41afa4c5c890"
+        },
+        {
+          "file": "errors/TimeoutError.js.map",
+          "before": "23fe970f97f58a9f990fb5625454f6819354211cc1f200c72fa84c97eaebe11b",
+          "after": "23fe970f97f58a9f990fb5625454f6819354211cc1f200c72fa84c97eaebe11b"
+        },
+        {
+          "file": "index.d.ts",
+          "before": "7b88de8affb4c2f79387dbae2aa5ed01d7298def90618551927568e9f1bf4518",
+          "after": "7b88de8affb4c2f79387dbae2aa5ed01d7298def90618551927568e9f1bf4518"
+        },
+        {
+          "file": "index.js",
+          "before": "ceb58f2a8ba3794e54a0a8254243e66d2a2bf012517b074abb7bf64b30d7a97c",
+          "after": "ceb58f2a8ba3794e54a0a8254243e66d2a2bf012517b074abb7bf64b30d7a97c"
+        },
+        {
+          "file": "index.js.map",
+          "before": "c429ac14ed088efe937e14a25c0fc3601f7cbae3f9e655f3dd4a7d5849c2a772",
+          "after": "c429ac14ed088efe937e14a25c0fc3601f7cbae3f9e655f3dd4a7d5849c2a772"
+        },
+        {
+          "file": "types/ResponsePromise.d.ts",
+          "before": "8db2679db43aeb081d1469f2ccbc5209fc307c3fa66e5efed24d649232a1bf1a",
+          "after": "8db2679db43aeb081d1469f2ccbc5209fc307c3fa66e5efed24d649232a1bf1a"
+        },
+        {
+          "file": "types/ResponsePromise.js",
+          "before": "f7be7e5d8ab9e6698f39c11a0805f5936bc3e70ba608c00829cf0522ec3b6ede",
+          "after": "f7be7e5d8ab9e6698f39c11a0805f5936bc3e70ba608c00829cf0522ec3b6ede"
+        },
+        {
+          "file": "types/ResponsePromise.js.map",
+          "before": "c73429be6f8ad9365bbe11261d0f337e4b0a49e9bd80cc7f561b1f6c48f470bb",
+          "after": "c73429be6f8ad9365bbe11261d0f337e4b0a49e9bd80cc7f561b1f6c48f470bb"
+        },
+        {
+          "file": "types/common.d.ts",
+          "before": "ab9e6978a8d32aeca2a13373ec23111480585b6e5d9a1e97917cd80e873782d6",
+          "after": "ab9e6978a8d32aeca2a13373ec23111480585b6e5d9a1e97917cd80e873782d6"
+        },
+        {
+          "file": "types/common.js",
+          "before": "822e4835f1a57a5af3f3e1d5a3e0a585f09ee790b7ed2e78e19ed83a10cf6a52",
+          "after": "822e4835f1a57a5af3f3e1d5a3e0a585f09ee790b7ed2e78e19ed83a10cf6a52"
+        },
+        {
+          "file": "types/common.js.map",
+          "before": "89cbef73cd83fde3ce0189a5bc8e94b5d180a6134ee5fb6071b7f97d525f8445",
+          "after": "89cbef73cd83fde3ce0189a5bc8e94b5d180a6134ee5fb6071b7f97d525f8445"
+        },
+        {
+          "file": "types/hooks.d.ts",
+          "before": "b811ed96b58e50cdbda3bf2b5435af5bdbca6dd9995085cb0f27061ce5f5d13e",
+          "after": "b811ed96b58e50cdbda3bf2b5435af5bdbca6dd9995085cb0f27061ce5f5d13e"
+        },
+        {
+          "file": "types/hooks.js",
+          "before": "5c75c64d43694ef79b619f10ef0764b3d3480f1478bbcccf0e9a5d16d1437e8b",
+          "after": "5c75c64d43694ef79b619f10ef0764b3d3480f1478bbcccf0e9a5d16d1437e8b"
+        },
+        {
+          "file": "types/hooks.js.map",
+          "before": "4168106c762423905bf27c6d29044b3423a2a850229d6416a761e9bdec7c1f72",
+          "after": "4168106c762423905bf27c6d29044b3423a2a850229d6416a761e9bdec7c1f72"
+        },
+        {
+          "file": "types/ky.d.ts",
+          "before": "1e018fbee5fa22251d439ad35b369e69b0e4ecff5376a21b887fb31d52f48410",
+          "after": "1e018fbee5fa22251d439ad35b369e69b0e4ecff5376a21b887fb31d52f48410"
+        },
+        {
+          "file": "types/ky.js",
+          "before": "39d14f17f3928483871909736f88b133bc8db585372fc10360cb9d9541ec104c",
+          "after": "39d14f17f3928483871909736f88b133bc8db585372fc10360cb9d9541ec104c"
+        },
+        {
+          "file": "types/ky.js.map",
+          "before": "66bb7537d4a2940265b58a46bed946307e96ed1a2405cf082ca3c4229387b984",
+          "after": "66bb7537d4a2940265b58a46bed946307e96ed1a2405cf082ca3c4229387b984"
+        },
+        {
+          "file": "types/options.d.ts",
+          "before": "a2f59568a6ef227545fc36096c15ac2bfccd0bab48d7941f695059fce088b6f4",
+          "after": "a2f59568a6ef227545fc36096c15ac2bfccd0bab48d7941f695059fce088b6f4"
+        },
+        {
+          "file": "types/options.js",
+          "before": "fea76c2f7b85cf0fae3fc883565127911873222c84c8ee41bbf8f3a6ac3881ea",
+          "after": "fea76c2f7b85cf0fae3fc883565127911873222c84c8ee41bbf8f3a6ac3881ea"
+        },
+        {
+          "file": "types/options.js.map",
+          "before": "f703d0cfadd84b7fbc00eb16c7a392339d85a3802704cbbad4cb28cc346e6b04",
+          "after": "f703d0cfadd84b7fbc00eb16c7a392339d85a3802704cbbad4cb28cc346e6b04"
+        },
+        {
+          "file": "types/request.d.ts",
+          "before": "e6f08d39ab5b463d6c27139945a68d005ede3b78cfe727ade71d18458cf751d8",
+          "after": "e6f08d39ab5b463d6c27139945a68d005ede3b78cfe727ade71d18458cf751d8"
+        },
+        {
+          "file": "types/request.js",
+          "before": "183df1f56ed952ff623c7998b1f42b20f16af8df7ca420831ef1f5cc4367f07e",
+          "after": "183df1f56ed952ff623c7998b1f42b20f16af8df7ca420831ef1f5cc4367f07e"
+        },
+        {
+          "file": "types/request.js.map",
+          "before": "55a3df49cb4e408b473297d643f8ad311e9bc13bf65e33682b1de7d0490f8340",
+          "after": "55a3df49cb4e408b473297d643f8ad311e9bc13bf65e33682b1de7d0490f8340"
+        },
+        {
+          "file": "types/response.d.ts",
+          "before": "522c7ce67706330e418c758fa8cb1968215e979ababfe9f82648b6df0832c172",
+          "after": "522c7ce67706330e418c758fa8cb1968215e979ababfe9f82648b6df0832c172"
+        },
+        {
+          "file": "types/response.js",
+          "before": "b66938b654036deb676e526956d095c7cd00c59fc2f4e876ddd38745c36246d7",
+          "after": "b66938b654036deb676e526956d095c7cd00c59fc2f4e876ddd38745c36246d7"
+        },
+        {
+          "file": "types/response.js.map",
+          "before": "89030c34389a1bd2d462c8b02c09912a9b7010ac5519877d07fa469373f5b356",
+          "after": "89030c34389a1bd2d462c8b02c09912a9b7010ac5519877d07fa469373f5b356"
+        },
+        {
+          "file": "types/retry.d.ts",
+          "before": "e3b6f807eb96560232b107a0bf6acf9bb142200c1c00f8d42da36c1131a6dd08",
+          "after": "e3b6f807eb96560232b107a0bf6acf9bb142200c1c00f8d42da36c1131a6dd08"
+        },
+        {
+          "file": "types/retry.js",
+          "before": "d49c5af1f92b2bc65d2b54637dbda69ae16894d408e6147c577f34dc983ba3bb",
+          "after": "d49c5af1f92b2bc65d2b54637dbda69ae16894d408e6147c577f34dc983ba3bb"
+        },
+        {
+          "file": "types/retry.js.map",
+          "before": "18ea6332218a55ff6cd3348a5b22d1ad65dc6d434bdcc02b41c363db98bc2303",
+          "after": "18ea6332218a55ff6cd3348a5b22d1ad65dc6d434bdcc02b41c363db98bc2303"
+        },
+        {
+          "file": "types/standard-schema.d.ts",
+          "before": "e5c4d881d584dfff997fe3d5746094dca6b44b7d6bdc530ebc3c9e176d0abfbf",
+          "after": "e5c4d881d584dfff997fe3d5746094dca6b44b7d6bdc530ebc3c9e176d0abfbf"
+        },
+        {
+          "file": "types/standard-schema.js",
+          "before": "73994a245edce13d9f7fbd7a7aadaefc6589407f2bc293961c843de0a82258bb",
+          "after": "73994a245edce13d9f7fbd7a7aadaefc6589407f2bc293961c843de0a82258bb"
+        },
+        {
+          "file": "types/standard-schema.js.map",
+          "before": "5954d93bccbc2d2269d54e0c0736081db03979b514dab59f8683f6a3cbfe4ad4",
+          "after": "5954d93bccbc2d2269d54e0c0736081db03979b514dab59f8683f6a3cbfe4ad4"
+        },
+        {
+          "file": "utils/body.d.ts",
+          "before": "18b9e26ad2638c584733e955795b09295a4c0346e95cdc4a97bdb08ef6b6ce8e",
+          "after": "18b9e26ad2638c584733e955795b09295a4c0346e95cdc4a97bdb08ef6b6ce8e"
+        },
+        {
+          "file": "utils/body.js",
+          "before": "718ba49a68a08f711bd6c2a0a03e9389ca4c62ac9be3a29b4423bba6aaa601d1",
+          "after": "718ba49a68a08f711bd6c2a0a03e9389ca4c62ac9be3a29b4423bba6aaa601d1"
+        },
+        {
+          "file": "utils/body.js.map",
+          "before": "4231422a694344ffdb21649bd21b927c515eeb9c3fc36b101d40149624daf7c3",
+          "after": "4231422a694344ffdb21649bd21b927c515eeb9c3fc36b101d40149624daf7c3"
+        },
+        {
+          "file": "utils/delay.d.ts",
+          "before": "030297b6046c065271b2a39dcbdae48502540ee7bd75fcdc8918e3af5f993eeb",
+          "after": "030297b6046c065271b2a39dcbdae48502540ee7bd75fcdc8918e3af5f993eeb"
+        },
+        {
+          "file": "utils/delay.js",
+          "before": "09f08a9c656a76938ce5ad99d0cef2fa5f5d5df73b82d172dfcac4bfcc0267fe",
+          "after": "09f08a9c656a76938ce5ad99d0cef2fa5f5d5df73b82d172dfcac4bfcc0267fe"
+        },
+        {
+          "file": "utils/delay.js.map",
+          "before": "b178e7f9c54e152ec3248336aae6f8cbc28a44d39b1d4273c72b2f87da65f88e",
+          "after": "b178e7f9c54e152ec3248336aae6f8cbc28a44d39b1d4273c72b2f87da65f88e"
+        },
+        {
+          "file": "utils/is-network-error.d.ts",
+          "before": "c4d5df51f3785733d3a857eb8b69042600b2df9573401be432cfc369d51cc2a4",
+          "after": "c4d5df51f3785733d3a857eb8b69042600b2df9573401be432cfc369d51cc2a4"
+        },
+        {
+          "file": "utils/is-network-error.js",
+          "before": "674deabbabc0a1847210fa7b7483fc64e52e95149d98e08701b4f1c720493524",
+          "after": "674deabbabc0a1847210fa7b7483fc64e52e95149d98e08701b4f1c720493524"
+        },
+        {
+          "file": "utils/is-network-error.js.map",
+          "before": "c03dc9aba8204b6096cccfcd79a19402a34e7413033004b10ea393c98b60cd46",
+          "after": "c03dc9aba8204b6096cccfcd79a19402a34e7413033004b10ea393c98b60cd46"
+        },
+        {
+          "file": "utils/is.d.ts",
+          "before": "674a836ef0a8ee8b6ee7727cb25730a759e1164fd2aff46b817df7e58af6ebb1",
+          "after": "0e734fa84aaf2cdddfc601ef406fcef22acff7e6b8b2093d5297cabf4498f0a7"
+        },
+        {
+          "file": "utils/is.js",
+          "before": "5bb6e513a07d76dc88c4ea82d6264b989cd2df8685d8ef919790fc638f7bb9dc",
+          "after": "d9bf8a47789661b6dfb0657bb07fb9b53381a89b6e90d68eadfe1d7cbcd48324"
+        },
+        {
+          "file": "utils/is.js.map",
+          "before": "fb61784146de5edc9f7d58e1fde2ec9282933017c7c77a95e2b19e7c43ae0d43",
+          "after": "12d65f1db93c601d5ee323b3f742141315e7bfe5a56034bd47773a1cb683d75e"
+        },
+        {
+          "file": "utils/merge.d.ts",
+          "before": "6a129ee3e8b9329abcd7c45b888cb4adc073d38ac59cf050cc861ea8ffb1a4ab",
+          "after": "6a129ee3e8b9329abcd7c45b888cb4adc073d38ac59cf050cc861ea8ffb1a4ab"
+        },
+        {
+          "file": "utils/merge.js",
+          "before": "9060015e99c26b916724e7b4c5909692cfaaff435842d582c3db4e3816cce5e9",
+          "after": "9060015e99c26b916724e7b4c5909692cfaaff435842d582c3db4e3816cce5e9"
+        },
+        {
+          "file": "utils/merge.js.map",
+          "before": "c2b06539ebe15b8fe9efb02091332036025cf808f273e7ded0ab8b7999ebbfbb",
+          "after": "c2b06539ebe15b8fe9efb02091332036025cf808f273e7ded0ab8b7999ebbfbb"
+        },
+        {
+          "file": "utils/normalize.d.ts",
+          "before": "17715a79551a7a7105ab419490f3ac793d6a1cf1b2de62627c14d564ddb90779",
+          "after": "17715a79551a7a7105ab419490f3ac793d6a1cf1b2de62627c14d564ddb90779"
+        },
+        {
+          "file": "utils/normalize.js",
+          "before": "9c9c4429c4045ca24111b07708f1ed3d91d9406b1217872c25ac7fe31df2db14",
+          "after": "9c9c4429c4045ca24111b07708f1ed3d91d9406b1217872c25ac7fe31df2db14"
+        },
+        {
+          "file": "utils/normalize.js.map",
+          "before": "03f6d1691ffd4549697e2bd14bd0af02be603921bf4e38ff06a9b1be10e59398",
+          "after": "03f6d1691ffd4549697e2bd14bd0af02be603921bf4e38ff06a9b1be10e59398"
+        },
+        {
+          "file": "utils/options.d.ts",
+          "before": "250ffc4668358893969609ca6ae08d0e04897695afcca7a88c86711375707020",
+          "after": "250ffc4668358893969609ca6ae08d0e04897695afcca7a88c86711375707020"
+        },
+        {
+          "file": "utils/options.js",
+          "before": "1b58d97f01bced6cdbaa5cc3c7d133042fbe8fd292fc66b25a5557edf90727bc",
+          "after": "1b58d97f01bced6cdbaa5cc3c7d133042fbe8fd292fc66b25a5557edf90727bc"
+        },
+        {
+          "file": "utils/options.js.map",
+          "before": "810bedb1f6a08771eb499fc59283a9d2251c1ab67840d563e26388299fad22fd",
+          "after": "810bedb1f6a08771eb499fc59283a9d2251c1ab67840d563e26388299fad22fd"
+        },
+        {
+          "file": "utils/timeout.d.ts",
+          "before": "be27f572c4526754b529f1a35a17524b69236fb41e08fc3c50d1cad3212721de",
+          "after": "be27f572c4526754b529f1a35a17524b69236fb41e08fc3c50d1cad3212721de"
+        },
+        {
+          "file": "utils/timeout.js",
+          "before": "1a3ed59800bced05c7692bc333e7799cdd43410558272637fa16d2b4cdc3409a",
+          "after": "1a3ed59800bced05c7692bc333e7799cdd43410558272637fa16d2b4cdc3409a"
+        },
+        {
+          "file": "utils/timeout.js.map",
+          "before": "2f3037ad7d58b860fb15b71d256b23f53278ea9f2a56bdb7758e26baaf6e27b2",
+          "after": "2f3037ad7d58b860fb15b71d256b23f53278ea9f2a56bdb7758e26baaf6e27b2"
+        },
+        {
+          "file": "utils/type-guards.d.ts",
+          "before": "8526ba35d39d347923b5aac509996817b4dc46a6f32e7edb66ee9e31dc663b0d",
+          "after": "8526ba35d39d347923b5aac509996817b4dc46a6f32e7edb66ee9e31dc663b0d"
+        },
+        {
+          "file": "utils/type-guards.js",
+          "before": "e9e6e3827dec4122fa6123b796326b8a78585a0d94933b132df9e3815f6104c7",
+          "after": "e9e6e3827dec4122fa6123b796326b8a78585a0d94933b132df9e3815f6104c7"
+        },
+        {
+          "file": "utils/type-guards.js.map",
+          "before": "49ef166b499ae3f20e9bd3e60bd8c177de82fbdbbb35e757e8cd1d8084e82a4b",
+          "after": "49ef166b499ae3f20e9bd3e60bd8c177de82fbdbbb35e757e8cd1d8084e82a4b"
+        },
+        {
+          "file": "utils/types.d.ts",
+          "before": "6ae2748de0ff43c7a3e78fb41d479cda121d802b39d6903529c9ed30a5906ee1",
+          "after": "6ae2748de0ff43c7a3e78fb41d479cda121d802b39d6903529c9ed30a5906ee1"
+        },
+        {
+          "file": "utils/types.js",
+          "before": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+          "after": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2"
+        },
+        {
+          "file": "utils/types.js.map",
+          "before": "55ee0925f6e92d7128f1bd8cbe2e065ca7f7f8b2f0350f0ea42c0a88a99f20fa",
+          "after": "55ee0925f6e92d7128f1bd8cbe2e065ca7f7f8b2f0350f0ea42c0a88a99f20fa"
+        }
+      ]
+    },
+    {
+      "command": "tsc -p tsconfig.dist.json --removeComments --sourceMap false --inlineSources false",
+      "beforeExitCode": 0,
+      "afterExitCode": 0,
+      "changed": [],
+      "outputs": [
+        {
+          "file": "core/Ky.d.ts",
+          "before": "30883d15aacb7f881330b8d1076101d09f9848ff05619f6e11af2b2525ffb730",
+          "after": "30883d15aacb7f881330b8d1076101d09f9848ff05619f6e11af2b2525ffb730"
+        },
+        {
+          "file": "core/Ky.js",
+          "before": "5a51bb2822f7847156e2969e6f96e36bf08f8520cf1613f1eb93d0f73b61124b",
+          "after": "5a51bb2822f7847156e2969e6f96e36bf08f8520cf1613f1eb93d0f73b61124b"
+        },
+        {
+          "file": "core/constants.d.ts",
+          "before": "44c49cc02fcfa133b35f6e41d69255faabed12fe9c94bb0b8f33e27a03434e3a",
+          "after": "44c49cc02fcfa133b35f6e41d69255faabed12fe9c94bb0b8f33e27a03434e3a"
+        },
+        {
+          "file": "core/constants.js",
+          "before": "f5d72dc6262c77b9f495074d643ff3db734baf9a2b6f44150433a6d3d618f002",
+          "after": "f5d72dc6262c77b9f495074d643ff3db734baf9a2b6f44150433a6d3d618f002"
+        },
+        {
+          "file": "core/retry-timing.d.ts",
+          "before": "598e7ab023b45c511940eaa9dbe374d9020e0e3cf6de5480c992014182f4bb56",
+          "after": "598e7ab023b45c511940eaa9dbe374d9020e0e3cf6de5480c992014182f4bb56"
+        },
+        {
+          "file": "core/retry-timing.js",
+          "before": "e984d8dbff3448d928329f980be4a6d38e06efcab973c084479692b4dbc15a9c",
+          "after": "e984d8dbff3448d928329f980be4a6d38e06efcab973c084479692b4dbc15a9c"
+        },
+        {
+          "file": "errors/ForceRetryError.d.ts",
+          "before": "d766f9ed0328465214f28ff0d924328dc04f154a8ef7f96faa58fc473c97bb1d",
+          "after": "d766f9ed0328465214f28ff0d924328dc04f154a8ef7f96faa58fc473c97bb1d"
+        },
+        {
+          "file": "errors/ForceRetryError.js",
+          "before": "a7a95661321300c15d483cb0745a90690f650c9bef918aaa1e855ac0e7ba6952",
+          "after": "a7a95661321300c15d483cb0745a90690f650c9bef918aaa1e855ac0e7ba6952"
+        },
+        {
+          "file": "errors/HTTPError.d.ts",
+          "before": "87822963da43e648f2d62d66be13fd02fe20152ec795b7c7d518164147cc54ac",
+          "after": "87822963da43e648f2d62d66be13fd02fe20152ec795b7c7d518164147cc54ac"
+        },
+        {
+          "file": "errors/HTTPError.js",
+          "before": "c88ad50c583d14c02fba77d5ef7676ceaa1f27229ab0e98944563c7f06872239",
+          "after": "c88ad50c583d14c02fba77d5ef7676ceaa1f27229ab0e98944563c7f06872239"
+        },
+        {
+          "file": "errors/KyError.d.ts",
+          "before": "c5665d1c6f53907c688dd6dbb9e7fe10aca2f6675c56d378df87daa9a96ca5c6",
+          "after": "c5665d1c6f53907c688dd6dbb9e7fe10aca2f6675c56d378df87daa9a96ca5c6"
+        },
+        {
+          "file": "errors/KyError.js",
+          "before": "55d833f4f4de988f6a73236e783099807bb910a519f04f39f8af9e654b6efdf2",
+          "after": "55d833f4f4de988f6a73236e783099807bb910a519f04f39f8af9e654b6efdf2"
+        },
+        {
+          "file": "errors/NetworkError.d.ts",
+          "before": "fe70ab8c48900973f92887b6431372d34e382182aaeefc3a3fe84f105ed05df4",
+          "after": "fe70ab8c48900973f92887b6431372d34e382182aaeefc3a3fe84f105ed05df4"
+        },
+        {
+          "file": "errors/NetworkError.js",
+          "before": "c050477542f969aced22237011eeafc78ff14561e4582f4d04d55abe7e06170a",
+          "after": "c050477542f969aced22237011eeafc78ff14561e4582f4d04d55abe7e06170a"
+        },
+        {
+          "file": "errors/NonError.d.ts",
+          "before": "fe8ffa6cc6d2dfae24fe3173bdb4ad7bc08c4f1894ea198e25653d008bfabee0",
+          "after": "fe8ffa6cc6d2dfae24fe3173bdb4ad7bc08c4f1894ea198e25653d008bfabee0"
+        },
+        {
+          "file": "errors/NonError.js",
+          "before": "2584d56e00c58e4042f0e0484aec0246e4b84e8a29c6c55c956a9e78c30bd1c1",
+          "after": "2584d56e00c58e4042f0e0484aec0246e4b84e8a29c6c55c956a9e78c30bd1c1"
+        },
+        {
+          "file": "errors/ResponseSizeError.d.ts",
+          "before": "d02012fcc68a16a97ef7a9d1420414d1a50e45d80457584ce7ef502f3fc06511",
+          "after": "d02012fcc68a16a97ef7a9d1420414d1a50e45d80457584ce7ef502f3fc06511"
+        },
+        {
+          "file": "errors/ResponseSizeError.js",
+          "before": "92fee21917af91c37d0108b072100efe541c5380735d87671b59145cb2bd8754",
+          "after": "92fee21917af91c37d0108b072100efe541c5380735d87671b59145cb2bd8754"
+        },
+        {
+          "file": "errors/SchemaValidationError.d.ts",
+          "before": "12a1776ce815c005184b89b346eba3889ca96b9d2137293e7b355a6e2c9c3031",
+          "after": "12a1776ce815c005184b89b346eba3889ca96b9d2137293e7b355a6e2c9c3031"
+        },
+        {
+          "file": "errors/SchemaValidationError.js",
+          "before": "d9dc31d0ccc434e4c15da96d06dec0204837bbf3528afd672bcaf5c1d22ed60d",
+          "after": "d9dc31d0ccc434e4c15da96d06dec0204837bbf3528afd672bcaf5c1d22ed60d"
+        },
+        {
+          "file": "errors/TimeoutError.d.ts",
+          "before": "16fa675ba55799409282a09943c5797d365165a594d7cfa38c82954e1ad0047f",
+          "after": "16fa675ba55799409282a09943c5797d365165a594d7cfa38c82954e1ad0047f"
+        },
+        {
+          "file": "errors/TimeoutError.js",
+          "before": "e267728cc863dd0517284d1f3ab817cbdf1ea542f8e1eb1d3c4ecab661741364",
+          "after": "e267728cc863dd0517284d1f3ab817cbdf1ea542f8e1eb1d3c4ecab661741364"
+        },
+        {
+          "file": "index.d.ts",
+          "before": "7b88de8affb4c2f79387dbae2aa5ed01d7298def90618551927568e9f1bf4518",
+          "after": "7b88de8affb4c2f79387dbae2aa5ed01d7298def90618551927568e9f1bf4518"
+        },
+        {
+          "file": "index.js",
+          "before": "f7ccfa83795d43541c97a2a82207bd5b23c566e81a40036baa29948dfcd372a8",
+          "after": "f7ccfa83795d43541c97a2a82207bd5b23c566e81a40036baa29948dfcd372a8"
+        },
+        {
+          "file": "types/ResponsePromise.d.ts",
+          "before": "5f4c725efaeda252ffc5b3440ecfb079714ab80ed26ad3440370f499a7837a3b",
+          "after": "5f4c725efaeda252ffc5b3440ecfb079714ab80ed26ad3440370f499a7837a3b"
+        },
+        {
+          "file": "types/ResponsePromise.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/common.d.ts",
+          "before": "ab9e6978a8d32aeca2a13373ec23111480585b6e5d9a1e97917cd80e873782d6",
+          "after": "ab9e6978a8d32aeca2a13373ec23111480585b6e5d9a1e97917cd80e873782d6"
+        },
+        {
+          "file": "types/common.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/hooks.d.ts",
+          "before": "03f85575117a932031bbc86c868982002036f0244c3a5b55c02e2175492717db",
+          "after": "03f85575117a932031bbc86c868982002036f0244c3a5b55c02e2175492717db"
+        },
+        {
+          "file": "types/hooks.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/ky.d.ts",
+          "before": "63019f85c542f0f2c42d456544920b82232db18df7a6b320c510fb920df1b4be",
+          "after": "63019f85c542f0f2c42d456544920b82232db18df7a6b320c510fb920df1b4be"
+        },
+        {
+          "file": "types/ky.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/options.d.ts",
+          "before": "931e6ac4b07ebaba0d8ded9c74bb1d30d3507da20053f21dec7e4e4e4930f739",
+          "after": "931e6ac4b07ebaba0d8ded9c74bb1d30d3507da20053f21dec7e4e4e4930f739"
+        },
+        {
+          "file": "types/options.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/request.d.ts",
+          "before": "e6f08d39ab5b463d6c27139945a68d005ede3b78cfe727ade71d18458cf751d8",
+          "after": "e6f08d39ab5b463d6c27139945a68d005ede3b78cfe727ade71d18458cf751d8"
+        },
+        {
+          "file": "types/request.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/response.d.ts",
+          "before": "522c7ce67706330e418c758fa8cb1968215e979ababfe9f82648b6df0832c172",
+          "after": "522c7ce67706330e418c758fa8cb1968215e979ababfe9f82648b6df0832c172"
+        },
+        {
+          "file": "types/response.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/retry.d.ts",
+          "before": "a4bee252bba1315dae7116a53d840a2fed6da9ba81fadce215d0f3591dca44a9",
+          "after": "a4bee252bba1315dae7116a53d840a2fed6da9ba81fadce215d0f3591dca44a9"
+        },
+        {
+          "file": "types/retry.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "types/standard-schema.d.ts",
+          "before": "e5c4d881d584dfff997fe3d5746094dca6b44b7d6bdc530ebc3c9e176d0abfbf",
+          "after": "e5c4d881d584dfff997fe3d5746094dca6b44b7d6bdc530ebc3c9e176d0abfbf"
+        },
+        {
+          "file": "types/standard-schema.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        },
+        {
+          "file": "utils/body.d.ts",
+          "before": "73b916e3d51bf63ec369c87818e994e86c4832ff1381ce50692a81da6f7596cf",
+          "after": "73b916e3d51bf63ec369c87818e994e86c4832ff1381ce50692a81da6f7596cf"
+        },
+        {
+          "file": "utils/body.js",
+          "before": "dc38094a7b05489f9a5d3a70bff150aeebd1def3e5ad9a36b5b1a74fd9aadabc",
+          "after": "dc38094a7b05489f9a5d3a70bff150aeebd1def3e5ad9a36b5b1a74fd9aadabc"
+        },
+        {
+          "file": "utils/delay.d.ts",
+          "before": "030297b6046c065271b2a39dcbdae48502540ee7bd75fcdc8918e3af5f993eeb",
+          "after": "030297b6046c065271b2a39dcbdae48502540ee7bd75fcdc8918e3af5f993eeb"
+        },
+        {
+          "file": "utils/delay.js",
+          "before": "f94cb0b74e8c6e976c147bc5a6bb1b48eb10338e1ddb4dadf8c9a3fe281c49b5",
+          "after": "f94cb0b74e8c6e976c147bc5a6bb1b48eb10338e1ddb4dadf8c9a3fe281c49b5"
+        },
+        {
+          "file": "utils/is-network-error.d.ts",
+          "before": "c4d5df51f3785733d3a857eb8b69042600b2df9573401be432cfc369d51cc2a4",
+          "after": "c4d5df51f3785733d3a857eb8b69042600b2df9573401be432cfc369d51cc2a4"
+        },
+        {
+          "file": "utils/is-network-error.js",
+          "before": "5f9b3957d54e04880f01c7744c21bbce7aee48360aafcc9b42e04dd925113e2e",
+          "after": "5f9b3957d54e04880f01c7744c21bbce7aee48360aafcc9b42e04dd925113e2e"
+        },
+        {
+          "file": "utils/is.d.ts",
+          "before": "674a836ef0a8ee8b6ee7727cb25730a759e1164fd2aff46b817df7e58af6ebb1",
+          "after": "674a836ef0a8ee8b6ee7727cb25730a759e1164fd2aff46b817df7e58af6ebb1"
+        },
+        {
+          "file": "utils/is.js",
+          "before": "89d9b1202bdf9859271ddc7a2b93ad05cfdf05f4c5d515e530cca9ed22cd0b5e",
+          "after": "89d9b1202bdf9859271ddc7a2b93ad05cfdf05f4c5d515e530cca9ed22cd0b5e"
+        },
+        {
+          "file": "utils/merge.d.ts",
+          "before": "a09da82b95f6411d2fb8fa27d0983e5e16b8227b57a48f2837fed3c19cbc9972",
+          "after": "a09da82b95f6411d2fb8fa27d0983e5e16b8227b57a48f2837fed3c19cbc9972"
+        },
+        {
+          "file": "utils/merge.js",
+          "before": "22159068ff0310c44e5b67e084005d44e58eb7bba52d1207d2916b8c4a9b4f43",
+          "after": "22159068ff0310c44e5b67e084005d44e58eb7bba52d1207d2916b8c4a9b4f43"
+        },
+        {
+          "file": "utils/normalize.d.ts",
+          "before": "1688200a02aed00deb9acf05966a47bfce54c1eed37027788abcb472ebec43e7",
+          "after": "1688200a02aed00deb9acf05966a47bfce54c1eed37027788abcb472ebec43e7"
+        },
+        {
+          "file": "utils/normalize.js",
+          "before": "438f7e972f0b9c2659fc8bce6b6a65b14a0931d48bccaa00a842996b303bbc37",
+          "after": "438f7e972f0b9c2659fc8bce6b6a65b14a0931d48bccaa00a842996b303bbc37"
+        },
+        {
+          "file": "utils/options.d.ts",
+          "before": "250ffc4668358893969609ca6ae08d0e04897695afcca7a88c86711375707020",
+          "after": "250ffc4668358893969609ca6ae08d0e04897695afcca7a88c86711375707020"
+        },
+        {
+          "file": "utils/options.js",
+          "before": "ef7c8f0aea9b258f39cbd79f3fe5a6d3010bfecfcf638a480cd24e4d200e1b9f",
+          "after": "ef7c8f0aea9b258f39cbd79f3fe5a6d3010bfecfcf638a480cd24e4d200e1b9f"
+        },
+        {
+          "file": "utils/timeout.d.ts",
+          "before": "be27f572c4526754b529f1a35a17524b69236fb41e08fc3c50d1cad3212721de",
+          "after": "be27f572c4526754b529f1a35a17524b69236fb41e08fc3c50d1cad3212721de"
+        },
+        {
+          "file": "utils/timeout.js",
+          "before": "080cf4807192413c8f42f2deb8263a23e1f84e3e229a8fc4e92a100e70482bfe",
+          "after": "080cf4807192413c8f42f2deb8263a23e1f84e3e229a8fc4e92a100e70482bfe"
+        },
+        {
+          "file": "utils/type-guards.d.ts",
+          "before": "f90c2afea8b90a558665fbc046d490c6e274c59aaba8c636cd492c07ca116374",
+          "after": "f90c2afea8b90a558665fbc046d490c6e274c59aaba8c636cd492c07ca116374"
+        },
+        {
+          "file": "utils/type-guards.js",
+          "before": "28e3d6beb2cb1aee8c29270d4c6b6ee87a34a40a87bdda074edb53898819b188",
+          "after": "28e3d6beb2cb1aee8c29270d4c6b6ee87a34a40a87bdda074edb53898819b188"
+        },
+        {
+          "file": "utils/types.d.ts",
+          "before": "6ae2748de0ff43c7a3e78fb41d479cda121d802b39d6903529c9ed30a5906ee1",
+          "after": "6ae2748de0ff43c7a3e78fb41d479cda121d802b39d6903529c9ed30a5906ee1"
+        },
+        {
+          "file": "utils/types.js",
+          "before": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "after": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+        }
+      ]
+    }
+  ]
+}

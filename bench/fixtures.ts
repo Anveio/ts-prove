@@ -157,6 +157,36 @@ export async function loadSource(s: Source) {
   assert.equal(hash(code), s.hash, "Source checksum mismatch");
   return code;
 }
+// Keep next-line directives next to the line they govern. Moving a proof
+// between a lint suppression and its declaration preserves tsc output but
+// can break the upstream lint build. Also retain the nearest JSDoc block.
+const directive =
+  /^(?:\/\/|\/\*)\s*(?:eslint-disable-next-line|@ts-(?:ignore|expect-error)|tslint:disable-next-line|biome-ignore|deno-lint-ignore|prettier-ignore|(?:istanbul|c8|v8) ignore next)\b/;
+function annotationStart(text: string, target: number) {
+  let at = target;
+  const start = (end: number) =>
+    Math.max(text.lastIndexOf("\n", end - 1), text.lastIndexOf("\r", end - 1)) + 1;
+  let documentation = false;
+  while (at > 0) {
+    const before = text.slice(0, at).trimEnd();
+    if (!before) break;
+    const line = start(before.length);
+    const last = before.slice(line).trimStart();
+    if (directive.test(last) && (last.startsWith("//") || last.indexOf("*/") === last.length - 2)) {
+      at = line;
+      continue;
+    }
+    if (documentation || !before.endsWith("*/")) break;
+    const doc = before.lastIndexOf("/**");
+    if (doc < 0 || before.indexOf("*/", doc) !== before.length - 2) break;
+    const first = start(doc);
+    if (before.slice(first, doc).trim()) break;
+    documentation = true;
+    at = first;
+  }
+  return at;
+}
+
 export function annotate(original: string, patches: Patch[]) {
   const eol = original.includes("\r\n") ? "\r\n" : "\n";
   const comments: string[] = [];
@@ -166,13 +196,7 @@ export function annotate(original: string, patches: Patch[]) {
     const comment = ["/**", ...clauses.map((c) => " * " + c), " */"].map((s) => indent + s + eol).join("");
     assert.equal(text.split(needle).length, 2, "Target must occur exactly once");
     assert.ok(!text.includes(comment));
-    // A fresh block between an existing JSDoc and a JS function can hide
-    // its @param tags from tsc. Insert above the nearest documentation.
-    const target = text.indexOf(needle);
-    const before = text.slice(0, target).trimEnd();
-    const doc = before.lastIndexOf("/**");
-    const hasDoc = doc >= 0 && before.endsWith("*/") && before.indexOf("*/", doc) === before.length - 2;
-    const at = hasDoc ? before.lastIndexOf("\n", doc) + 1 : target;
+    const at = annotationStart(text, text.indexOf(needle));
     text = text.slice(0, at) + comment + text.slice(at);
     comments.push(comment);
   }
