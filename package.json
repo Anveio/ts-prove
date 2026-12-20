@@ -15,7 +15,8 @@
     "test": "bun test tests",
     "demo": "bun bench/production.ts",
     "compat": "bun bench/compat.ts",
-    "verify": "bun run typecheck && bun run test && bun run demo"
+    "self": "bun src/cli.ts check src/witness.ts --require-rattle --expect 1 --expect-claims 4",
+    "verify": "bun run typecheck && bun run test && bun run self && bun run demo"
   },
   "dependencies": {"ts-parser": "npm:typescript@5.9.3"},
   "devDependencies": {"@types/bun": "1.5.0", "typescript": "7.1.2"}

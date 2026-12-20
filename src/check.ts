@@ -1,85 +1,158 @@
-import {existsSync,mkdirSync,readdirSync,writeFileSync,mkdtempSync,rmSync} from "node:fs";
-import {join,resolve} from "node:path";
-import {tmpdir} from "node:os";
-import {spawnSync} from "node:child_process";
-import {indexWidth,requireThat,type Definition} from "./ir.ts";
-import {queries,type Query} from "./smt.ts";
-import {solve,checkAnTT,project,counterexample} from "./provers.ts";
-import {header,lower,program,type Native} from "./natural.ts";
-import {hash} from "./parse.ts";
+import { existsSync, mkdirSync, readdirSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
+import { indexWidth, requireThat, type Definition } from "./ir.ts";
+import { queries, type Query } from "./smt.ts";
+import { solve, checkAnTT, project, counterexample } from "./provers.ts";
+import { header, lower, program, type Native } from "./natural.ts";
+import { hash } from "./parse.ts";
 
-export type Outcome={
-  kind:Query["kind"],label:string,line:number,verdict:"sat"|"unsat",ms:number
+export type Outcome = {
+  kind: Query["kind"];
+  label: string;
+  line: number;
+  verdict: "sat" | "unsat";
+  ms: number;
 };
-export type Result={
-  file:string,line:number,name:string,sourceHash:string,constants:Definition["constants"],
-  claims:number,queries:Query[],checks:Outcome[],native?:Native,anttDeclarations?:number,elapsedMs:number
+export type Result = {
+  file: string;
+  line: number;
+  name: string;
+  params: Definition["params"];
+  sourceHash: string;
+  constants: Definition["constants"];
+  claims: number;
+  queries: Query[];
+  checks: Outcome[];
+  native?: Native;
+  anttDeclarations?: number;
+  elapsedMs: number;
 };
-export type CheckOptions={emitOnly?:boolean,requireRattle?:boolean};
+export type CheckOptions = { emitOnly?: boolean; requireRattle?: boolean };
 export class Refuted extends Error {
-  constructor(readonly definition:Definition,readonly query:Query,readonly model?:Record<string,string>){
-    const at=definition.file+":"+query.line+" "+definition.name;
-    const values=model?Object.entries(model).map(([name,value])=>name+"="+value).join(", "):"";
-    super(at+" "+(query.kind==="domain"?"Empty precondition domain":
-      "Refuted "+query.label+". "+(model?"Counterexample "+values:"Model unavailable")));
+  constructor(
+    readonly definition: Definition,
+    readonly query: Query,
+    readonly model?: Record<string, string>,
+  ) {
+    const at = definition.file + ":" + query.line + " " + definition.name;
+    const values = model
+      ? Object.entries(model)
+          .map(([name, value]) => name + "=" + value)
+          .join(", ")
+      : "";
+    super(
+      at +
+        " " +
+        (query.kind === "domain"
+          ? "Empty precondition domain"
+          : "Refuted " + query.label + ". " + (model ? "Counterexample " + values : "Model unavailable")),
+    );
   }
 }
-export function check(d:Definition,id=0,options:CheckOptions={}):Result{
-  const start=performance.now();
-  const qs=queries(d);
-  const checks:Outcome[]=[];
-  if(options.requireRattle&&!indexWidth(d))throw Error(d.name+" needs explicit u32 or index53 domains for Rattle");
-  if(!options.emitOnly){
-    for(const q of qs){
-      const t=performance.now();
-      const verdict=solve(q.smt);
-      checks.push({kind:q.kind,label:q.label,line:q.line,verdict,ms:Math.round(performance.now()-t)});
-      if(verdict!==q.expect){
+export function check(d: Definition, id = 0, options: CheckOptions = {}): Result {
+  const start = performance.now();
+  const qs = queries(d);
+  const checks: Outcome[] = [];
+  if (options.requireRattle && !indexWidth(d))
+    throw Error(d.name + " needs explicit u32 or index53 domains for Rattle");
+  if (!options.emitOnly) {
+    for (const q of qs) {
+      const t = performance.now();
+      const verdict = solve(q.smt);
+      checks.push({
+        kind: q.kind,
+        label: q.label,
+        line: q.line,
+        verdict,
+        ms: Math.round(performance.now() - t),
+      });
+      if (verdict !== q.expect) {
         let model;
-        if(verdict==="sat")try{model=counterexample(d,q);}catch{/* A failed model query never changes a refutation. */}
-        throw new Refuted(d,q,model);
+        if (verdict === "sat")
+          try {
+            model = counterexample(d, q);
+          } catch {
+            /* A failed model query never changes a refutation. */
+          }
+        throw new Refuted(d, q, model);
       }
     }
   }
-  const native=indexWidth(d)?lower(d,id):undefined;
-  const anttDeclarations=native&&!options.emitOnly?checkAnTT(header+native.proof):undefined;
-  return {file:d.file,line:d.line,name:d.name,sourceHash:d.sha256,constants:d.constants,
-    claims:d.ensures.length,queries:qs,checks,native,anttDeclarations,elapsedMs:Math.round(performance.now()-start)};
-}
-export const natives=(items:Result[])=>items.flatMap(r=>r.native?[r.native]:[]);
-export function verifyNative(items:Result[]){
-  requireThat(items.every(r=>r.native&&r.anttDeclarations),"Native verification requires checked translations for every function");
-  const tmp=mkdtempSync(join(tmpdir(),"ts-prove-native-"));
-  try{
-    const file=join(tmp,"main.rt");
-    writeFileSync(file,program(natives(items)));
-    const r=spawnSync("bash",[resolve(import.meta.dirname,"../scripts/native.sh"),file],{stdio:["ignore",2,2]});
-    if(r.error)throw r.error;
-    requireThat(r.status===0,"The native Rattle program was not verified");
-  }finally{rmSync(tmp,{recursive:true,force:true});}
-}
-export function report(results:Result[],nativeChecked=false){
+  const native = indexWidth(d) ? lower(d, id) : undefined;
+  const anttDeclarations = native && !options.emitOnly ? checkAnTT(header + native.proof) : undefined;
   return {
-    format:1,
-    nativeProgramChecked:nativeChecked,
-    functions:results.map(({native,queries,checks,...r},i)=>({
-      ...r,checks,obligations:queries.map((q,j)=>({file:"f"+i+"-"+j+".smt2",expected:q.expect,sha256:hash(q.smt)})),
-      ...(native?{translation:{name:"verified"+i,width:native.width,paths:native.paths}}:{}),
-      status:!checks.length?"generated":nativeChecked?"Z3 + AnTT + native Rattle":native?"Z3 + AnTT":"Z3"
-    }))
+    file: d.file,
+    line: d.line,
+    name: d.name,
+    params: d.params,
+    sourceHash: d.sha256,
+    constants: d.constants,
+    claims: d.ensures.length,
+    queries: qs,
+    checks,
+    native,
+    anttDeclarations,
+    elapsedMs: Math.round(performance.now() - start),
   };
 }
-export function writeBundle(dir:string,items:Result[],nativeChecked=false){
-  requireThat(!existsSync(dir)||!readdirSync(dir).length,"Choose an empty output folder to avoid mixing proof artifacts");
-  mkdirSync(dir,{recursive:true});
-  const put=(file:string,text:string)=>writeFileSync(join(dir,file),text,{flag:"wx"});
-  items.forEach((r,i)=>r.queries.forEach((q,j)=>put("f"+i+"-"+j+".smt2",q.smt)));
-  const native=natives(items);
-  if(native.length){
-    put("main.rt",program(native));
-    mkdirSync(join(dir,"src"));
-    put("antt-project.json",project);
-    put("src/Lib.antt",header+native.map(f=>f.proof).join("\n"));
+export const natives = (items: Result[]) => items.flatMap((r) => (r.native ? [r.native] : []));
+export function verifyNative(items: Result[]) {
+  requireThat(
+    items.every((r) => r.native && r.anttDeclarations),
+    "Native verification requires checked translations for every function",
+  );
+  const tmp = mkdtempSync(join(tmpdir(), "ts-prove-native-"));
+  try {
+    const file = join(tmp, "main.rt");
+    writeFileSync(file, program(natives(items)));
+    const r = spawnSync("bash", [resolve(import.meta.dirname, "../scripts/native.sh"), file], {
+      stdio: ["ignore", 2, 2],
+    });
+    if (r.error) throw r.error;
+    requireThat(r.status === 0, "The native Rattle program was not verified");
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
   }
-  put("manifest.json",JSON.stringify(report(items,nativeChecked),null,2)+"\n");
+}
+export function report(results: Result[], nativeChecked = false) {
+  return {
+    format: 1,
+    nativeProgramChecked: nativeChecked,
+    functions: results.map(({ native, queries, checks, ...r }, i) => ({
+      ...r,
+      checks,
+      obligations: queries.map((q, j) => ({
+        file: "f" + i + "-" + j + ".smt2",
+        expected: q.expect,
+        sha256: hash(q.smt),
+      })),
+      ...(native ? { translation: { name: "verified" + i, width: native.width, paths: native.paths } } : {}),
+      status: !checks.length
+        ? "generated"
+        : nativeChecked
+          ? "Z3 + AnTT + native Rattle"
+          : native
+            ? "Z3 + AnTT"
+            : "Z3",
+    })),
+  };
+}
+export function writeBundle(dir: string, items: Result[], nativeChecked = false) {
+  requireThat(
+    !existsSync(dir) || !readdirSync(dir).length,
+    "Choose an empty output folder to avoid mixing proof artifacts",
+  );
+  mkdirSync(dir, { recursive: true });
+  const put = (file: string, text: string) => writeFileSync(join(dir, file), text, { flag: "wx" });
+  items.forEach((r, i) => r.queries.forEach((q, j) => put("f" + i + "-" + j + ".smt2", q.smt)));
+  const native = natives(items);
+  if (native.length) {
+    put("main.rt", program(native));
+    mkdirSync(join(dir, "src"));
+    put("antt-project.json", project);
+    put("src/Lib.antt", header + native.map((f) => f.proof).join("\n"));
+  }
+  put("manifest.json", JSON.stringify(report(items, nativeChecked), null, 2) + "\n");
 }

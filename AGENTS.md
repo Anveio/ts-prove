@@ -8,7 +8,7 @@
 
 ## Accepted subset
 
-- Numeric and boolean arguments, plus `unknown` under a `typeof x === "number" && ...` guard. Parameters must have explicit types or numeric JS `@param` tags.
+- Numeric and boolean arguments, plus `unknown` under a `typeof x === "number" && ...` guard. Parameters must have explicit types or numeric JS `@param` tags. Pass `--legacy-bool` only when `bool` is the historical TypeScript primitive.
 - Arithmetic `+ - * /`, strict equality, ordering, boolean negation, short-circuit boolean operations, conditionals, initialized immutable locals and early returns. A throw on a path allowed by the preconditions fails verification.
 - `Math.min/max` with two operands, `Math.trunc/floor/ceil/abs`, `Number.isFinite/isNaN/isInteger/isSafeInteger` and `Object.is` on numbers. Normal, unmodified built-ins and initialized modules are assumed.
 - Direct named imports of numeric constants require explicit `--include path/to/constants.ts`. Only relative paths resolving to a supplied source are read. No app code is executed during proof checks.

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 466" role="img" aria-labelledby="title desc">
+<title id="title">Source tokens for five production functions</title>
+<desc id="desc">Inserted contracts total 346 tokens. Generated Rattle functions total 535. This measures source size only.</desc>
+<rect width="920" height="466" rx="16" fill="#101c2b"/>
+<g font-family="system-ui, sans-serif" fill="#f4f7fe">
+<text x="36" y="45" font-size="25" font-weight="650">How much code changes for a proof?</text>
+<text x="36" y="74" font-size="15" fill="#b8c9db">5 production functions · 20 postconditions · o200k_base source tokens</text>
+<rect x="36" y="99" width="14" height="14" rx="2" fill="#57d5b2"/>
+<text x="59" y="111" font-size="15">Added contract comments</text>
+<rect x="336" y="99" width="14" height="14" rx="2" fill="#8fb5ff"/>
+<text x="359" y="111" font-size="15">Generated Rattle functions</text>
+<text x="36" y="162" font-size="16" font-weight="550">TypeScript (2014)</text>
+<rect x="202" y="139" width="448.5" height="15" rx="3" fill="#57d5b2"/>
+<text x="661.5" y="152" font-size="14">130</text>
+<rect x="202" y="161" width="600.3" height="15" rx="3" fill="#8fb5ff"/>
+<text x="813.3" y="174" font-size="14">174</text>
+<text x="36" y="223" font-size="16" font-weight="550">VS Code</text>
+<rect x="202" y="200" width="303.6" height="15" rx="3" fill="#57d5b2"/>
+<text x="516.6" y="213" font-size="14">88</text>
+<rect x="202" y="222" width="514.1" height="15" rx="3" fill="#8fb5ff"/>
+<text x="727.1" y="235" font-size="14">149</text>
+<text x="36" y="284" font-size="16" font-weight="550">Three.js</text>
+<rect x="202" y="261" width="303.6" height="15" rx="3" fill="#57d5b2"/>
+<text x="516.6" y="274" font-size="14">88</text>
+<rect x="202" y="283" width="514.1" height="15" rx="3" fill="#8fb5ff"/>
+<text x="727.1" y="296" font-size="14">149</text>
+<text x="36" y="345" font-size="16" font-weight="550">date-fns</text>
+<rect x="202" y="322" width="138.0" height="15" rx="3" fill="#57d5b2"/>
+<text x="351.0" y="335" font-size="14">40</text>
+<rect x="202" y="344" width="217.4" height="15" rx="3" fill="#8fb5ff"/>
+<text x="430.4" y="357" font-size="14">63</text>
+<path d="M36 390H884" stroke="#41536a"/>
+<text x="36" y="420" font-size="18" font-weight="600">Total     346 comment tokens     /     535 Rattle tokens</text>
+<text x="36" y="446" font-size="14" fill="#b8c9db">Excludes existing TypeScript, drivers, proof files, prompts, retries and tool output.</text>
+</g></svg>

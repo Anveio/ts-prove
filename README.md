@@ -1,5 +1,7 @@
 # ts-prove
 
+[![Contract checks](https://github.com/Anveio/ts-prove/actions/workflows/checks.yml/badge.svg)](https://github.com/Anveio/ts-prove/actions/workflows/checks.yml) [![Native Rattle](https://github.com/Anveio/ts-prove/actions/workflows/verdict.yml/badge.svg)](https://github.com/Anveio/ts-prove/actions/workflows/verdict.yml)
+
 Add a guarantee to an existing TypeScript function. Keep the implementation, the app's compiler and its build. Run this separate Bun tool in CI to check the guarantee or get a counterexample.
 
 ```ts
@@ -34,6 +36,7 @@ For unsigned contracts, install Git, rustup and a native Rust build toolchain. B
 bun run setup:antt
 bun run check examples/legacy.ts --require-rattle --expect 1 --expect-claims 2 --out .proofs
 bun run demo
+bun run self  # checks the verifier’s own arithmetic helper
 ```
 
 Point the checker at a file in another checkout with `bun run check ../app/src/range.ts`. No package, runtime wrapper, tsconfig change or compiler plugin goes in the app. Use `Z3` and `ANTT` for absolute paths to existing checker binaries.
@@ -49,7 +52,11 @@ The parser and translation are trusted. Rattle checks its generated program. Gen
 
 ## Older TypeScript
 
-[170 compiler versions](bench/versions.json) from 0.8.0 to 7.1.2 compile the annotated and original [frame-count example](examples/legacy.ts) to identical JavaScript per version with comments stripped. Each output passes four behavior checks. See [raw results](bench/compat.csv). The checker uses its own parser and is type-checked with TypeScript 7.1.2. An old app needs no upgrade.
+[170 compiler versions](bench/versions.json) from 0.8.0 to 7.1.2 compile the annotated and original [frame-count example](examples/legacy.ts) to identical JavaScript per version with comments stripped. Each output passes four behavior checks. See [raw results](bench/compat.csv). The checker uses its own TypeScript 5.9.3 parser and is type-checked with TypeScript 7.1.2. An old app needs no upgrade.
+
+- A real [2014 TypeScript compiler file](https://github.com/microsoft/TypeScript/blob/85ead1e043a7c9102af81510166d865bcbc46de0/src/services/core/mathPrototype.ts) produced identical JavaScript on all 166 tested compilers that accepted the original. The four releases starting with 6.0.2 reject its old `module` syntax with TS1540 in both forms.
+- For TS 0.8 projects, try `bun run check examples/ts08/invert.ts --legacy-bool`. [All five early versions](bench/legacy-bool.csv) from 0.8.0 to 0.9.0 accepted this historical primitive.
+- These tests cover specific fixtures. Unsupported syntax elsewhere in an input file may still stop the standalone parser. See [the compatibility protocol](bench/README.md#historical-compilers).
 
 Reproduce with `bun run compat` using Node and npm. The full matrix downloads historical compilers into isolated directories and can occupy about 6 GB. Compilation with comments preserved can change emitted comments and source maps.
 
@@ -64,10 +71,14 @@ Reproduce with `bun run compat` using Node and npm. The full matrix downloads hi
 | date-fns | Hours convert to exact whole minutes through 71,582,788 hours without exceeding uint32. |
 | Ky | A guard rejects NaN, negatives and non-numbers, and accepts positive infinity. |
 
-`bun run demo` also refutes five tempting claims. For example, with value 0 and reversed bounds 2 and 1, VS Code returns 1 and Three.js returns 2. The failed contracts show why the ordering assumption matters. They do not establish upstream bugs.
+`bun run demo` also refutes five tempting claims and replays each counterexample on the pinned declaration. For example, with value 0 and reversed bounds 2 and 1, VS Code returns 1 and Three.js returns 2. The failed contracts show why the ordering assumption matters. They do not establish upstream bugs.
+
+For the five production functions with integer proofs, adding comments took **346 source tokens**. The generated Rattle functions contain **535**. [Benchmark details](bench/README.md) show the scope and timings. Actual agent time and token savings remain unmeasured.
+
+![Source tokens for five unsigned translations](bench/source-tokens.svg)
 
 ## Incremental TypeScript to Rattle migration
 
-Start with one pure numeric function. Add `@requires` for caller obligations and `@ensures` for the result. Keep the existing app tests and type checks. See [the agent guide](AGENTS.md) for the accepted subset and proof workflow.
+Start with one pure numeric function. Add `@requires` for caller obligations and `@ensures` for the result. Keep the existing app tests and type checks. Follow the [migration walkthrough](docs/migrate-typescript-to-rattle.md) or point an agent at [AGENTS.md](AGENTS.md).
 
 MIT. Independent experimental project.

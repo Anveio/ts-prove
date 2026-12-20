@@ -61,6 +61,21 @@ pub fn verified5(x0: u32) -> u32
 }
 
 #[total]
+pub fn verified6(x0: u64, x1: u64, x2: u64) -> u64
+    requires { x0 ≤ 9007199254740991 }
+    requires { x1 ≤ 9007199254740991 }
+    requires { x2 ≤ 9007199254740991 }
+    requires { x2 ≤ 1 }
+    ensures { x0 ≤ result }
+    ensures { x1 ≤ result }
+    ensures { x1 < x0 → result ≡ x0 }
+    ensures { 0 < x2 → x1 < 9007199254740991 → x1 < result }
+    ensures { result ≤ 9007199254740991 }
+{
+    if 9007199254740991 <= x1 { x1 } else { if x0 < (x1 + x2) { (x1 + x2) } else { x0 } }
+}
+
+#[total]
 fn main() -> u8
     ensures { result ≡ 0 }
 {
@@ -70,5 +85,6 @@ fn main() -> u8
     let answer3 = verified3(0, 0, 0);
     let answer4 = verified4(0, 0, 0);
     let answer5 = verified5(0);
-    if answer0 <= 4294967295 { if answer1 <= 4294967295 { if answer2 <= 4294967295 { if answer3 <= 4294967295 { if answer4 <= 4294967295 { if answer5 <= 4294967295 { 0 } else { 1 } } else { 1 } } else { 1 } } else { 1 } } else { 1 } } else { 1 }
+    let answer6 = verified6(0, 0, 0);
+    if answer0 <= 4294967295 { if answer1 <= 4294967295 { if answer2 <= 4294967295 { if answer3 <= 4294967295 { if answer4 <= 4294967295 { if answer5 <= 4294967295 { if answer6 <= 9007199254740991 { 0 } else { 1 } } else { 1 } } else { 1 } } else { 1 } } else { 1 } } else { 1 } } else { 1 }
 }
