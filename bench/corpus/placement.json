@@ -1,50 +1,50 @@
 {
   "totals": {
-    "files": 2218,
-    "markers": 4657,
+    "files": 3075,
+    "markers": 7504,
     "clashes": 0
   },
   "results": [
     {
       "id": "vscode",
-      "files": 1588,
-      "markers": 3599,
+      "files": 2096,
+      "markers": 5621,
       "clashes": 0
     },
     {
       "id": "typescript",
-      "files": 20,
-      "markers": 74,
+      "files": 24,
+      "markers": 99,
       "clashes": 0
     },
     {
       "id": "next",
-      "files": 149,
-      "markers": 270,
+      "files": 260,
+      "markers": 509,
       "clashes": 0
     },
     {
       "id": "angular",
-      "files": 40,
-      "markers": 56,
+      "files": 58,
+      "markers": 92,
       "clashes": 0
     },
     {
       "id": "vue",
-      "files": 6,
-      "markers": 9,
+      "files": 9,
+      "markers": 12,
       "clashes": 0
     },
     {
       "id": "hono",
-      "files": 17,
-      "markers": 20,
+      "files": 27,
+      "markers": 38,
       "clashes": 0
     },
     {
       "id": "zod",
-      "files": 7,
-      "markers": 27,
+      "files": 9,
+      "markers": 40,
       "clashes": 0
     },
     {
@@ -55,32 +55,32 @@
     },
     {
       "id": "ky",
-      "files": 6,
-      "markers": 9,
+      "files": 7,
+      "markers": 11,
       "clashes": 0
     },
     {
       "id": "three",
-      "files": 76,
-      "markers": 116,
+      "files": 174,
+      "markers": 409,
       "clashes": 0
     },
     {
       "id": "pixi",
-      "files": 40,
-      "markers": 59,
+      "files": 61,
+      "markers": 97,
       "clashes": 0
     },
     {
       "id": "query",
-      "files": 2,
-      "markers": 3,
+      "files": 5,
+      "markers": 8,
       "clashes": 0
     },
     {
       "id": "immer",
-      "files": 4,
-      "markers": 8,
+      "files": 5,
+      "markers": 9,
       "clashes": 0
     },
     {
@@ -97,44 +97,44 @@
     },
     {
       "id": "pattern",
-      "files": 1,
-      "markers": 8,
+      "files": 2,
+      "markers": 12,
       "clashes": 0
     },
     {
       "id": "toolkit",
-      "files": 71,
-      "markers": 74,
+      "files": 74,
+      "markers": 78,
       "clashes": 0
     },
     {
       "id": "remotion",
-      "files": 44,
-      "markers": 101,
+      "files": 59,
+      "markers": 128,
       "clashes": 0
     },
     {
       "id": "rxjs",
-      "files": 5,
-      "markers": 7,
+      "files": 19,
+      "markers": 22,
       "clashes": 0
     },
     {
       "id": "vite",
-      "files": 23,
-      "markers": 37,
+      "files": 39,
+      "markers": 77,
       "clashes": 0
     },
     {
       "id": "nest",
-      "files": 23,
-      "markers": 41,
+      "files": 32,
+      "markers": 56,
       "clashes": 0
     },
     {
       "id": "trpc",
-      "files": 8,
-      "markers": 13,
+      "files": 13,
+      "markers": 30,
       "clashes": 0
     },
     {
@@ -146,61 +146,61 @@
     {
       "id": "pqueue",
       "files": 1,
-      "markers": 2,
+      "markers": 4,
       "clashes": 0
     },
     {
       "id": "math",
-      "files": 5,
-      "markers": 5,
+      "files": 6,
+      "markers": 6,
       "clashes": 0
     },
     {
       "id": "radashi",
-      "files": 23,
-      "markers": 23,
+      "files": 27,
+      "markers": 28,
       "clashes": 0
     },
     {
       "id": "floating",
-      "files": 2,
-      "markers": 3,
+      "files": 3,
+      "markers": 5,
       "clashes": 0
     },
     {
       "id": "reactspring",
-      "files": 6,
-      "markers": 9,
-      "clashes": 0
-    },
-    {
-      "id": "reselect",
-      "files": 2,
-      "markers": 2,
-      "clashes": 0
-    },
-    {
-      "id": "lit",
       "files": 7,
       "markers": 11,
       "clashes": 0
     },
     {
+      "id": "reselect",
+      "files": 4,
+      "markers": 5,
+      "clashes": 0
+    },
+    {
+      "id": "lit",
+      "files": 9,
+      "markers": 19,
+      "clashes": 0
+    },
+    {
       "id": "effector",
-      "files": 5,
-      "markers": 8,
+      "files": 7,
+      "markers": 13,
       "clashes": 0
     },
     {
       "id": "tslib",
-      "files": 0,
-      "markers": 0,
+      "files": 1,
+      "markers": 1,
       "clashes": 0
     },
     {
       "id": "ts2014",
       "files": 4,
-      "markers": 7,
+      "markers": 8,
       "clashes": 0
     }
   ]

@@ -18,6 +18,7 @@
     "compat": "bun bench/compat.ts",
     "corpus:fetch": "bun bench/corpus/fetch.ts",
     "corpus:scan": "bun bench/corpus/measure.ts --baseline && bun bench/corpus/measure.ts",
+    "corpus:syntax": "bun bench/corpus/conformance.ts",
     "corpus:audit": "bun bench/corpus/placement.ts && bun bench/corpus/differential.ts",
     "corpus:prove": "bun bench/corpus/prove.ts",
     "corpus:emit": "bun bench/corpus/emit.ts",

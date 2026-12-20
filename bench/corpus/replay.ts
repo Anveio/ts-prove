@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
 import ts from "ts-parser";
 import { hash } from "../../src/parse.ts";
+import { allocations } from "../../src/aggregate.ts";
 import type { Definition } from "../../src/ir.ts";
 import { cases, type Case } from "./cases.ts";
 import { metadata, declarations, describe } from "./selected.ts";
@@ -36,7 +37,54 @@ export function replay(c: Case, source: string, d: Definition, model: Record<str
     assert.ok(Object.hasOwn(model, p.name));
     return concrete(model[p.name], objects);
   });
-  const result = concrete(model.result, objects);
+  // Materialize every projected value needed by this reviewed counterexample.
+  for (const [i, p] of d.params.entries()) {
+    const base = args[i];
+    for (const [name, value] of Object.entries(model)) {
+      if (name.startsWith(p.name + ".")) {
+        const key = name.slice(p.name.length + 1);
+        if (Array.isArray(base) && key === "length") {
+          const n = Number(value);
+          assert.ok(Number.isInteger(n) && n >= 0 && n <= 32);
+          base.length = n;
+        } else
+          Object.defineProperty(base, key, {
+            value: concrete(value, objects),
+            enumerable: true,
+            configurable: true,
+          });
+      } else if (name.startsWith(p.name + "[")) {
+        assert.ok(Array.isArray(base));
+        const pos = Number(name.slice(p.name.length + 1, -1));
+        assert.ok(Number.isInteger(pos) && pos >= 0 && pos < 32);
+        base[pos] = concrete(value, objects);
+      }
+    }
+    if (Array.isArray(base))
+      for (let j = 0; j < base.length; j++) assert.ok(Object.hasOwn(base, j), "Incomplete witness array");
+  }
+  const receiver = d.params.at(-1)?.name === "this" ? args.pop() : undefined;
+  const fresh = allocations(d.body);
+  function compare(actual: unknown, path: string) {
+    const token = model[path];
+    assert.ok(token !== undefined, "Missing model result " + path);
+    const m = token.match(/^<(object|array) -(\d+)>$/);
+    const obj = m && fresh.get(Number(m[2]));
+    if (!obj || objects.has(token)) {
+      assert.ok(Object.is(actual, concrete(token, objects)), describe(c) + " runtime disagrees at " + path);
+      return;
+    }
+    assert.ok(actual !== null && typeof actual === "object");
+    assert.equal(Array.isArray(actual), obj.op === "newArray");
+    assert.ok(![...objects.values()].includes(actual), "Expected a new reference");
+    objects.set(token, actual);
+    assert.deepEqual(Object.keys(actual), obj.keys!);
+    for (const key of obj.keys!) {
+      const field = Object.getOwnPropertyDescriptor(actual, key);
+      assert.ok(field && "value" in field);
+      compare(field.value, path + (obj.op === "newArray" ? "[" + key + "]" : "." + key));
+    }
+  }
   // A separate predicate closure repeats the function's parameter list so
   // that entry defaults (e.g. end = 0) have their actual initialized values.
   const predicate = c.control[1];
@@ -47,21 +95,21 @@ export function replay(c: Case, source: string, d: Definition, model: Record<str
     code +
     "\n;observed=" +
     target +
-    "(...args);\n" +
-    "checks=((" +
+    ".call(receiver,...args);\n" +
+    "checks=(function(" +
     params +
-    ")=>{const result=observed;return [" +
+    "){const result=observed;return [" +
     expressions.map((x) => "(" + x + ")").join(",") +
-    "]})(...args);";
+    "]}).call(receiver,...args);";
   const js = ts.transpileModule(harness, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ES2022,
     },
   }).outputText;
-  const context = { args, exports: {}, observed: undefined as unknown, checks: [] as boolean[] };
+  const context = { args, receiver, exports: {}, observed: undefined as unknown, checks: [] as boolean[] };
   runInNewContext(js, context, { timeout: 2000, contextCodeGeneration: { strings: false, wasm: false } });
-  assert.ok(Object.is(context.observed, result), describe(c) + " runtime disagrees with model");
+  compare(context.observed, "result");
   assert.deepEqual(
     [...context.checks],
     [...c.ensures.map(() => true), false],

@@ -10,6 +10,10 @@ export type Case = {
   control: [condition: string, falseClaim: string];
   helpers?: string[];
   native?: boolean;
+  assumptions?: string[];
+  unroll?: number;
+  key?: string;
+  arrow?: string;
 };
 function example(
   project: string,
@@ -19,7 +23,7 @@ function example(
   requires: string,
   ensures: string[],
   control: Case["control"],
-  extra: Pick<Case, "helpers" | "native"> = {},
+  extra: Pick<Case, "helpers" | "native" | "key" | "assumptions" | "unroll" | "arrow"> = {},
 ): Case {
   return { project, path, line, name, requires, ensures, control, ...extra };
 }
@@ -30,6 +34,28 @@ const next = "packages/next/src/",
 const ky = "source/utils/is.ts",
   three = "src/math/MathUtils.js",
   pow2 = "src/maths/misc/pow2.ts";
+function extrema(which: "min" | "max") {
+  const op = which === "min" ? "<=" : ">=";
+  const n = 5;
+  const all = Array.from({ length: n }, (_, i) => "nums.length<=" + i + "||result" + op + "nums[" + i + "]");
+  const member = Array.from(
+    { length: n },
+    (_, i) => "(nums.length>" + i + "&&result===nums[" + i + "])",
+  ).join("||");
+  return example(
+    "toolkit",
+    "src/bigint/" + which + ".ts",
+    which === "min" ? 15 : 18,
+    which,
+    "nums.length>0&&nums.length<=" + n,
+    [...all, member],
+    [
+      "nums.length===2&&nums[0]===1n&&nums[1]===3n",
+      which === "min" ? "result===nums[1]" : "result===nums[0]",
+    ],
+    { assumptions: ["dense(nums)"], unroll: n - 1 },
+  );
+}
 export const cases: Case[] = [
   example(
     "vscode",
@@ -532,5 +558,277 @@ export const cases: Case[] = [
     "Number.isFinite(min)&&Number.isFinite(max)",
     ["min!==max||result===1", "min===max||value!==min||result===0"],
     ["min===3&&max===3&&value===3", "result===0"],
+  ),
+  extrema("min"),
+  extrema("max"),
+  example(
+    "toolkit",
+    "src/bigint/sum.ts",
+    15,
+    "sum",
+    "nums.length<=8",
+    [
+      "nums.length!==0||result===0n",
+      "nums.length!==2||result===nums[1]+nums[0]",
+      "!(" +
+        Array.from({ length: 8 }, (_, i) => "(nums.length<=" + i + "||nums[" + i + "]>=0n)").join("&&") +
+        ")||result>=0n",
+    ],
+    ["nums.length===2&&nums[0]===9007199254740992n&&nums[1]===1n", "result<=9007199254740992n"],
+    { key: "sumBigInt", assumptions: ["dense(nums)"] },
+  ),
+  example(
+    "toolkit",
+    "src/math/sum.ts",
+    14,
+    "sum",
+    "nums.length<=3",
+    [
+      "nums.length!==0||Object.is(result,0)",
+      "nums.length!==1||Number.isNaN(nums[0])||result===nums[0]",
+      "nums.length!==2||Object.is(result,0+nums[0]+nums[1])",
+    ],
+    ["nums.length===3&&nums[0]===1e16&&nums[1]===1&&nums[2]===-1e16", "result===1"],
+    { key: "sumNumber", assumptions: ["dense(nums)"], unroll: 3 },
+  ),
+  example(
+    "toolkit",
+    "src/array/head.ts",
+    50,
+    "head",
+    "arr.length>0",
+    ["Object.is(result,arr[0])", "!Number.isNaN(arr[0])||Number.isNaN(result)"],
+    ["arr.length===1&&Number.isNaN(arr[0])", "result===arr[0]"],
+    { assumptions: ["dense(arr)"] },
+  ),
+  example(
+    "vscode",
+    "src/vs/platform/agentHost/node/copilot/copilotAgentSession.ts",
+    392,
+    "isCopilotSdkAuthRejection",
+    "",
+    [
+      "!result||error.statusCode===401",
+      "!result||(error.errorType==='authentication'||error.errorType==='authorization')",
+      "error.statusCode!==undefined||!result",
+    ],
+    ["error.errorType==='other'&&error.statusCode===401", "result"],
+    { assumptions: ["plainData(error)"] },
+  ),
+  example(
+    "vite",
+    "packages/vite/src/node/optimizer/index.ts",
+    1224,
+    "isSingleDefaultExport",
+    "",
+    ["!result||exports.length===1", "!result||exports[0]==='default'", "exports.length!==0||!result"],
+    ["exports.length===1&&exports[0]==='named'", "result"],
+    { assumptions: ["dense(exports)"] },
+  ),
+  example(
+    "radashi",
+    "src/array/isArrayEqual.ts",
+    17,
+    "isArrayEqual",
+    "array1.length<=4&&array2.length<=4",
+    [
+      "!result||array1.length===array2.length",
+      "array1!==array2||result",
+      ...Array.from(
+        { length: 4 },
+        (_, i) => "!result||array1.length<=" + i + "||Object.is(array1[" + i + "],array2[" + i + "])",
+      ),
+    ],
+    ["array1.length===1&&array2.length===1&&Object.is(array1[0],0)&&Object.is(array2[0],-0)", "result"],
+    { assumptions: ["dense(array1)", "dense(array2)"], unroll: 4 },
+  ),
+  example(
+    "remotion",
+    "packages/core/src/interpolate.ts",
+    1175,
+    "checkInfiniteRange",
+    "",
+    ["result===undefined"],
+    ["arr.length===1&&arr[0]===42&&name==='axis'", "result!==undefined"],
+    {
+      assumptions: [
+        "dense(arr)",
+        "arr.length>0&&arr.length<=4",
+        ...Array.from({ length: 4 }, (_, i) => "arr.length<=" + i + "||Number.isFinite(arr[" + i + "])"),
+      ],
+      unroll: 4,
+    },
+  ),
+  example(
+    "pqueue",
+    "source/index.ts",
+    45,
+    "validateTimeout",
+    "timeout===undefined||(timeout>0&&timeout<=2147483647)",
+    ["result===undefined"],
+    ["timeout===2147483647", "result!==undefined"],
+    { helpers: ["maximumTimerDelay"] },
+  ),
+  example(
+    "pqueue",
+    "source/index.ts",
+    53,
+    "validateLimit",
+    "value===Infinity||(typeof value==='number'&&Number.isInteger(value)&&value>0)",
+    ["result===undefined"],
+    ["name==='limit'&&value===Infinity", "result!==undefined"],
+  ),
+  example(
+    "zustand",
+    "src/react.ts",
+    16,
+    "identity",
+    "",
+    ["Object.is(result,arg)", "typeof result===typeof arg"],
+    ["Number.isNaN(arg)", "result===arg"],
+  ),
+  example(
+    "math",
+    "src/identity.js",
+    1,
+    "identity",
+    "",
+    ["Object.is(result,x)", "typeof result===typeof x"],
+    ["Object.is(x,-0)", "!Object.is(result,-0)"],
+  ),
+  example(
+    "lit",
+    "packages/lit-html/src/directives/live.ts",
+    38,
+    "render",
+    "",
+    ["Object.is(result,value)", "!Array.isArray(value)||Array.isArray(result)"],
+    ["Number.isNaN(value)", "result===value"],
+  ),
+  example(
+    "effector",
+    "src/effector/kernel.ts",
+    163,
+    "getPriority",
+    "t==='child'||t==='pure'||t==='read'||t==='barrier'||t==='sampler'||t==='effect'",
+    [
+      "result>=0&&result<=5",
+      "t!=='effect'||result===5",
+      "t!=='child'||result===0",
+      "t!=='sampler'||result===4",
+    ],
+    ["t==='child'", "result>0"],
+  ),
+  example(
+    "reselect",
+    "src/lruMemoize.ts",
+    24,
+    "referenceEqualityCheck",
+    "",
+    ["!result||typeof a===typeof b", "!Number.isNaN(a)||!result", "a!==0||b!==0||result"],
+    ["Object.is(a,0)&&Object.is(b,-0)", "result===Object.is(a,b)"],
+  ),
+  example(
+    "tslib",
+    "tslib.es6.mjs",
+    67,
+    "accept",
+    "f===undefined||typeof f==='function'",
+    ["Object.is(result,f)", "result===undefined||typeof result==='function'"],
+    ["f===undefined", "typeof result==='function'"],
+  ),
+  example(
+    "redux",
+    "src/compose.ts",
+    49,
+    "emptyComposition",
+    "",
+    ["Object.is(result,arg)", "typeof result===typeof arg"],
+    ["Number.isNaN(arg)", "result===arg"],
+    { arrow: "<T>(arg: T) => arg" },
+  ),
+  example(
+    "pixi",
+    "src/maths/shapes/Rectangle.ts",
+    174,
+    "right",
+    "Number.isFinite(this.x)&&Number.isFinite(this.width)&&this.width>0",
+    ["this.x<=result", "!Number.isNaN(result)"],
+    ["this.x===9007199254740992&&this.width===1&&this.y===0&&this.height===1", "this.x<result"],
+    { assumptions: ["plainData(this)", "this.type==='rectangle'"] },
+  ),
+  example(
+    "pixi",
+    "src/maths/shapes/Rectangle.ts",
+    385,
+    "contains",
+    "",
+    [
+      "!result||this.width>0&&this.height>0",
+      "!result||x>=this.x&&y>=this.y",
+      "x!==this.x+this.width||!result",
+      "y!==this.y+this.height||!result",
+    ],
+    ["this.x===1&&this.y===2&&this.width===3&&this.height===4&&x===4&&y===3", "result"],
+    { assumptions: ["plainData(this)", "this.type==='rectangle'"] },
+  ),
+  example(
+    "vscode",
+    "src/vs/editor/common/core/range.ts",
+    370,
+    "isSingleLine",
+    "",
+    [
+      "this.startLineNumber!==this.endLineNumber||result",
+      "!result||this.startLineNumber===this.endLineNumber",
+    ],
+    [
+      "this.startLineNumber===2&&this.endLineNumber===2&&this.startColumn===1&&this.endColumn===5",
+      "!result||this.startColumn===this.endColumn",
+    ],
+    { assumptions: ["plainData(this)"] },
+  ),
+  example(
+    "floating",
+    "packages/utils/src/index.ts",
+    45,
+    "createCoords",
+    "",
+    ["Object.is(result.x,result.y)", "Object.is(result.x,v)", "!Array.isArray(result)"],
+    ["Number.isNaN(v)", "result.x===result.y"],
+  ),
+  example(
+    "vscode",
+    "src/vs/base/browser/ui/splitview/splitview.ts",
+    411,
+    "Split",
+    "",
+    ["result.type==='split'", "Object.is(result.index,index)"],
+    ["index===-1", "result.index>=0"],
+  ),
+  example(
+    "remotion",
+    "packages/core/src/interpolate.ts",
+    109,
+    "transformOriginKeywordOptions",
+    "",
+    [
+      "Array.isArray(result)",
+      "result.length===1||result.length===2",
+      "keyword!=='top'||(result[0].axis==='y'&&result[0].value.value===0)",
+      "keyword!=='right'||(result[0].axis==='x'&&result[0].value.value===100)",
+      "result[0].value.unit==='%'",
+      "keyword!=='center'||result.length===2",
+    ],
+    ["keyword==='center'", "result.length===1"],
+  ),
+  example(
+    "next",
+    "packages/next/src/server/normalizers/wrap-normalizer-fn.ts",
+    3,
+    "wrapNormalizerFn",
+    "typeof fn==='function'",
+    ["result!==fn", "typeof result.normalize==='function'", "Object.is(result.normalize,fn)"],
+    ["typeof fn==='function'", "result===fn"],
   ),
 ];

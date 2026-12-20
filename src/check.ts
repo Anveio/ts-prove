@@ -20,6 +20,8 @@ export type Result = {
   line: number;
   name: string;
   params: Definition["params"];
+  fields?: Definition["fields"];
+  preconditions: string[];
   sourceHash: string;
   constants: Definition["constants"];
   claims: number;
@@ -87,6 +89,8 @@ export function check(d: Definition, id = 0, options: CheckOptions = {}): Result
     line: d.line,
     name: d.name,
     params: d.params,
+    fields: d.fields?.length ? d.fields : undefined,
+    preconditions: d.requires.map((x) => x.label),
     sourceHash: d.sha256,
     constants: d.constants,
     claims: d.ensures.length,

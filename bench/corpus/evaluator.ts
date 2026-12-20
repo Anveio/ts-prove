@@ -113,6 +113,7 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
       return read(literal(sf, x.text));
     }
     if (ts.isConditionalExpression(x)) return read(x.condition) ? read(x.whenTrue) : read(x.whenFalse);
+    if (ts.isVoidExpression(x)) return void read(x.expression);
     if (ts.isTypeOfExpression(x)) return typeof read(x.expression);
     if (ts.isPrefixUnaryExpression(x)) {
       const a = read(x.operand);
@@ -127,9 +128,36 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
           return ~a;
       }
     }
+    if (ts.isObjectLiteralExpression(x)) {
+      const out: Record<string, any> = Object.create(null);
+      for (const m of x.properties) {
+        if (ts.isSpreadAssignment(m)) {
+          Object.assign(out, read(m.expression));
+          continue;
+        }
+        assert.ok(ts.isShorthandPropertyAssignment(m) || ts.isPropertyAssignment(m));
+        assert.ok(ts.isStringLiteral(m.name) || ts.isIdentifier(m.name));
+        out[m.name.text] = ts.isShorthandPropertyAssignment(m) ? read(m.name) : read(m.initializer);
+      }
+      return out;
+    }
+    if (ts.isArrayLiteralExpression(x)) {
+      const items: any[] = [];
+      for (const element of x.elements) {
+        if (ts.isSpreadElement(element)) items.push(...read(element.expression));
+        else items.push(read(element));
+      }
+      return items;
+    }
+    if (ts.isElementAccessExpression(x)) return read(x.expression)[read(x.argumentExpression)];
     if (ts.isPropertyAccessExpression(x)) {
       if (x.name.text === "length")
         return x.questionDotToken ? read(x.expression)?.length : read(x.expression).length;
+      if (!["Number", "Math"].includes(x.expression.getText(sf))) {
+        const obj = read(x.expression);
+        assert.ok(Object.hasOwn(obj, x.name.text));
+        return obj[x.name.text];
+      }
       const target = x.expression.getText(sf) === "Number" ? Number : Math;
       assert.ok(["Number", "Math"].includes(x.expression.getText(sf)));
       const value = Object.getOwnPropertyDescriptor(target, x.name.text)?.value;
@@ -176,7 +204,20 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
     throw Error("Unhandled expression in JS oracle " + ts.SyntaxKind[x.kind]);
   }
   function declare(list: ts.VariableDeclarationList) {
-    for (const d of list.declarations) env.set(d.name.getText(sf), read(d.initializer!));
+    for (const d of list.declarations) {
+      const v = read(d.initializer!);
+      if (ts.isIdentifier(d.name)) env.set(d.name.text, v);
+      else
+        for (const [i, entry] of d.name.elements.entries()) {
+          if (ts.isOmittedExpression(entry)) continue;
+          const key = ts.isArrayBindingPattern(d.name) ? i : (entry.propertyName ?? entry.name).getText(sf);
+          const value = v[key];
+          env.set(
+            entry.name.getText(sf),
+            value === undefined && entry.initializer ? read(entry.initializer) : value,
+          );
+        }
+    }
   }
   function update(x: ts.Expression): void {
     if (ts.isParenthesizedExpression(x)) return update(x.expression);
@@ -241,6 +282,20 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
           }
       return;
     }
+    if (ts.isForOfStatement(s)) {
+      const values = read(s.expression);
+      assert.ok(Array.isArray(values) && ts.isVariableDeclarationList(s.initializer));
+      const key = s.initializer.declarations[0].name.getText(sf);
+      let i = 0;
+      for (const v of values) {
+        if (i++ === limit) throw exceeded;
+        env.set(key, v);
+        const r = run(s.statement);
+        if (r?.type === "return") return r;
+        if (r?.type === "break") break;
+      }
+      return;
+    }
     if (ts.isForStatement(s) || ts.isWhileStatement(s) || ts.isDoStatement(s)) {
       if (ts.isForStatement(s) && s.initializer) {
         if (ts.isVariableDeclarationList(s.initializer)) declare(s.initializer);
@@ -264,7 +319,8 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
   assert.ok(fn.body);
   if (!ts.isBlock(fn.body)) return read(fn.body);
   const result = run(fn.body);
-  assert.equal(result?.type, "return", "Missing concrete return");
+  if (!result) return undefined;
+  assert.equal(result.type, "return");
   return (result as { value: any }).value;
 }
 export function observe(fn: ts.FunctionLikeDeclaration, args: any[], limit = 8): Observation {

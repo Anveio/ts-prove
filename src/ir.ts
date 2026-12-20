@@ -16,6 +16,8 @@ export const kinds: Kind[] = [
 export type Sort = Primitive | "unknown";
 export type Parameter = { name: string; sort: Sort; kinds?: Kind[] };
 export type Op =
+  | "newArray"
+  | "newRecord"
   | "string"
   | "bigint"
   | "null"
@@ -82,13 +84,23 @@ export type Op =
   | "is"
   | "u32"
   | "index53";
-export type Expr = { op: Op; sort: Sort; args: Expr[]; value?: number; text?: string; kinds?: Kind[] };
+export type Expr = {
+  keys?: string[];
+  op: Op;
+  sort: Sort;
+  args: Expr[];
+  value?: number;
+  text?: string;
+  kinds?: Kind[];
+};
 export type Clause = { label: string; line: number; expr: Expr };
 export type Definition = {
   file: string;
   line: number;
   name: string;
   params: Parameter[];
+  fields?: Parameter[];
+  accesses?: (Clause & { before?: number })[];
   assumptions?: Expr[];
   requires: Clause[];
   ensures: Clause[];

@@ -67,7 +67,8 @@ for (const [i, c] of chosen.entries()) {
     source: "https://github.com/" + info.repo + "/blob/" + info.sha + "/" + info.path + "#L" + c.line,
     sha256: info.hash,
     annotatedSha256: p.sourceHash,
-    requires: c.requires,
+    requires: p.preconditions,
+    unroll: c.unroll,
     ensures: c.ensures,
     queries: p.checks.map(({ kind, verdict }) => ({ kind, verdict })),
     ...(p.native

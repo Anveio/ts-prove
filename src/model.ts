@@ -1,3 +1,4 @@
+import { allocations, slot } from "./aggregate.ts";
 import { kinds, requireThat, type Definition, type Sort } from "./ir.ts";
 import { is, project } from "./smt-values.ts";
 import type { Query } from "./smt.ts";
@@ -60,8 +61,23 @@ export function modelRequest(d: Definition, q: Query) {
     });
     return (v) => readers[Number(tag(v))](v);
   }
-  const items: [string, Reader][] = d.params.map((p, i) => [p.name, read(p.sort, "x" + i)]);
-  if (q.kind !== "returns" && q.kind !== "bound") items.push(["result", read(d.body.sort, "result")]);
+  const items: [string, Reader][] = [...d.params, ...(d.fields ?? [])].map((p, i) => [
+    p.name,
+    read(p.sort, "x" + i),
+  ]);
+  if (q.kind === "ensures") items.push(["result", read(d.body.sort, "result")]);
+  const slots = new Map<string, { key: string; get: Reader }[]>();
+  if (q.kind === "ensures")
+    for (const [id, v] of allocations(d.body)) {
+      const tag = "<" + (v.op === "newArray" ? "array" : "object") + " -" + id + ">";
+      slots.set(
+        tag,
+        v.args.map((child, i) => ({
+          key: v.op === "newArray" ? "[" + i + "]" : "." + v.keys![i],
+          get: read(child.sort, slot(v, i)),
+        })),
+      );
+    }
   const smt = [
     q.smt.split("(check-sat)")[0],
     ...data,
@@ -75,7 +91,24 @@ export function modelRequest(d: Definition, q: Query) {
     for (const m of output.matchAll(/\((out\d+)\s+(true|false|#x[\da-f]+|\d+|\(-\s+\d+\))\)/gi)) {
       values.set(m[1], m[2].replace(/^\(-\s+(\d+)\)$/, "-$1"));
     }
-    return Object.fromEntries(items.map(([k, get]) => [k, get(values)])) as Record<string, string>;
+    const model = Object.fromEntries(items.map(([k, get]) => [k, get(values)])) as Record<string, string>;
+    for (const key of Object.keys(model)) {
+      const item = key.match(/^([^[]+)\[(\d+)\]$/);
+      if (item && Number(model[item[1] + ".length"]) <= Number(item[2])) delete model[key];
+    }
+    const seen = new Set<string>();
+    function expand(prefix: string) {
+      const id = model[prefix];
+      if (seen.has(id)) return;
+      seen.add(id);
+      for (const f of slots.get(id) ?? []) {
+        const name = prefix + f.key;
+        model[name] = f.get(values);
+        expand(name);
+      }
+    }
+    if (q.kind === "ensures") expand("result");
+    return model;
   }
   return { smt, decode };
 }

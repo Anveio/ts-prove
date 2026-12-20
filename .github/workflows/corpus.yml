@@ -27,6 +27,8 @@ jobs:
         run: bun run corpus:fetch
       - name: Verify each source blob and compare both translation inventories
         run: bun run corpus:scan
+      - name: Compare parser and annotation handling on the TypeScript conformance suite
+        run: bun run corpus:syntax
       - run: bun run setup:z3
       - name: Check contract placement and compare ground SMT results with the independent AST evaluator
         run: bun run corpus:audit

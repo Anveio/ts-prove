@@ -1,3 +1,5 @@
+import { construct } from "./aggregate.ts";
+import { DataInputs, bindPattern, dataMarkers, markerPattern, receiverType } from "./data.ts";
 import { fileConst, inline } from "./inline.ts";
 import { execute } from "./flow.ts";
 import { constant, input, typeOptions, type Option } from "./types.ts";
@@ -70,7 +72,13 @@ function line(sf: ts.SourceFile, pos: number) {
   return sf.getLineAndCharacterOfPosition(pos).line + 1;
 }
 function contractExpression(text: string) {
-  requireThat(!text.includes("//") && !text.includes("/*"), "No comments inside a contract");
+  const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, ts.LanguageVariant.Standard, text);
+  for (let token = scanner.scan(); token !== K.EndOfFileToken; token = scanner.scan()) {
+    requireThat(
+      token !== K.SingleLineCommentTrivia && token !== K.MultiLineCommentTrivia,
+      "No comments inside a contract",
+    );
+  }
   const sf = source("clause.ts", "(" + text + ");");
   const s = sf.statements[0];
   requireThat(
@@ -203,6 +211,7 @@ function namedConstant(sf: ts.SourceFile, name: string, includes: ReadonlyMap<st
     const symbols = target.statements.flatMap((s) =>
       ts.isVariableStatement(s) &&
       s.modifiers?.some((m) => m.kind === K.ExportKeyword) &&
+      !s.modifiers.some((m) => m.kind === K.DeclareKeyword) &&
       !(s.declarationList.flags & ts.NodeFlags.Using) &&
       s.declarationList.flags & ts.NodeFlags.Const
         ? s.declarationList.declarations.filter((d) => ts.isIdentifier(d.name) && d.name.text === actual)
@@ -248,16 +257,22 @@ function hasBinding(sf: ts.SourceFile, name: string, except?: ts.Node) {
   }
   return names.get(name)?.some((p) => p !== except) ?? false;
 }
-type Fn = ts.FunctionDeclaration | ts.ArrowFunction | ts.FunctionExpression | ts.MethodDeclaration;
+type Fn =
+  | ts.FunctionDeclaration
+  | ts.ArrowFunction
+  | ts.FunctionExpression
+  | ts.MethodDeclaration
+  | ts.GetAccessorDeclaration;
 export type Target =
   | ts.Statement
   | ts.MethodDeclaration
+  | ts.GetAccessorDeclaration
   | ts.ArrowFunction
   | ts.FunctionExpression
   | ts.PropertyDeclaration
   | ts.PropertyAssignment;
 export function targetOf(n: ts.FunctionLikeDeclaration): Target | undefined {
-  if (ts.isFunctionDeclaration(n) || ts.isMethodDeclaration(n)) return n;
+  if (ts.isFunctionDeclaration(n) || ts.isMethodDeclaration(n) || ts.isGetAccessor(n)) return n;
   if (!ts.isArrowFunction(n) && !ts.isFunctionExpression(n)) return;
   const p = n.parent;
   if (
@@ -296,7 +311,8 @@ function readBody(
   includes: ReadonlyMap<string, string>,
   options: ParseOptions,
   stack: Target[] = [],
-  expansion = { remaining: 32 },
+  expansion = { remaining: 32, allocations: 0 },
+  annotations: Tag[] = [],
 ) {
   requireThat(
     !stack.includes(n) && --expansion.remaining >= 0,
@@ -305,7 +321,7 @@ function readBody(
   for (let p = n.parent; p && !ts.isSourceFile(p); p = p.parent)
     requireThat(!ts.isWithStatement(p), "Dynamic with scopes are unsupported");
   let fn: Fn, name: string;
-  if (ts.isMethodDeclaration(n) || ts.isPropertyDeclaration(n)) {
+  if (ts.isMethodDeclaration(n) || ts.isGetAccessor(n) || ts.isPropertyDeclaration(n)) {
     requireThat(
       !ts.canHaveDecorators(n) || !ts.getDecorators(n)?.length,
       "Decorated declarations are unsupported",
@@ -319,6 +335,7 @@ function readBody(
   if (
     ts.isFunctionDeclaration(n) ||
     ts.isMethodDeclaration(n) ||
+    ts.isGetAccessor(n) ||
     ts.isArrowFunction(n) ||
     ts.isFunctionExpression(n)
   ) {
@@ -355,10 +372,52 @@ function readBody(
   const env: Env = new Map();
   const id = scope + name;
   const domains: Option[][] = [];
+  const markers = dataMarkers(annotations);
+  const interfaces = new Map<string, ts.InterfaceDeclaration>();
+  if (markers.size && ts.isSourceFile(n.parent))
+    for (const s of sf.statements) {
+      if (ts.isInterfaceDeclaration(s) && !s.typeParameters && !hasBinding(sf, s.name.text, s))
+        interfaces.set(s.name.text, s);
+    }
+  const receiver = markers.get("this");
+  const data = new DataInputs(
+    fn.parameters.length + Number(!!receiver),
+    assumptions,
+    aliases,
+    generics,
+    interfaces,
+  );
+  const synthetic = new Set<string>();
+  const patterns: { pattern: ts.BindingPattern; base: Expr }[] = [];
+  const accesses: NonNullable<Definition["accesses"]> = [];
+  let stage: { before?: number; line: number } | undefined;
+  let accessGoal = truth(true);
+  function access(condition: Expr) {
+    accessGoal = and(accessGoal, choose(currentPath, condition, truth(true)));
+  }
+  function saveAccess() {
+    if (accessGoal.op !== "true")
+      accesses.push({
+        label: "array index in bounds",
+        line: stage?.line ?? line(sf, n.getStart()),
+        expr: accessGoal,
+        before: stage?.before,
+      });
+    accessGoal = truth(true);
+  }
   const params = fn.parameters.map((p, i) => {
-    const name = ident(p.name);
+    const name = ts.isIdentifier(p.name) ? ident(p.name) : "$arg" + i;
+    const shape = markers.get(name);
+    if (!ts.isIdentifier(p.name)) {
+      requireThat(shape, "A destructured parameter needs a plainData or dense contract for " + name);
+      synthetic.add(name);
+    }
     requireThat(
-      !p.dotDotDotToken && !p.modifiers && !env.has(name) && !reserved.has(name) && name !== "this",
+      (!p.dotDotDotToken || shape === "dense") &&
+        !p.modifiers &&
+        !env.has(name) &&
+        !reserved.has(name) &&
+        name !== "this",
       "Unsupported or duplicate parameter " + name,
     );
     // TS's getJSDocType only consults the nearest block. A newly inserted
@@ -395,16 +454,52 @@ function readBody(
         ? [{ kind: initial.sort }]
         : typeOptions(type, generics, aliases);
     if (p.questionToken || initial) alternatives.push({ kind: "undefined" });
-    domains.push(alternatives);
-    const { parameter, effective } = input(name, i, alternatives, assumptions, initial);
+    const domain: Option[] = shape ? [{ kind: shape === "dense" ? "array" : "object" }] : alternatives;
+    domains.push(domain);
+    const { parameter, effective } = input(name, i, domain, assumptions, initial);
     env.set(name, effective);
+    if (shape) {
+      requireThat(!p.initializer && !p.questionToken, "Data arguments must be present at entry");
+      data.register(shape, type, effective, name, env);
+      if (!ts.isIdentifier(p.name)) patterns.push({ pattern: p.name, base: effective });
+    }
     return parameter;
   });
+  if (receiver) {
+    requireThat(receiver === "plainData", "Only a record receiver is supported");
+    const options: Option[] = [{ kind: "object" }];
+    const { parameter, effective } = input("this", params.length, options, assumptions);
+    domains.push(options);
+    params.push(parameter);
+    env.set("this", effective);
+    data.register(receiver, receiverType(n), effective, "this", env);
+  }
+  for (const key of markers.keys())
+    requireThat(
+      params.some((p) => p.name === key),
+      "No data parameter " + key,
+    );
+  let currentPath = truth(true);
+  for (const { pattern, base } of patterns)
+    bindPattern(
+      pattern,
+      base,
+      env,
+      data,
+      (node) => {
+        const key = ident(node);
+        requireThat(!reserved.has(key), "Reserved binding " + key);
+        return key;
+      },
+      access,
+    );
   const constants: Definition["constants"] = [];
   const bound = new Set<string>();
   // Hoisted declarations can change the meaning of earlier reads, even
   // when a declaration follows a return. Never resolve these as imports.
   function collectBindings(node: ts.Node) {
+    if (synthetic.size && ts.isIdentifier(node))
+      requireThat(!synthetic.has(node.text), "Synthetic parameter is only available in the contract");
     requireThat(
       !ts.isFunctionDeclaration(node) &&
         !ts.isClassDeclaration(node) &&
@@ -415,10 +510,15 @@ function readBody(
     if (ts.isVariableDeclarationList(node))
       requireThat(!(node.flags & ts.NodeFlags.Using), "Resource disposal is unsupported");
     if (ts.isVariableDeclaration(node)) {
-      const name = ident(node.name);
-      requireThat(!env.has(name), "Local rebinds parameter " + name);
-      requireThat(!bound.has(name), "Local shadows another local " + name);
-      bound.add(name);
+      const entries = ts.isIdentifier(node.name)
+        ? [node.name]
+        : node.name.elements.flatMap((part) => (ts.isOmittedExpression(part) ? [] : [part.name]));
+      for (const local of entries) {
+        const name = ident(local);
+        requireThat(!env.has(name), "Local rebinds parameter " + name);
+        requireThat(!bound.has(name), "Local shadows another local " + name);
+        bound.add(name);
+      }
     }
     ts.forEachChild(node, collectBindings);
   }
@@ -429,7 +529,6 @@ function readBody(
     if (!builtins.has(name)) requireThat(!hasBinding(sf, name), "Shadowed builtin " + name);
     builtins.add(name);
   }
-  let currentPath = truth(true);
   let safety = truth(true);
   const under = <T>(guard: Expr, readIt: () => T): T => {
     const old = currentPath;
@@ -459,8 +558,10 @@ function readBody(
       return sub(x.expression);
     const v = constant(x);
     if (v) return v;
+    if (x.kind === K.ThisKeyword && receiver) return e.get("this")!;
     if (ts.isIdentifier(x)) {
       const name = ident(x);
+      requireThat(spec || !synthetic.has(name), "Synthetic parameter is only available in the contract");
       const local = e.get(name);
       if (local) return local;
       if (name === "undefined") {
@@ -481,6 +582,21 @@ function readBody(
       if (!constants.includes(found)) constants.push(found);
       return lit(found.value);
     }
+    if (ts.isObjectLiteralExpression(x) || ts.isArrayLiteralExpression(x)) {
+      requireThat(!spec, "Specifications cannot create reference values");
+      return construct(x, sub, ++expansion.allocations);
+    }
+    if (ts.isElementAccessExpression(x)) {
+      let base = sub(x.expression);
+      if (base.op === "result" && data.has(body!)) base = body!;
+      if (ts.isStringLiteral(x.argumentExpression) && data.has(base)) {
+        const k = x.argumentExpression.text;
+        if (/^(0|[1-9][0-9]*)$/.test(k)) return data.element(base, lit(Number(k)), e, access);
+        return data.property(base, k, e);
+      }
+      const key = sub(x.argumentExpression);
+      return data.element(base, key, e, access);
+    }
     if (ts.isPropertyAccessExpression(x)) {
       const key = ident(x.name);
       if (ts.isIdentifier(x.expression) && !x.questionDotToken) {
@@ -490,7 +606,9 @@ function readBody(
           return lit(numericConstants[obj + "." + key]);
         }
       }
-      const obj = sub(x.expression);
+      let obj = sub(x.expression);
+      if (obj.op === "result" && data.has(body!)) obj = body!;
+      if (data.has(obj)) return data.property(obj, key, e);
       if (key === "length") {
         const target = x.questionDotToken ? restrict(obj, ["string"]) : obj;
         requireThat(
@@ -501,6 +619,10 @@ function readBody(
         return x.questionDotToken ? choose(nullish(obj), missing(), length) : length;
       }
       throw Error("Unsupported property " + key);
+    }
+    if (ts.isVoidExpression(x)) {
+      sub(x.expression);
+      return missing();
     }
     if (ts.isTypeOfExpression(x)) return expr("typeOf", "string", sub(x.expression));
     if (ts.isConditionalExpression(x)) {
@@ -598,10 +720,13 @@ function readBody(
     read,
     under,
     protect,
+    data,
+    access,
     limit: options.unroll ?? 8,
     validLocal: (name) =>
       (name === "result" || !reserved.has(name)) && !constants.some((c) => c.name === name),
   });
+  saveAccess();
   const body = checked.value ?? (checked.bounded.op === "false" ? missing() : undefined);
   requireThat(body, "No return value");
   function clauses(t: Tag[], kind: Tag["name"]) {
@@ -609,13 +734,15 @@ function readBody(
     if (kind === "ensures") local.set("result", { ...expr("result", body!.sort), kinds: body!.kinds });
     return t
       .filter((x) => x.name === kind)
-      .map((x) => {
+      .map((x, i) => {
         try {
-          return {
-            label: x.text,
-            line: x.line,
-            expr: expect(read(contractExpression(x.text), local, true), "boolean"),
-          };
+          const declaration = kind === "requires" ? x.text.match(markerPattern) : null;
+          stage = { line: x.line, before: kind === "requires" ? i : undefined };
+          const value = declaration
+            ? tag(env.get(declaration[2])!, [declaration[1] === "dense" ? "array" : "object"])
+            : expect(read(contractExpression(x.text), local, true), "boolean");
+          saveAccess();
+          return { label: x.text, line: x.line, expr: value };
         } catch (err) {
           throw Error("line " + x.line + " @" + kind + " " + (err as Error).message);
         }
@@ -629,6 +756,9 @@ function readBody(
     body,
     domains,
     clauses,
+    fields: data.fields,
+    accesses,
+    finish: () => data.finish(),
     constants,
     assumptions,
     returns: and(checked.ok, safety),
@@ -639,7 +769,7 @@ function readBody(
 // Untagged body snapshots are only for the inventory and concrete differential
 // tests. A normal CLI proof always goes through parseDefinition and its clauses.
 export function inspectBody(sf: ts.SourceFile, n: Target, options: ParseOptions = {}) {
-  const { clauses, domains, ...body } = readBody(sf, n, "", new Map(), options);
+  const { clauses, domains, finish, ...body } = readBody(sf, n, "", new Map(), options);
   return { domains, body };
 }
 export function assessBody(sf: ts.SourceFile, n: Target, options: ParseOptions = {}) {
@@ -654,10 +784,20 @@ function parseDefinition(
   includes: ReadonlyMap<string, string>,
   options: ParseOptions,
 ): Definition {
-  const { clauses, domains, ...def } = readBody(sf, n, scope, includes, options);
+  const { clauses, domains, finish, ...def } = readBody(
+    sf,
+    n,
+    scope,
+    includes,
+    options,
+    [],
+    { remaining: 32, allocations: 0 },
+    t,
+  );
   const requires = clauses(t, "requires"),
     ensures = clauses(t, "ensures");
   requireThat(ensures.length, "Missing @ensures");
+  finish();
   return { ...def, requires, ensures, sha256: hash(sf.text) };
 }
 export function parse(

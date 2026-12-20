@@ -28,32 +28,40 @@ export function patch(c: Case, text: string, control = false) {
   const lines = text.split("\n");
   let end = c.line;
   const name = lines[c.line - 1];
-  assert.ok(name.includes(c.name), c.name + " not at expected line");
+  assert.ok(name.includes(c.arrow ?? c.name), c.name + " not at expected line");
   let needle = name;
   while (text.split(needle).length !== 2) {
     assert.ok(end < lines.length && end < c.line + 10, "Anchor not unique for " + c.name);
     needle += "\n" + lines[end++];
   }
-  const conditions = [c.requires, ...(control ? [c.control[0]] : [])].filter(Boolean);
+  const conditions = [...(c.assumptions ?? []), c.requires, ...(control ? [c.control[0]] : [])].filter(
+    Boolean,
+  );
   const clauses = [
     ...conditions.map((x) => "@requires " + x),
     ...(control ? [c.control[1]] : c.ensures).map((x) => "@ensures " + x),
   ];
-  const out = annotate(text, [{ needle, clauses }]);
+  let out;
+  if (c.arrow) {
+    const at = text.indexOf(needle) + name.indexOf(c.arrow);
+    const comment = "/** " + clauses.join(" ") + " */ ";
+    out = { text: text.slice(0, at) + comment + text.slice(at), comments: [comment] };
+  } else out = annotate(text, [{ needle, clauses }]);
   assert.ok(out.text.includes(out.comments[0]) && out.text.replace(out.comments[0], "") === text);
   return out;
 }
 export function definition(c: Case, text: string, control = false) {
   const file = c.project + "/" + c.path;
   const out = patch(c, text, control);
-  const ds = parse(file, out.text);
+  const ds = parse(file, out.text, new Map(), { unroll: c.unroll });
   assert.equal(ds.length, 1);
   const d = ds[0];
-  assert.equal(d.name.split(".").at(-1), c.name);
+  if (c.arrow) assert.ok(d.name.split(".").at(-1)?.startsWith("callback@"));
+  else assert.equal(d.name.split(".").at(-1), c.name);
   assert.equal(d.ensures.length, control ? 1 : c.ensures.length);
   return d;
 }
-export const describe = (c: Case) => c.project + "/" + c.name;
+export const describe = (c: Case) => c.project + "/" + (c.key ?? c.name);
 export function selected(args: string[]) {
   const ids = args.filter((x) => !x.startsWith("-"));
   const chosen = cases.filter((c) => !ids.length || ids.includes(c.project) || ids.includes(describe(c)));
@@ -72,7 +80,23 @@ export function declarations(c: Case, source: string) {
   let target = "",
     params = "";
   function visit(n: ts.Node) {
-    if (ts.isFunctionDeclaration(n) || ts.isMethodDeclaration(n) || ts.isVariableStatement(n)) {
+    if (
+      c.arrow &&
+      ts.isArrowFunction(n) &&
+      n.getText(sf) === c.arrow &&
+      sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1 === c.line
+    ) {
+      assert.ok(!target);
+      target = "inlineCallback";
+      params = n.parameters.map((p) => p.getText(sf)).join(",");
+      parts.push("const " + target + " = " + n.getText(sf) + ";");
+    }
+    if (
+      ts.isFunctionDeclaration(n) ||
+      ts.isMethodDeclaration(n) ||
+      ts.isGetAccessor(n) ||
+      ts.isVariableStatement(n)
+    ) {
       const line = sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
       const name = ts.isVariableStatement(n)
         ? n.declarationList.declarations[0].name.getText(sf)
@@ -83,10 +107,12 @@ export function declarations(c: Case, source: string) {
         const fn = ts.isVariableStatement(n) ? n.declarationList.declarations[0].initializer : n;
         assert.ok(fn && ts.isFunctionLike(fn));
         params = fn.parameters.map((p) => p.getText(sf)).join(",");
-        if (ts.isMethodDeclaration(n)) {
-          assert.ok(n.modifiers?.some((m) => m.kind === ts.SyntaxKind.StaticKeyword));
+        if (ts.isMethodDeclaration(n) || ts.isGetAccessor(n)) {
+          const isStatic = n.modifiers?.some((m) => m.kind === ts.SyntaxKind.StaticKeyword);
           parts.push("class Probe {" + n.getText(sf) + "}");
-          target = "Probe." + name;
+          target = ts.isGetAccessor(n)
+            ? "Object.getOwnPropertyDescriptor(Probe.prototype," + JSON.stringify(name) + ").get"
+            : (isStatic ? "Probe." : "Probe.prototype.") + name;
         } else {
           parts.push(n.getText(sf));
           target = name;

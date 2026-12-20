@@ -1,8 +1,9 @@
+import { slot } from "./aggregate.ts";
 import { storage, is, extendedDefinitions, membership, valueTerm, bigTerm, equalTerm } from "./smt-values.ts";
 import { indexWidth, type Definition, type Expr } from "./ir.ts";
 
 export type Query = {
-  kind: "domain" | "bound" | "returns" | "ensures";
+  kind: "domain" | "bound" | "access" | "returns" | "ensures";
   line: number;
   label: string;
   expect: "sat" | "unsat";
@@ -40,7 +41,7 @@ export function queries(d: Definition): Query[] {
   const lines = [...definitions];
   let words = false,
     extended = d.params.some((p) => p.sort !== "number" && p.sort !== "boolean");
-  d.params.forEach((p, i) => {
+  [...d.params, ...(d.fields ?? [])].forEach((p, i) => {
     if (width) {
       // Every w-bit unsigned integer is represented exactly in binary64 for w <= 53.
       // Include -0 as an independent choice for the integer zero.
@@ -70,6 +71,7 @@ export function queries(d: Definition): Query[] {
     if (p.sort === "string") lines.push("(assert (validLength x" + i + "))");
   });
   const cache = new Map<Expr, string>();
+  const allocated = new Set<number>();
   // Compare exact lengths in their native integer representation. The domain
   // excludes oversized input strings and creation checks cover concatenations.
   function exactLength(e: Expr, fuel = 64): string | undefined {
@@ -175,6 +177,17 @@ export function queries(d: Definition): Query[] {
           value =
             width && e.args[0].op === "arg" && (e.op === "index53" || width === 32) ? "true" : call(e.op, a);
           break;
+        case "newArray":
+        case "newRecord": {
+          value = "(" + (e.op === "newArray" ? "VArr" : "VObj") + " (- " + e.value + "))";
+          if (!allocated.has(e.value!)) {
+            allocated.add(e.value!);
+            e.args.forEach((v, i) =>
+              lines.push("(define-fun " + slot(e, i) + " () " + storage(v.sort) + " " + render(v) + ")"),
+            );
+          }
+          break;
+        }
         case "box":
         case "unbox":
         case "tag":
@@ -210,22 +223,52 @@ export function queries(d: Definition): Query[] {
   lines.push("(define-fun result () " + storage(d.body.sort) + " " + body + ")");
   const pres = [...(d.assumptions ?? []).map(render), ...d.requires.map((x) => render(x.expr))];
   const posts = d.ensures.map((x) => render(x.expr));
+  const accesses = (d.accesses ?? []).map((g) => ({ ...g, term: render(g.expr) }));
+  if (allocated.size) {
+    // Reserve negative object and array IDs for fresh references exclusively.
+    [...d.params, ...(d.fields ?? [])].forEach((p, i) => {
+      if (p.sort !== "unknown") return;
+      for (const [k, get] of [
+        ["object", "getObj"],
+        ["array", "getArr"],
+      ] as const) {
+        lines.push("(assert (=> " + is(k, "x" + i) + " (>= (" + get + " x" + i + ") 0)))");
+      }
+    });
+  }
   if (extended) lines.splice(0, 1, "(set-logic ALL)", ...extendedDefinitions);
   if (words) lines.splice(1, 0, wordDefinition);
-  for (const x of pres) lines.push("(assert " + x + ")");
-  const make = (kind: Query["kind"], line: number, label: string, violation?: string): Query => ({
+  const make = (
+    kind: Query["kind"],
+    line: number,
+    label: string,
+    violation?: string,
+    before?: number,
+  ): Query => ({
     kind,
     line,
     label,
     expect: violation ? "unsat" : "sat",
-    smt: [...lines, ...(violation ? ["(assert (not " + violation + "))"] : []), "(check-sat)", ""].join("\n"),
+    smt: [
+      ...lines,
+      ...pres
+        .slice(0, before === undefined ? pres.length : (d.assumptions?.length ?? 0) + before)
+        .map((x) => "(assert " + x + ")"),
+      ...(violation ? ["(assert (not " + violation + "))"] : []),
+      "(check-sat)",
+      "",
+    ].join("\n"),
   });
   return [
     make("domain", d.line, "nonempty preconditions"),
+    ...accesses
+      .filter((g) => g.before !== undefined)
+      .map((g) => make("access", g.line, g.label, g.term, g.before)),
     ...(bound === "true"
       ? []
       : [make("bound", d.line, "loop completes in " + d.unroll + " iteration(s)", bound)]),
     ...(ok === "true" ? [] : [make("returns", d.line, "normal return", ok)]),
+    ...accesses.filter((g) => g.before === undefined).map((g) => make("access", g.line, g.label, g.term)),
     ...posts.map((p, i) => make("ensures", d.ensures[i].line, d.ensures[i].label, p)),
   ];
 }

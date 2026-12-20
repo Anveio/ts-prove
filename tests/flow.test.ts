@@ -58,6 +58,10 @@ test("switch strict comparisons, middle default, fallthrough, break", () => {
   );
   expect(check(fn("switch(n){case NaN:return 1;default:return 0;}", "result===0")).claims).toBe(1);
 });
+test("a fallthrough returns undefined and a reachable throw still fails", () => {
+  expect(check(fn("if(n>0)return 1;", "n>0?result===1:result===undefined")).claims).toBe(1);
+  expect(fail(fn("while (n>0){throw 0;}", "true")).query.kind).toBe("returns");
+});
 test("no proof when scope, side effects, or initializers are unsupported", () => {
   for (const code of [
     "const a=n;a++;return a;",
@@ -68,7 +72,6 @@ test("no proof when scope, side effects, or initializers are unsupported", () =>
     "let k=0;return k++;",
     "switch (n){case 0:let x=1;return x;}return 2;",
     "outer:for(;;){break outer;} return n;",
-    "while (n>0){throw 0;}",
     "try{return n;}finally{throw 1;}",
   ])
     expect(() => fn(code, "true")).toThrow();

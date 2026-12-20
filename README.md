@@ -1,6 +1,6 @@
 # ts-prove
 
-[![Contract checks](https://github.com/Anveio/ts-prove/actions/workflows/checks.yml/badge.svg)](https://github.com/Anveio/ts-prove/actions/workflows/checks.yml) [![Native Rattle](https://github.com/Anveio/ts-prove/actions/workflows/verdict.yml/badge.svg)](https://github.com/Anveio/ts-prove/actions/workflows/verdict.yml)
+[![Contract checks](https://github.com/Anveio/ts-prove/actions/workflows/checks.yml/badge.svg)](https://github.com/Anveio/ts-prove/actions/workflows/checks.yml) [![Inventory](https://github.com/Anveio/ts-prove/actions/workflows/corpus.yml/badge.svg)](https://github.com/Anveio/ts-prove/actions/workflows/corpus.yml) [![Native Rattle](https://github.com/Anveio/ts-prove/actions/workflows/verdict.yml/badge.svg)](https://github.com/Anveio/ts-prove/actions/workflows/verdict.yml)
 
 Add a guarantee to an existing TypeScript function. Keep the implementation, the app's compiler and its build. Run this separate Bun tool in CI to check the guarantee or get a counterexample.
 
@@ -54,12 +54,25 @@ The parser and translation are trusted. The [witness helper](src/witness.ts) is 
 
 Run `bun run scan ../app/src --details --json` to inventory TypeScript and JavaScript functions, methods and callbacks. A candidate is a body the frontend can translate without additional source dependencies. This command does not invent contracts or run a solver. Unhandled statements, including resource disposal via `using`, are rejected.
 
-[Production compatibility](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The separate proof suite checks 142 postconditions on 47 selected bodies across 24 repositories and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
+[Production compatibility](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The translator handled **7,504 bodies (3.10%)** without added data assumptions, up from 147 at the original revision. All candidates underwent in-file annotation tests and [198,996 concrete comparisons](bench/corpus/differential.json). Most production code remains outside the model. The separate proof suite checks **216 postconditions on 72 selected bodies across all 32 repositories** and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
 
 ```sh
-bun run corpus:prove ky pixi/isPow2
+bun run corpus:prove ky pixi/right remotion/transformOriginKeywordOptions
 bun run corpus:verify
 ```
+
+### Data assumptions
+
+```ts
+/**
+ * @requires dense(xs)
+ * @requires xs.length > 0
+ * @ensures Object.is(result, xs[0])
+ */
+function head<T>(xs: readonly T[]) { return xs[0] }
+```
+
+Use `dense(xs)` for a present, hole-free array with standard iteration. The checker proves the index is in bounds, including reads in the specification. Use `plainData(p)` for a present, non-array, non-callable object with ordinary, stable data properties that satisfy the declared field types. For methods and getters use `plainData(this)` and for destructured parameters use `plainData($arg0)` or `dense($arg0)`. No getters on the data fields, proxies or mutation during the call. These are explicit caller obligations. Readonly types alone cannot establish them.
 
 ## Older TypeScript
 

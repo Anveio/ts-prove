@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import type { Option } from "../../src/types.ts";
 import type { Definition, Kind, Sort, Expr } from "../../src/ir.ts";
+import { fresh, slot } from "../../src/aggregate.ts";
 import { queries } from "../../src/smt.ts";
 import type { Observation } from "./evaluator.ts";
 
@@ -133,6 +134,32 @@ function encode(v: unknown, sort: Sort) {
   if (v === symbol) return "(VSym 1)";
   throw Error("No test encoding");
 }
+// Compare every concrete own member. A newly created data object must have
+// its own reference ID. Input object and array tokens remain distinct.
+function same(term: string, e: Expr, actual: any): string {
+  // Matching the keys does not imply matching member types. A conditional
+  // may return {error:undefined} on one side and {error:{...}} on the other.
+  const kind = actual === null ? "null" : typeof actual;
+  if (e.sort !== "unknown" && e.sort !== kind) return "false";
+  if (actual === null || typeof actual !== "object" || actual === object || actual === array)
+    return "(= " + term + " " + encode(actual, e.sort) + ")";
+  const tag = Array.isArray(actual) ? "VArr" : "VObj";
+  const possibilities: string[] = [];
+  function visit(v: Expr) {
+    if (v.op === "if") {
+      visit(v.args[1]);
+      visit(v.args[2]);
+      return;
+    }
+    if (!fresh(v) || Array.isArray(actual) !== (v.op === "newArray")) return;
+    if (JSON.stringify(Object.keys(actual)) !== JSON.stringify(v.keys)) return;
+    const parts = ["(= " + term + " (" + tag + " (- " + v.value + ")))"];
+    for (const [i, key] of v.keys!.entries()) parts.push(same(slot(v, i), v.args[i], actual[key]));
+    possibilities.push("(and " + parts.join(" ") + ")");
+  }
+  visit(e);
+  return possibilities.length ? "(or " + possibilities.join(" ") + ")" : "false";
+}
 export function ground(d: Definition) {
   assert.ok(!d.requires.length && !d.ensures.length);
   const work = queries(d);
@@ -170,8 +197,7 @@ export function ground(d: Definition) {
     const expected = [...domain, observation.kind === "bound" ? "(not " + bounded + ")" : bounded];
     if (observation.kind !== "bound")
       expected.push(observation.kind === "throw" ? "(not " + normal + ")" : normal);
-    if (observation.kind === "value")
-      expected.push("(= result " + encode(observation.value, d.body.sort) + ")");
+    if (observation.kind === "value") expected.push(same("result", d.body, observation.value));
     return [...source, "(assert (not (and " + expected.join(" ") + ")))", "(check-sat)", ""].join("\n");
   };
 }

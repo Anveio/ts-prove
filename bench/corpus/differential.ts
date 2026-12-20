@@ -15,7 +15,18 @@ const record = process.argv.includes("--record");
 const ids = process.argv.slice(2).filter((x) => !x.startsWith("-"));
 const source = JSON.parse(readFileSync(join(cache, "current.json"), "utf8"));
 const results = [];
-const empty = () => ({ bodies: 0, vectors: 0, noParameters: 0, value: 0, throw: 0, bound: 0 });
+const empty = () => ({
+  bodies: 0,
+  vectors: 0,
+  noParameters: 0,
+  constantBody: 0,
+  directArgument: 0,
+  aggregate: 0,
+  computed: 0,
+  value: 0,
+  throw: 0,
+  bound: 0,
+});
 const totals = empty();
 const errors: string[] = [];
 let batch: { location: string; smt: string }[] = [];
@@ -70,6 +81,13 @@ for (const p of pins) {
             const vectors = inputs(domains);
             if (!domains.length) count.noParameters++;
             count.bodies++;
+            if (body.body.op === "arg") count.directArgument++;
+            else if (
+              ["true", "false", "string", "literal", "bigint", "undefined", "null"].includes(body.body.op)
+            )
+              count.constantBody++;
+            else if (["newRecord", "newArray"].includes(body.body.op)) count.aggregate++;
+            else count.computed++;
             for (const [i, args] of vectors.entries()) {
               const value = observe(n, args);
               const smt = query(args, value);
@@ -109,6 +127,7 @@ assert.equal(
     .filter((p: { id: string }) => !ids.length || ids.includes(p.id))
     .reduce((n: number, p: { candidates: number }) => n + p.candidates, 0),
 );
+assert.equal(totals.bodies, totals.constantBody + totals.directArgument + totals.aggregate + totals.computed);
 assert.equal(totals.vectors, totals.value + totals.throw + totals.bound);
 const report = JSON.stringify({ solver: version(), totals, results }, null, 2) + "\n";
 writeFileSync(join(cache, "differential.json"), report);

@@ -36,3 +36,18 @@ test("scan distinguishes parsed files, candidate bodies and unsupported bodies",
   expect(totals.parseFailures).toBe(1);
   expect(() => parse("input.ts", "function id(n:number){return n;}")).toThrow(/no contracts/);
 });
+
+test("recognize slashes inside contract strings but disallow comments in predicates", () => {
+  const text =
+    "/** @ensures result.startsWith('https://') */\nfunction home(){return 'https://local.invalid';}";
+  expect(parse("url.ts", text)[0].ensures.length).toBe(1);
+  expect(() => parse("url.ts", text.replace("result.startsWith", "true // result.startsWith"))).toThrow(
+    /comments/,
+  );
+});
+test("a generic method cannot narrow class fields by shadowing a class type parameter", () => {
+  const text = `class C<T> { v:T;
+ /** @requires plainData(this) @ensures typeof result==='number' */
+ read<T extends number>(){return this.v;} }`;
+  expect(parse("x.ts", text)[0].body.sort).toBe("unknown");
+});

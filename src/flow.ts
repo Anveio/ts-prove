@@ -1,5 +1,6 @@
 import ts from "ts-parser";
-import { choose, lit, requireThat, truth, type Expr, type Op } from "./ir.ts";
+import { bindPattern, type DataInputs } from "./data.ts";
+import { choose, expr, lit, requireThat, truth, type Expr, type Op } from "./ir.ts";
 import { arithmetic, equality, integer, missing, not, refine, truthy, type Env } from "./values.ts";
 import { numberOps } from "./numbers.ts";
 
@@ -13,13 +14,14 @@ type Context = {
   under: <T>(guard: Expr, readIt: () => T) => T;
   protect: (goal: Expr) => void;
   limit: number;
+  data: DataInputs;
+  access: (x: Expr) => void;
 };
 const K = ts.SyntaxKind;
 const finished = (value: Expr): Flow => ({ value, ok: truth(true), bounded: truth(true) });
 const stop = (bound: boolean): Flow => ({ ok: truth(bound), bounded: truth(!bound) });
-const implicit = (): Flow => {
-  throw Error("Implicit return or incomplete path");
-};
+// Falling off the end of a synchronous JS function returns undefined.
+const implicit = (): Flow => finished(missing());
 
 // Persistent environments retain the value of every input at entry for the
 // specification. The continuation for a block drops bindings created inside it.
@@ -52,6 +54,17 @@ export function execute(body: ts.ConciseBody, initial: Env, ctx: Context): Flow 
     );
     const out = new Map(e);
     for (const d of list.declarations) {
+      if (!ts.isIdentifier(d.name)) {
+        requireThat(d.initializer, "Destructuring needs an initializer");
+        const before = new Set(out.keys());
+        bindPattern(d.name, read(d.initializer, out), out, ctx.data, ident, ctx.access);
+        for (const key of out.keys())
+          if (!before.has(key)) {
+            requireThat(ctx.validLocal(key), "Invalid binding " + key);
+            if (!(list.flags & ts.NodeFlags.Const)) mutable.add(key);
+          }
+        continue;
+      }
       const name = ident(d.name);
       requireThat(
         d.initializer && !out.has(name) && ctx.validLocal(name),
@@ -157,6 +170,41 @@ export function execute(body: ts.ConciseBody, initial: Env, ctx: Context): Flow 
         );
       }
       return search(0, e);
+    }
+    if (ts.isForOfStatement(s)) {
+      const loop = s;
+      const list = loop.initializer;
+      requireThat(
+        !loop.awaitModifier &&
+          ts.isVariableDeclarationList(list) &&
+          list.flags & ts.NodeFlags.BlockScoped &&
+          !(list.flags & ts.NodeFlags.Using) &&
+          list.declarations.length === 1,
+        "Use one let or const binding to iterate over dense data",
+      );
+      const key = ident(list.declarations[0].name);
+      requireThat(!e.has(key) && ctx.validLocal(key), "Invalid loop binding " + key);
+      if (!(list.flags & ts.NodeFlags.Const)) mutable.add(key);
+      const source = read(loop.expression, e);
+      const { length, tuple } = ctx.data.length(source);
+      const leave = (env: Env) => next(restore(env, e));
+      function test(env: Env, count: number): Flow {
+        if (tuple !== undefined && count === tuple) return leave(env);
+        const index = lit(count);
+        return branch(
+          expr("<", "boolean", index, length),
+          env,
+          (active) => {
+            if (count >= limit) return stop(true);
+            const value = ctx.data.element(source, index, active, ctx.access);
+            const iteration = new Map(active).set(key, value);
+            const again = (m: Env) => test(restore(m, e), count + 1);
+            return run(loop.statement, iteration, again, { again, leave });
+          },
+          leave,
+        );
+      }
+      return test(e, 0);
     }
     if (ts.isWhileStatement(s) || ts.isDoStatement(s) || ts.isForStatement(s)) {
       const loop = s;

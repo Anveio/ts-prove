@@ -17,11 +17,12 @@ try {
     const old = await original(c);
     const edited = patch(c, old);
     const input = i + extname(c.path);
-    const output = i + (input.endsWith("x") ? ".jsx" : ".js");
+    const output = i + (input.endsWith("x") ? ".jsx" : input.endsWith(".mjs") ? ".mjs" : ".js");
     writeFileSync(join(tmp, "src/before", input), old);
     writeFileSync(join(tmp, "src/after", input), edited.text);
     files.push({ id: describe(c), output });
   }
+  const previous = new Map<string, string>();
   for (const pkg of ["ts-parser", "typescript"]) {
     const bin = resolve(import.meta.dirname, "../../node_modules", pkg, "bin/tsc");
     const out = join(tmp, "emit-" + pkg);
@@ -55,6 +56,10 @@ try {
       const a = readFileSync(join(out, "before", f.output), "utf8");
       const b = readFileSync(join(out, "after", f.output), "utf8");
       assert.ok(a.length && a === b, "Changed output for " + f.id);
+      if (previous.has(f.id) && previous.get(f.id) !== a) {
+        console.log("Compiler versions differ on the unedited file for", f.id);
+      }
+      previous.set(f.id, a);
       signatures.push(hash(a));
     }
     console.log(
