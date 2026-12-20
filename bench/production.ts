@@ -1,3 +1,4 @@
+import { checkEdit } from "./check-edit.ts";
 import { replay } from "./replay.ts";
 import { writeFileSync } from "node:fs";
 import { arch, platform } from "node:os";
@@ -27,6 +28,7 @@ const edits = [];
 const median = (values: number[]) => values.slice().sort((a, b) => a - b)[Math.floor(values.length / 2)];
 for (const f of fixtures) {
   const p = await prepare(f);
+  const edit = checkEdit(p.file, p.original, p.text);
   const measurements = [];
   for (let i = 0; i < runs; ++i) {
     const start = performance.now();
@@ -49,6 +51,7 @@ for (const f of fixtures) {
     annotatedSha256: hash(p.text),
     names: results.map((r) => r.name),
     codeEdits: 0,
+    edit,
     addedBytes: Buffer.byteLength(p.comments.join("")),
     postconditions: results.reduce((s, r) => s + r.claims, 0),
     satDomains: results.length,
@@ -59,6 +62,7 @@ for (const f of fixtures) {
   };
   console.log(
     "PASS",
+    results.length + "/" + edit.callableBodies + " bodies",
     row.id,
     row.names.join(", "),
     row.postconditions,
@@ -70,6 +74,16 @@ for (const f of fixtures) {
   rows.push(row);
   edits.push({ id: f.id, comments: p.comments });
 }
+const unique = new Map(rows.map((r) => [r.sha256, r]));
+const verifiedBodies = [...unique.values()].reduce((s, r) => s + r.names.length, 0);
+const totalBodies = [...unique.values()].reduce((s, r) => s + r.edit.callableBodies, 0);
+assert.equal(verifiedBodies, 6);
+assert.equal(totalBodies, 44);
+console.log(
+  "Distinct functions with checked postconditions",
+  verifiedBodies + "/" + totalBodies,
+  "in five selected files",
+);
 function variant(f: Fixture, clauses: string[]): Fixture {
   return { ...f, native: false, patches: [{ ...f.patches[0], clauses }] };
 }
@@ -118,7 +132,17 @@ if (record) {
   writeFileSync(
     "bench/results.json",
     JSON.stringify(
-      { runs, platform: platform(), arch: arch(), bun: Bun.version, z3: version(), rows, refutations },
+      {
+        runs,
+        platform: platform(),
+        arch: arch(),
+        bun: Bun.version,
+        z3: version(),
+        verifiedBodies,
+        totalBodies,
+        rows,
+        refutations,
+      },
       null,
       2,
     ) + "\n",

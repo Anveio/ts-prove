@@ -4,6 +4,8 @@
   "arch": "arm64",
   "bun": "1.5.0",
   "z3": "Z3 version 4.15.4 - 64 bit",
+  "verifiedBodies": 6,
+  "totalBodies": 44,
   "rows": [
     {
       "id": "typescript-2014",
@@ -15,6 +17,11 @@
         "TypeScript.MathPrototype.min"
       ],
       "codeEdits": 0,
+      "edit": {
+        "typescript": "5.9.3",
+        "identicalJavaScriptSha256": "54eb968280f74c91b47ac95112a16a1900a83106eb643c007be1fed6d2b8e708",
+        "callableBodies": 2
+      },
       "addedBytes": 448,
       "postconditions": 8,
       "satDomains": 2,
@@ -24,13 +31,13 @@
         "AnTT"
       ],
       "ms": [
-        714,
-        586,
-        612,
-        634,
-        561
+        517,
+        502,
+        518,
+        523,
+        510
       ],
-      "medianMs": 612
+      "medianMs": 517
     },
     {
       "id": "vscode-u32",
@@ -41,6 +48,11 @@
         "clamp"
       ],
       "codeEdits": 0,
+      "edit": {
+        "typescript": "5.9.3",
+        "identicalJavaScriptSha256": "1a04c3b80bc813bd0c3b986485559b227b710cdebeee855b5ac368b86d3f76af",
+        "callableBodies": 11
+      },
       "addedBytes": 281,
       "postconditions": 5,
       "satDomains": 1,
@@ -50,23 +62,33 @@
         "AnTT"
       ],
       "ms": [
-        557,
-        571,
-        662,
-        665,
-        635
+        584,
+        588,
+        594,
+        847,
+        625
       ],
-      "medianMs": 635
+      "medianMs": 594
     },
     {
       "id": "three-u32",
       "url": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js",
       "sha256": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
-      "annotatedSha256": "3807036c45564ef3980f13de7251f797de744ccd9669c2acc5ff4dd708851581",
+      "annotatedSha256": "7030ec31c06d14fea0556c826bdf68d57622c559439d83f22abadabe5d410e42",
       "names": [
         "clamp"
       ],
       "codeEdits": 0,
+      "edit": {
+        "typescript": "5.9.3",
+        "identicalJavaScriptSha256": "258f355fab93cd30cbb57d312d181027d7f344be063d9aae0bdafa2c7199ce67",
+        "jsParameters": [
+          "number",
+          "number",
+          "number"
+        ],
+        "callableBodies": 23
+      },
       "addedBytes": 281,
       "postconditions": 5,
       "satDomains": 1,
@@ -76,23 +98,28 @@
         "AnTT"
       ],
       "ms": [
-        640,
-        561,
-        693,
-        843,
-        712
+        566,
+        577,
+        565,
+        576,
+        575
       ],
-      "medianMs": 693
+      "medianMs": 575
     },
     {
       "id": "date-fns",
       "url": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/hoursToMinutes/index.ts",
       "sha256": "2ea62f168ec32ad43d9f1d5f02ee30a2621aad15281671637f3c49fc01889ffe",
-      "annotatedSha256": "2cbdf673c38d51e24f934a2eb35e788cfab1211a285b9fef8e28172902d3661c",
+      "annotatedSha256": "cd2ce8bbabb92cc0c62a90266cad9a078dfa838a8fa88637d7a62a53d97965ce",
       "names": [
         "hoursToMinutes"
       ],
       "codeEdits": 0,
+      "edit": {
+        "typescript": "5.9.3",
+        "identicalJavaScriptSha256": "5e9da7290de030110ec96ee3dee191c81ee8c782c01f05fb9eec268d82a20b7a",
+        "callableBodies": 1
+      },
       "addedBytes": 120,
       "postconditions": 2,
       "satDomains": 1,
@@ -102,13 +129,13 @@
         "AnTT"
       ],
       "ms": [
-        467,
-        500,
-        615,
-        496,
-        442
+        417,
+        424,
+        418,
+        415,
+        417
       ],
-      "medianMs": 496
+      "medianMs": 417
     },
     {
       "id": "vscode-finite",
@@ -119,6 +146,11 @@
         "clamp"
       ],
       "codeEdits": 0,
+      "edit": {
+        "typescript": "5.9.3",
+        "identicalJavaScriptSha256": "1a04c3b80bc813bd0c3b986485559b227b710cdebeee855b5ac368b86d3f76af",
+        "callableBodies": 11
+      },
       "addedBytes": 317,
       "postconditions": 5,
       "satDomains": 1,
@@ -127,23 +159,33 @@
         "Z3"
       ],
       "ms": [
-        300,
-        334,
-        383,
-        327,
-        277
+        267,
+        269,
+        271,
+        267,
+        280
       ],
-      "medianMs": 327
+      "medianMs": 269
     },
     {
       "id": "three-finite",
       "url": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js",
       "sha256": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
-      "annotatedSha256": "ee88b4118cf360722655c4537fc1d7a613c82db3b91cfb9e6ec109bf52e76046",
+      "annotatedSha256": "cf36c224294b809518766c1ebbf9b5db5a80552e94bc294d72fea225f1c4f44b",
       "names": [
         "clamp"
       ],
       "codeEdits": 0,
+      "edit": {
+        "typescript": "5.9.3",
+        "identicalJavaScriptSha256": "258f355fab93cd30cbb57d312d181027d7f344be063d9aae0bdafa2c7199ce67",
+        "jsParameters": [
+          "number",
+          "number",
+          "number"
+        ],
+        "callableBodies": 23
+      },
       "addedBytes": 317,
       "postconditions": 5,
       "satDomains": 1,
@@ -152,13 +194,13 @@
         "Z3"
       ],
       "ms": [
-        276,
+        254,
         257,
-        290,
+        250,
         274,
-        254
+        258
       ],
-      "medianMs": 274
+      "medianMs": 257
     },
     {
       "id": "ky",
@@ -169,6 +211,11 @@
         "isNonNegativeNumber"
       ],
       "codeEdits": 0,
+      "edit": {
+        "typescript": "5.9.3",
+        "identicalJavaScriptSha256": "89d9b1202bdf9859271ddc7a2b93ad05cfdf05f4c5d515e530cca9ed22cd0b5e",
+        "callableBodies": 7
+      },
       "addedBytes": 239,
       "postconditions": 4,
       "satDomains": 1,
@@ -178,12 +225,12 @@
       ],
       "ms": [
         31,
-        32,
-        29,
-        32,
-        29
+        30,
+        30,
+        31,
+        30
       ],
-      "medianMs": 31
+      "medianMs": 30
     }
   ],
   "refutations": [

@@ -155,7 +155,14 @@ export function annotate(original: string, patches: Patch[]) {
     const comment = ["/**", ...clauses.map((c) => " * " + c), " */"].map((s) => indent + s + eol).join("");
     assert.equal(text.split(needle).length, 2, "Target must occur exactly once");
     assert.ok(!text.includes(comment));
-    text = text.replace(needle, () => comment + needle);
+    // A fresh block between an existing JSDoc and a JS function can hide
+    // its @param tags from tsc. Insert above the nearest documentation.
+    const target = text.indexOf(needle);
+    const before = text.slice(0, target).trimEnd();
+    const doc = before.lastIndexOf("/**");
+    const hasDoc = doc >= 0 && before.endsWith("*/") && before.indexOf("*/", doc) === before.length - 2;
+    const at = hasDoc ? before.lastIndexOf("\n", doc) + 1 : target;
+    text = text.slice(0, at) + comment + text.slice(at);
     comments.push(comment);
   }
   const restored = comments.reduce((s, c) => s.replace(c, ""), text);

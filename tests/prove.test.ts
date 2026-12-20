@@ -2,7 +2,7 @@ import { describe, test, expect } from "bun:test";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parse } from "../src/parse.ts";
+import { parse, hash } from "../src/parse.ts";
 import { check, Refuted, writeBundle, report } from "../src/check.ts";
 import { header, lower } from "../src/natural.ts";
 import { checkAnTT, solve } from "../src/provers.ts";
@@ -143,6 +143,11 @@ describe("proof accounting", () => {
       const results = [check(example("legacy"), 0, { emitOnly: true })];
       expect(report(results).functions[0].status).toBe("generated");
       writeBundle(folder, results);
+      const manifest = report(results);
+      expect(manifest.nativeFiles.length).toBe(3);
+      for (const item of [...manifest.nativeFiles, ...manifest.functions[0].obligations]) {
+        expect(hash(readFileSync(join(folder, item.file), "utf8"))).toBe(item.sha256);
+      }
       expect(readFileSync(join(folder, "main.rt"), "utf8")).toContain("(x1 - x0)");
       expect(() => writeBundle(folder, results)).toThrow();
       writeFileSync(join(folder, "bad.ts"), "export function f(){}");

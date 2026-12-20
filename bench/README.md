@@ -4,19 +4,23 @@
 
 ## Local proof checks
 
-Six different upstream functions receive 34 postcondition checks under eight function/domain combinations. The two clamps appear twice to distinguish all finite numbers from a discrete unsigned domain. Every row checks that the preconditions admit an input. The 20 integer postconditions also pass AnTT. The linked Rattle build runs separately.
+Six of 44 callable bodies in five selected source files receive 34 postcondition checks under eight function/domain combinations. A callable is a function-like TypeScript AST node with a body, including callbacks and methods. This counts 2/2 in the 2014 file, 1/1 in date-fns, 1/11 in VS Code, 1/23 in Three.js and 1/7 in Ky. Each file is counted once, regardless of how many domains are checked. The figures describe these files only.
+
+Every pair also emits identical JavaScript in a separate TypeScript 5.9.3 transpilation with comments removed. The [edit checks](check-edit.ts) confirm that the Three.js JSDoc still gives all three parameters the type `number`. They do not build the surrounding applications.
+
+The two clamps appear twice to distinguish all finite numbers from a discrete unsigned domain. Every row checks that the preconditions admit an input. The 20 integer postconditions also pass AnTT. The linked Rattle build runs separately.
 
 | Pinned code | Domain | Postconditions | Checkers | Median |
 | --- | --- | ---: | --- | ---: |
-| [TypeScript 2014, max and min](https://github.com/microsoft/TypeScript/blob/85ead1e043a7c9102af81510166d865bcbc46de0/src/services/core/mathPrototype.ts#L5-L11) | uint32 | 8 | Z3, AnTT | 612 ms |
-| [VS Code, clamp](https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/numbers.ts#L8-L10) | ordered uint32 bounds | 5 | Z3, AnTT | 635 ms |
-| [Three.js, clamp](https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L43-L47) | ordered uint32 bounds | 5 | Z3, AnTT | 693 ms |
-| [date-fns, hoursToMinutes](https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/hoursToMinutes/index.ts#L20-L22) | whole hours from 0 to 71,582,788 | 2 | Z3, AnTT | 496 ms |
-| VS Code, clamp | finite values and ordered finite bounds | 5 | Z3 | 327 ms |
-| Three.js, clamp | finite values and ordered finite bounds | 5 | Z3 | 274 ms |
-| [Ky, isNonNegativeNumber](https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L8) | numbers plus a non-number case | 4 | Z3 | 31 ms |
+| [TypeScript 2014, max and min](https://github.com/microsoft/TypeScript/blob/85ead1e043a7c9102af81510166d865bcbc46de0/src/services/core/mathPrototype.ts#L5-L11) | uint32 | 8 | Z3, AnTT | 517 ms |
+| [VS Code, clamp](https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/numbers.ts#L8-L10) | ordered uint32 bounds | 5 | Z3, AnTT | 594 ms |
+| [Three.js, clamp](https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L43-L47) | ordered uint32 bounds | 5 | Z3, AnTT | 575 ms |
+| [date-fns, hoursToMinutes](https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/hoursToMinutes/index.ts#L20-L22) | whole hours from 0 to 71,582,788 | 2 | Z3, AnTT | 417 ms |
+| VS Code, clamp | finite values and ordered finite bounds | 5 | Z3 | 269 ms |
+| Three.js, clamp | finite values and ordered finite bounds | 5 | Z3 | 257 ms |
+| [Ky, isNonNegativeNumber](https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L8) | numbers plus a non-number case | 4 | Z3 | 30 ms |
 
-[Raw timings](results.json) are five sequential runs per row on macOS arm64 with Bun 1.5.0 and Z3 4.15.4. Timings include parsing the entire file, translation, launching checkers and proof checks. They exclude setup, fetching, patching, native compilation and counterexample replay. Timing varies with the formula. The separate `frameCount` round-trip claim took around 35 seconds on this machine. A solver timeout fails the run.
+[Raw timings](results.json) are five sequential runs per row on macOS arm64 with Bun 1.5.0 and Z3 4.15.4. Timings include parsing the entire file, translation, launching checkers and proof checks. They exclude setup, fetching, patching, edit comparisons, native compilation and counterexample replay. Timing varies with the formula. The separate `frameCount` round-trip claim took around 35 seconds on this machine. A solver timeout fails the run.
 
 ## Counterexamples
 

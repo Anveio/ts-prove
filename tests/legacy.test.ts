@@ -52,3 +52,25 @@ test("CI detects deleted claims, including with old declaration syntax", () => {
     expect(JSON.parse(p.stdout.toString()).error).toMatch(/mismatched|needs explicit/);
   }
 });
+
+test("an old internal module cannot capture a same-name top-level numeric import", () => {
+  const file = resolve("values.ts");
+  const includes = new Map([[file, "export const limit = 2;"]]);
+  const code =
+    "import {limit} from './values.ts';\nmodule Old { const limit = 1;\n" +
+    "/** @ensures result === 2 */\nexport function value(){return limit;} }";
+  expect(() => parse("app.ts", code, includes)).toThrow(/Shadowed numeric import/);
+});
+test("CR-only sources work and malformed trailing contract tags fail", () => {
+  const code = "/**\r * @requires n > 0\r * @ensures result > 0\r */\rfunction f(n:number){return n;}";
+  expect(check(parse("app.ts", code)[0]).claims).toBe(1);
+  expect(() => parse("app.ts", code.replace("result > 0", "result > 0 @"))).toThrow(/Malformed tag/);
+});
+
+test("a JS declaration must keep its original parameter types visible to TypeScript", () => {
+  const docs = "/** @param {number} x */\n";
+  const proof = "/** @ensures Object.is(result,x) */\n";
+  const body = "function same(x){return x;}";
+  expect(() => parse("input.js", docs + proof + body)).toThrow(/original JSDoc/);
+  expect(check(parse("input.js", proof + docs + body)[0]).claims).toBe(1);
+});

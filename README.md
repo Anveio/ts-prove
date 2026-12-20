@@ -48,7 +48,7 @@ Point the checker at a file in another checkout with `bun run check ../app/src/r
 - **Native Rattle** verifies a generated, linked program on Linux x86-64. [The workflow](.github/workflows/verdict.yml) builds [the translated bodies](bench/generated.rt) with proofs enabled and an empty axiom list. It also checks that a broken return is rejected. Use `--native` with a bootstrapped `RATTLE_ROOT`. The `--require-rattle` flag requires translation and AnTT checks. Only `--native` runs the linked native build locally.
 - **Emit** writes proof inputs for inspection. It runs no checker. The manifest labels the actual checks.
 
-The parser and translation are trusted. Rattle checks its generated program. General floating-point and unknown-value contracts use Z3. A proof applies to the named body under its assumptions. It does not certify call sites, the whole repository, the TypeScript compiler or an arbitrary JavaScript runtime.
+The parser and translation are trusted. The [witness helper](src/witness.ts) is checked against its own four postconditions. The rest of the verifier is outside that proof. Rattle checks its generated program. General floating-point and unknown-value contracts use Z3. A proof applies to the named body under its assumptions. It does not certify call sites, the whole repository, the TypeScript compiler or an arbitrary JavaScript runtime.
 
 ## Older TypeScript
 
@@ -62,7 +62,7 @@ Reproduce with `bun run compat` using Node and npm. The full matrix downloads hi
 
 ## Production examples
 
-[The benchmark](bench/production.ts) fetches complete source files by commit and verifies SHA-256 digests. Removing just the inserted comments must recover the original bytes. [Five runs](bench/results.json) cover six distinct functions in five repositories. The two clamps are each checked twice.
+[The benchmark](bench/production.ts) fetches complete source files by commit and verifies SHA-256 digests. Removing just the inserted comments must recover the original bytes. [Five runs](bench/results.json) cover 6 of 44 callable bodies in five selected files from five repositories. The two clamps are each checked twice.
 
 | Source | What was checked |
 | --- | --- |

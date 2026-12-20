@@ -49,7 +49,7 @@ For a proof-enabled native build, follow the [Linux runner setup](../.github/wor
 
 ## 4. Expand only where the guarantee applies
 
-The numeric fragment supports ordinary function declarations, function-valued variables, internal modules and static methods. A JS function may use numeric JSDoc parameter types. Named numeric constants need an explicit source via `--include`. See the [agent guide](../AGENTS.md) for limits.
+The numeric fragment supports ordinary function declarations, function-valued variables, internal modules and static methods. A JS function may use numeric JSDoc parameter types. Put the contract block above the original JSDoc so the TypeScript compiler still sees its parameter declarations. Named numeric constants need an explicit source via `--include`. See the [agent guide](../AGENTS.md) for limits.
 
 For the oldest compilers, invoke `bun run check examples/ts08/invert.ts --legacy-bool`. Use this switch only for historical built-in `bool`. An alias in a modern codebase can mean something else.
 

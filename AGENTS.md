@@ -1,7 +1,7 @@
 # Adding contracts to an application
 
 1. Work in a separate clone of ts-prove. Keep the app's TypeScript version, package manager, compiler options and lockfile. Pick a pure function with an independently useful specification.
-2. Add only a JSDoc comment directly above a function, function-valued variable or static method. Preserve all existing logic. Use one `@requires` or `@ensures` per line. Parameters and `result` are in scope. Require at least one postcondition. Match the caller's actual domain, including zero, negatives and exceptional numbers.
+2. Add only a JSDoc comment directly above a function, function-valued variable or static method. Preserve all existing logic. If the function already has JSDoc, insert the contract block above it so TypeScript keeps its parameter types. Use one `@requires` or `@ensures` per line. Parameters and `result` are in scope. Require at least one postcondition. Match the caller's actual domain, including zero, negatives and exceptional numbers.
 3. Run `bun run check ../app/path.ts --json` and replay counterexamples in the app's tests. A failed claim can mean a bug, an invalid assumption or an overly strong requirement. Avoid changing a precondition solely to make a check pass.
 4. Use `--expect N --expect-claims M` to catch deletions. Add a type-correct negative control. Keep normal application tests. Publish exact counts of bodies, domains, claims and failed or unsupported cases.
 5. If exact integer migration is intended, use `u32(x)` or `index53(x)` explicitly for every number input. Run `bun run setup:antt` and `bun run check file.ts --require-rattle`. Use `--native` for a full Linux Rattle build. Keep emitted sources and the manifest available for review.

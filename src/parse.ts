@@ -64,14 +64,17 @@ function tags(sf: ts.SourceFile, n: ts.Node, seen: Set<number>): Tag[] {
   for (const r of ts.getLeadingCommentRanges(sf.text, n.getFullStart()) ?? []) {
     const raw = sf.text.slice(r.pos, r.end);
     if (!raw.startsWith("/**") || !/@(?:requires|ensures)\b/.test(raw)) continue;
-    const rows = raw.slice(3, -2).split(/\r?\n/);
+    const rows = raw.slice(3, -2).split(/\r\n|[\r\n\u2028\u2029]/);
     let inside = false,
       offset = r.pos + 3;
     for (const row of rows) {
       const text = row.replace(/^\s*\*?\s*/, "").trimEnd();
       if (text.startsWith("@")) {
         inside = false;
+        let consumed = 0;
         for (const m of text.matchAll(/@([A-Za-z][\w-]*)\b([^@]*)/g)) {
+          requireThat(m.index === consumed, "Malformed tag in contract block");
+          consumed += m[0].length;
           const key = m[1];
           if (key === "requires" || key === "ensures") {
             requireThat(m[2].trim(), "Empty @" + key);
@@ -99,8 +102,9 @@ function tags(sf: ts.SourceFile, n: ts.Node, seen: Set<number>): Tag[] {
               "Unrecognized @" + key + " in contract block",
             );
         }
+        requireThat(consumed === text.length, "Malformed tag in contract block");
       } else if (inside && text) throw Error("Write each contract on one line");
-      offset += row.length + (sf.text[offset + row.length] === "\r" ? 2 : 1);
+      offset += row.length + (sf.text.startsWith("\r\n", offset + row.length) ? 2 : 1);
     }
   }
   return all;
@@ -112,6 +116,9 @@ function namedConstant(sf: ts.SourceFile, name: string, includes: ReadonlyMap<st
     if (!imports || !ts.isNamedImports(imports)) continue;
     const binding = imports.elements.find((x) => x.name.text === name);
     if (!binding) continue;
+    // A nested namespace can bind the same spelling as a file-level import.
+    // Refuse ambiguous names instead of proving the wrong implementation.
+    requireThat(!hasBinding(sf, name, binding), "Shadowed numeric import " + name);
     const path = st.moduleSpecifier.text;
     requireThat(
       !st.importClause!.isTypeOnly && !binding.isTypeOnly && !st.attributes && /^\.{1,2}\//.test(path),
@@ -134,16 +141,18 @@ function namedConstant(sf: ts.SourceFile, name: string, includes: ReadonlyMap<st
       symbols.length === 1 && init && ts.isNumericLiteral(init),
       "Expected one exported numeric literal for " + name,
     );
+    requireThat(!/^0[0-9]/.test(init.getText()), "Ambiguous numeric import");
     return { name, file, value: Number(init.text), sha256: hash(text) };
   }
   throw Error("Unsupported free variable " + name);
 }
-function hasBinding(sf: ts.SourceFile, name: string) {
+function hasBinding(sf: ts.SourceFile, name: string, except?: ts.Node) {
   let shadowed = false;
   function visit(n: ts.Node) {
     if (ts.isIdentifier(n) && n.text === name) {
       const p = n.parent;
       if (
+        p !== except &&
         (p as ts.NamedDeclaration).name === n &&
         !ts.isPropertyAccessExpression(p) &&
         !ts.isPropertyAssignment(p) &&
@@ -214,7 +223,11 @@ function parseDefinition(
           : [],
       );
     requireThat(p.type || declared.length <= 1, "Ambiguous JSDoc type on " + name);
-    const type = p.type ?? declared[0] ?? ts.getJSDocType(p);
+    const type = p.type ?? ts.getJSDocType(p);
+    requireThat(
+      type || !declared.length,
+      "Place contracts above the original JSDoc to preserve @param types",
+    );
     const oldBool = type && ts.isTypeReferenceNode(type) && type.getText() === "bool";
     if (oldBool)
       requireThat(

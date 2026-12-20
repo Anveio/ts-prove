@@ -116,10 +116,20 @@ export function verifyNative(items: Result[]) {
     rmSync(tmp, { recursive: true, force: true });
   }
 }
+function nativeFiles(results: Result[]) {
+  const native = natives(results);
+  if (!native.length) return [];
+  return [
+    { file: "main.rt", text: program(native) },
+    { file: "antt-project.json", text: project },
+    { file: "src/Lib.antt", text: header + native.map((f) => f.proof).join("\n") },
+  ];
+}
 export function report(results: Result[], nativeChecked = false) {
   return {
     format: 1,
     nativeProgramChecked: nativeChecked,
+    nativeFiles: nativeFiles(results).map(({ file, text }) => ({ file, sha256: hash(text) })),
     functions: results.map(({ native, queries, checks, ...r }, i) => ({
       ...r,
       checks,
@@ -147,12 +157,10 @@ export function writeBundle(dir: string, items: Result[], nativeChecked = false)
   mkdirSync(dir, { recursive: true });
   const put = (file: string, text: string) => writeFileSync(join(dir, file), text, { flag: "wx" });
   items.forEach((r, i) => r.queries.forEach((q, j) => put("f" + i + "-" + j + ".smt2", q.smt)));
-  const native = natives(items);
-  if (native.length) {
-    put("main.rt", program(native));
+  const files = nativeFiles(items);
+  if (files.length) {
     mkdirSync(join(dir, "src"));
-    put("antt-project.json", project);
-    put("src/Lib.antt", header + native.map((f) => f.proof).join("\n"));
+    for (const { file, text } of files) put(file, text);
   }
   put("manifest.json", JSON.stringify(report(items, nativeChecked), null, 2) + "\n");
 }
