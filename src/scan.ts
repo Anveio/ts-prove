@@ -1,10 +1,9 @@
 import ts from "ts-parser";
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { assessBody, type ParseOptions } from "./parse.ts";
+import { assessBody, targetOf, type Target, type ParseOptions } from "./parse.ts";
 import { requireThat, type Sort } from "./ir.ts";
 
-type Target = ts.Statement | ts.MethodDeclaration;
 type Assessor = (sf: ts.SourceFile, n: Target, options: ParseOptions) => Sort;
 export type BodyRow = {
   line: number;
@@ -50,6 +49,13 @@ export function excluded(p: string) {
 function label(message: string) {
   if (/Expected number, boolean|Unsupported parameter type|Unsupported type|Parameter type/.test(message))
     return "parameter-type";
+  if (/Unsupported property/.test(message)) return "expression/property";
+  if (/Expected string|Expected like numeric|Cannot infer the type|Expected bigint/.test(message))
+    return "operand-type";
+  if (/Assignment requires|Unsupported assignment/.test(message)) return "assignment";
+  if (/Shadowed helper|helper expansion|Helper argument/.test(message)) return "helper";
+  if (/loop|branch continuations/i.test(message)) return "expansion-limit";
+  if (/decorated/i.test(message)) return "async-generator-decorator";
   if (/parameter|identifier/i.test(message)) return "parameter-shape";
   if (/synchronous/.test(message)) return "async-generator-decorator";
   if (/generic/.test(message)) return "generic-or-reserved";
@@ -89,6 +95,18 @@ function fileScope(n: ts.Node): boolean {
 }
 function feature(n: ts.Node, s: Set<string>) {
   const K = ts.SyntaxKind;
+  if (ts.isPostfixUnaryExpression(n) || ts.isPrefixUnaryExpression(n)) {
+    if (n.operator === K.PlusPlusToken || n.operator === K.MinusMinusToken) s.add("assignment");
+    if (n.operator === K.TildeToken) s.add("bitwise");
+  }
+  if (ts.isVariableDeclarationList(n) && n.flags & ts.NodeFlags.Using) s.add("using");
+  if (ts.isTemplateExpression(n)) s.add("template");
+  if (ts.isRegularExpressionLiteral(n)) s.add("regexp");
+  if (ts.isTypeOfExpression(n)) s.add("typeof");
+  if (ts.isBreakStatement(n) || ts.isContinueStatement(n)) s.add("break-continue");
+  if (ts.isSpreadAssignment(n) || ts.isSpreadElement(n)) s.add("spread");
+  if (ts.isCallExpression(n) && ts.isIdentifier(n.expression)) s.add("direct-call");
+  if (ts.isBinaryExpression(n) && n.operatorToken.kind === K.InstanceOfKeyword) s.add("instanceof");
   switch (n.kind) {
     case K.AwaitExpression:
     case K.AsyncKeyword:
@@ -225,8 +243,12 @@ export function scanText(
       if (n.asteriskToken) features.add("generator");
       if (ts.isArrowFunction(n)) features.add("arrow");
       if (ts.isMethodDeclaration(n)) features.add("method");
+      if (ts.isConstructorDeclaration(n)) features.add("class-constructor");
+      if (ts.isGetAccessor(n) || ts.isSetAccessor(n)) features.add("accessor");
+      if (owner) features.add("nested");
       if (owner) owner.add("nested-function");
-      const entry = target(n);
+      const historical = assess !== assessBody;
+      const entry = historical ? target(n) : targetOf(n);
       const pos = sf.getLineAndCharacterOfPosition(n.getStart(sf));
       const candidate: BodyRow = {
         line: pos.line + 1,
@@ -239,7 +261,7 @@ export function scanText(
         features: [],
       };
       if (!entry) candidate.reason = "declaration/" + ts.SyntaxKind[n.kind];
-      else if (!fileScope(entry)) candidate.reason = "nested";
+      else if (historical && !fileScope(entry)) candidate.reason = "nested";
       else {
         try {
           candidate.sort = assess(sf, entry, options);

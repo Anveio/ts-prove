@@ -43,7 +43,7 @@ export function lower(d: Definition, id = 0): Native {
   const width = indexWidth(d);
   requireThat(width, "Use u32 or index53 on every numeric argument for the Rattle backend");
   requireThat(
-    d.body.sort === "number" && d.returns.op === "true",
+    d.body.sort === "number" && d.returns.op === "true" && (!d.bounded || d.bounded.op === "true"),
     "Native proofs require numeric, total returns",
   );
   const limit = 2 ** width - 1,
@@ -75,6 +75,42 @@ export function lower(d: Definition, id = 0): Native {
     const [lhs, rhs] = e.op.startsWith(">") ? [b, a] : [a, b];
     return { lhs, rhs, op: e.op === "===" ? "≡" : e.op.length === 1 ? "<" : "≤" };
   }
+  function branch(c: Expr, yes: Tree, no: Tree): Tree {
+    requireThat(--budget > 0, "Native expansion limit reached");
+    if (c.op === "true" || c.op === "false") return c.op === "true" ? yes : no;
+    if (c.op === "!") return branch(c.args[0], no, yes);
+    if (c.op === "&&") return branch(c.args[0], branch(c.args[1], yes, no), no);
+    if (c.op === "||") return branch(c.args[0], yes, branch(c.args[1], yes, no));
+    if (c.op === "truthy")
+      return branch(
+        {
+          op: ">",
+          sort: "boolean",
+          args: [c.args[0], { op: "literal", sort: "number", value: 0, args: [] }],
+        },
+        yes,
+        no,
+      );
+    const test = compare(c);
+    requireThat(
+      !test.lhs.bounds.length && !test.rhs.bounds.length,
+      "Branch on simple operands for the native backend",
+    );
+    if (test.op === "≡") {
+      // Split trichotomy with strict inequalities so that each complement
+      // remains a single omega proposition on every reachable path.
+      return {
+        test: { ...test, op: "<" },
+        yes: no,
+        no: {
+          test: { lhs: test.rhs, rhs: test.lhs, op: "<" },
+          yes: no,
+          no: yes,
+        },
+      };
+    }
+    return { test, yes, no };
+  }
   function number(e: Expr, result?: Value): Tree {
     requireThat(--budget > 0, "Native expansion limit reached");
     if (e.op === "arg") return leaf(names[e.value!]);
@@ -87,15 +123,14 @@ export function lower(d: Definition, id = 0): Native {
       requireThat(result, "Unexpected result reference");
       return { leaf: result };
     }
-    if (e.op === "if") {
-      const test = compare(e.args[0]);
-      requireThat(
-        test.op !== "≡" && !test.lhs.bounds.length && !test.rhs.bounds.length,
-        "Branch on a simple order comparison for the native backend",
-      );
-      return { test, yes: number(e.args[1], result), no: number(e.args[2], result) };
-    }
-    if (["abs", "trunc", "floor", "ceil"].includes(e.op)) return number(e.args[0], result);
+    if (e.op === "if") return branch(e.args[0], number(e.args[1], result), number(e.args[2], result));
+    if (e.op === "sign")
+      return flat(number(e.args[0], result), (x) => ({
+        test: { lhs: { text: "0", bounds: [] }, rhs: x, op: "<" },
+        yes: leaf("1", x.bounds),
+        no: leaf("0", x.bounds),
+      }));
+    if (["abs", "trunc", "floor", "ceil", "round"].includes(e.op)) return number(e.args[0], result);
     requireThat(["min", "max", "+", "-", "*"].includes(e.op), "Unsupported native operation " + e.op);
     if (e.op === "*")
       requireThat(
@@ -122,9 +157,9 @@ export function lower(d: Definition, id = 0): Native {
       }),
     );
   }
-  const pre = d.requires
-    .flatMap((c) => terms(c.expr))
-    .filter((e) => !(e.op === (width === 32 ? "u32" : "index53") && e.args[0].op === "arg"));
+  const pre = [...(d.assumptions ?? []).flatMap(terms), ...d.requires.flatMap((c) => terms(c.expr))].filter(
+    (e) => !(e.op === (width === 32 ? "u32" : "index53") && e.args[0].op === "arg"),
+  );
   for (const p of pre)
     requireThat(
       ["===", "<", ">", "<=", ">="].includes(p.op) &&

@@ -1,0 +1,2017 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "total": {
+    "repositories": 24,
+    "files": 40,
+    "bodies": 47,
+    "postconditions": 142,
+    "checkedQueries": 195,
+    "counterexamplesReplayed": 47,
+    "translations": 5,
+    "paths": 18,
+    "anttDeclarations": 24
+  },
+  "records": [
+    {
+      "id": "vscode/sizeOf",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/base/common/qrCode.ts#L83",
+      "sha256": "be5293cdff783c125580ee521dcb91752062f149ab4a889d3a31a382b2a5dfc1",
+      "annotatedSha256": "bba62ae1d4fe04f4720b2f1354cbe9b9f69501688aaf771ef575f526d9a3f809",
+      "requires": "u32(version) && 1 <= version && version <= 40",
+      "ensures": [
+        "21 <= result",
+        "result <= 177",
+        "!(version === 1) || result === 21",
+        "!(version === 40) || result === 177"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "translation": "verified0",
+      "paths": 1,
+      "anttDeclarations": 3,
+      "control": {
+        "given": "version===1",
+        "refuted": "result<21",
+        "status": "replayed",
+        "model": {
+          "version": "1",
+          "result": "21"
+        },
+        "file": "counterexamples/c0.smt2",
+        "sha256": "f01ef5e62295f7713c1aa721e4aca0756e5ba27ffd6cf56c2fe02eb0eb9d6ff5"
+      }
+    },
+    {
+      "id": "next/getStaleTimeMs",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/client/components/segment-cache/cache.ts#L122",
+      "sha256": "faf53b07fe794758e9fa809611d7c1b45c50b686851eebfffd3f26099dc5251f",
+      "annotatedSha256": "e23b1cca31f42e01ac508953a39aa5b21361176cb3b148ae67e5feac8dedac85",
+      "requires": "u32(staleTimeSeconds) && staleTimeSeconds <= 4294967",
+      "ensures": [
+        "30000 <= result",
+        "result <= 4294967000",
+        "!(staleTimeSeconds <= 30) || result === 30000",
+        "!(30 < staleTimeSeconds) || result === staleTimeSeconds * 1000"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "translation": "verified1",
+      "paths": 2,
+      "anttDeclarations": 4,
+      "control": {
+        "given": "staleTimeSeconds===0",
+        "refuted": "result===0",
+        "status": "replayed",
+        "model": {
+          "staleTimeSeconds": "-0",
+          "result": "30000"
+        },
+        "file": "counterexamples/c1.smt2",
+        "sha256": "ee6593403e3dad899cc24f28e7789fa01063c4ccdf6b42e52f220ca21232a3c3"
+      }
+    },
+    {
+      "id": "remotion/clampFrameToCompositionRange",
+      "source": "https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/timeline-position-state.ts#L63",
+      "sha256": "432da89f1d32a2cac49553602e5d4fcd22a508afae1c9a92b43ca74aa6ba60c3",
+      "annotatedSha256": "c2c8279c68613d5e6dd80b653e7118fba93460c44792987c1ec74fb0a86a380f",
+      "requires": "u32(frame) && u32(durationInFrames) && 1 <= durationInFrames",
+      "ensures": [
+        "result < durationInFrames",
+        "result <= frame",
+        "!(frame < durationInFrames) || result === frame",
+        "!(durationInFrames <= frame) || result + 1 === durationInFrames"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "translation": "verified2",
+      "paths": 8,
+      "anttDeclarations": 10,
+      "control": {
+        "given": "frame===10&&durationInFrames===10",
+        "refuted": "result===frame",
+        "status": "replayed",
+        "model": {
+          "frame": "10",
+          "durationInFrames": "10",
+          "result": "9"
+        },
+        "file": "counterexamples/c2.smt2",
+        "sha256": "3f7bce447affb98b107d89d80707e8f5fd4860984d133b2ce496d10ea232f670"
+      }
+    },
+    {
+      "id": "reactspring/clamp",
+      "source": "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/shared/src/clamp.ts#L1",
+      "sha256": "7b080ab42cdf0aa89733030ebc711ffb77db0735a15e1c2c2a54bd51258499be",
+      "annotatedSha256": "0048dcbcb1cdd4792ff2578103d7bb1fe630392c386cb8401ef64add6329eb2e",
+      "requires": "u32(min) && u32(max) && u32(v) && min <= max",
+      "ensures": [
+        "min <= result",
+        "result <= max",
+        "!(v < min) || result === min",
+        "!(max < v) || result === max"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "translation": "verified3",
+      "paths": 4,
+      "anttDeclarations": 6,
+      "control": {
+        "given": "v===2&&min===0&&max===1",
+        "refuted": "result===v",
+        "status": "replayed",
+        "model": {
+          "min": "-0",
+          "max": "1",
+          "v": "2",
+          "result": "1"
+        },
+        "file": "counterexamples/c3.smt2",
+        "sha256": "032047a714798015f8a9216d89f767879146421a05cac44b5fe8a190e2ffed9d"
+      }
+    },
+    {
+      "id": "vscode/clamp",
+      "source": "https://github.com/microsoft/vscode/blob/281d13b6dbb0010824c5a15b782d9f71639e9008/src/vs/editor/common/config/editorOptions.ts#L1350",
+      "sha256": "d23399a1533267652495a8c5fa68a3baf49bb9ac3c8d879eb59bf0eb3e047ed8",
+      "annotatedSha256": "cb0911fb54d5d838cff2cbdf657fad7f25bb17dc3f49486f8bb448a05ee1bba7",
+      "requires": "u32(n) && u32(min) && u32(max) && min <= max",
+      "ensures": [
+        "min <= result",
+        "result <= max",
+        "!(n < min) || result === min",
+        "!(max < n) || result === max"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "translation": "verified4",
+      "paths": 3,
+      "anttDeclarations": 5,
+      "control": {
+        "given": "n===1&&min===2&&max===3",
+        "refuted": "result===n",
+        "status": "replayed",
+        "model": {
+          "n": "1",
+          "min": "2",
+          "max": "3",
+          "result": "2"
+        },
+        "file": "counterexamples/c4.smt2",
+        "sha256": "696f291053f1d298165954e1e521c61ebfe01a62aab1accd2480ccefb04bf4ee"
+      }
+    },
+    {
+      "id": "ky/isObject",
+      "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L2",
+      "sha256": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
+      "annotatedSha256": "1504420f2baaad63dc64bc1eb9abe75769f4f5e6418c8f4bbd3f6cf08d85880b",
+      "requires": "",
+      "ensures": [
+        "!result || value !== null",
+        "!Array.isArray(value) || result",
+        "typeof value !== 'function' || !result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===null",
+        "refuted": "result === (typeof value === 'object')",
+        "status": "replayed",
+        "model": {
+          "value": "null",
+          "result": "false"
+        },
+        "file": "counterexamples/c5.smt2",
+        "sha256": "1fcdade3a79a70be1bcf6be6209271477e2ac3a4472523fe5f28750b528567f9"
+      }
+    },
+    {
+      "id": "ky/isNonArrayObject",
+      "source": "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/utils/is.ts#L5",
+      "sha256": "9acfed2fe3a3ba5230dc68fe5d3a5b2f9f0b96d5a737e4766733ffc6bd8bd084",
+      "annotatedSha256": "ac278130556a7171b7aa590d21353af1ec34741ecd5f992ff20bc6883512dca5",
+      "requires": "",
+      "ensures": [
+        "!result || value !== null",
+        "!result || !Array.isArray(value)",
+        "!result || typeof value === 'object'",
+        "value===null || typeof value!=='object' || Array.isArray(value) || result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "Array.isArray(value)",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "<array 2>",
+          "result": "false"
+        },
+        "file": "counterexamples/c6.smt2",
+        "sha256": "f2940f1a33432f2684f0195ce04ddfb4b3200cd2c09bbf3d40200cab08e71b95"
+      }
+    },
+    {
+      "id": "query/isValidTimeout",
+      "source": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/utils.ts#L146",
+      "sha256": "67a9bcc82028b1790d21b84e53ff13823356e4cab9beb3902e35304a66bd0ff1",
+      "annotatedSha256": "6e0a81870c707f179652f7bcfabc8328d00e3e26cf091db9e8f544a467033db6",
+      "requires": "",
+      "ensures": [
+        "!result || Number.isFinite(value)",
+        "!result || (typeof value === 'number' && value >= 0)",
+        "value !== 0 || result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===Infinity",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "Infinity",
+          "result": "false"
+        },
+        "file": "counterexamples/c7.smt2",
+        "sha256": "673aa050cf577199f7d5459ff608b438bd19a9010f8ab37279b3c5d7ef1f9472"
+      }
+    },
+    {
+      "id": "typescript/isArray",
+      "source": "https://github.com/microsoft/TypeScript/blob/c63de15a992d37f0d6cec03ac7631872838602cb/src/compiler/core.ts#L1750",
+      "sha256": "1512daf31972388d2c43d07b96ee202f659ba8e74e356b8f01d1f6e92192e92c",
+      "annotatedSha256": "24a2a5fb6ea59e73fa07b8aed0d6929fc70a11584baa8f014cb11cbe57000ec4",
+      "requires": "",
+      "ensures": [
+        "!result || typeof value==='object'",
+        "!result || value!==null",
+        "typeof value!=='function' || !result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===null",
+        "refuted": "result===(typeof value==='object')",
+        "status": "replayed",
+        "model": {
+          "value": "null",
+          "result": "false"
+        },
+        "file": "counterexamples/c8.smt2",
+        "sha256": "03184c948edea65138c359d29cad28a3314b1e7460a27a7e5d0c703f0a8c8c18"
+      }
+    },
+    {
+      "id": "typescript/isNumber",
+      "source": "https://github.com/microsoft/TypeScript/blob/c63de15a992d37f0d6cec03ac7631872838602cb/src/compiler/core.ts#L1773",
+      "sha256": "1512daf31972388d2c43d07b96ee202f659ba8e74e356b8f01d1f6e92192e92c",
+      "annotatedSha256": "38f3768de0e35947447ec0c47b9d79f1a377823ade52f908a570b991d10ad7ea",
+      "requires": "",
+      "ensures": [
+        "!Number.isNaN(x) || result",
+        "!Number.isInteger(x) || result",
+        "!result || typeof x==='number'"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "Number.isNaN(x)",
+        "refuted": "!result||Number.isFinite(x)",
+        "status": "replayed",
+        "model": {
+          "x": "NaN",
+          "result": "true"
+        },
+        "file": "counterexamples/c9.smt2",
+        "sha256": "aee443fa7eabd222d91f81a439ea0c575a234e1eee96ee1d83c2387435e64c62"
+      }
+    },
+    {
+      "id": "is/isFalsy",
+      "source": "https://github.com/sindresorhus/is/blob/e9c026c611c1160eaad50da00be4e676b626018f/source/index.ts#L620",
+      "sha256": "0a52c323413367a0a71c1d45b148b34de8e77173f35e4d273642e5a8e9118cb2",
+      "annotatedSha256": "7e423c291b9a82d6c9e5b176a49a306dc0f9d040b96abd971c1e8d5280bdbb45",
+      "requires": "",
+      "ensures": [
+        "!Array.isArray(value)||!result",
+        "value!==0n||result",
+        "value!==''||result",
+        "!Number.isNaN(value)||result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===0n",
+        "refuted": "!result",
+        "status": "replayed",
+        "model": {
+          "value": "0n",
+          "result": "true"
+        },
+        "file": "counterexamples/c10.smt2",
+        "sha256": "17c5f7ed1021227ac01619428f6cf845624e1493981ba67d97485cfef70d7839"
+      }
+    },
+    {
+      "id": "is/isFiniteNumber",
+      "source": "https://github.com/sindresorhus/is/blob/e9c026c611c1160eaad50da00be4e676b626018f/source/index.ts#L625",
+      "sha256": "0a52c323413367a0a71c1d45b148b34de8e77173f35e4d273642e5a8e9118cb2",
+      "annotatedSha256": "94adb6a79fbbd7de449f405cd764ccc4f615eebf46d28526dfd74e8d536c9210",
+      "requires": "",
+      "ensures": [
+        "!result || typeof value==='number'",
+        "!result || !Number.isNaN(value)",
+        "!Number.isSafeInteger(value) || result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===Infinity",
+        "refuted": "result===(typeof value==='number')",
+        "status": "replayed",
+        "model": {
+          "value": "Infinity",
+          "result": "false"
+        },
+        "file": "counterexamples/c11.smt2",
+        "sha256": "c667b672616907b683077dd0e261b268d3653f6a54b66515257993fbbe648120"
+      }
+    },
+    {
+      "id": "pattern/isBigInt",
+      "source": "https://github.com/gvergnaud/ts-pattern/blob/05e20b6698228090ed3d86039db75a81eca2a673/src/patterns.ts#L755",
+      "sha256": "501a6ae6ee5870f689abf4f30da9b0216a0387bf965d5fd69e26a872bb236e04",
+      "annotatedSha256": "6de79eb697f679ac3ceca94545c0193c3d71279779785572eb2687416493efb9",
+      "requires": "",
+      "ensures": [
+        "!result || !Number.isInteger(x)",
+        "x!==0n || result",
+        "!result || typeof x==='bigint'"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "x===0n",
+        "refuted": "!result",
+        "status": "replayed",
+        "model": {
+          "x": "0n",
+          "result": "true"
+        },
+        "file": "counterexamples/c12.smt2",
+        "sha256": "b0df8bbfb519560d816b5258dddcf747f2d49dee7016252dbc3e5f68b09a0fac"
+      }
+    },
+    {
+      "id": "nest/isUndefined",
+      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/utils/shared.utils.ts#L1",
+      "sha256": "307cba2737459c7cd3772f056d25fcdf03ac833f7938823a2d00678cef62604a",
+      "annotatedSha256": "69719c90a3fe107e6e87958ec3cb7b5dfd8e9c936e1dd1cafec13dc9d62bada6",
+      "requires": "",
+      "ensures": [
+        "result===(obj===undefined)",
+        "obj!==null||!result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "obj===null",
+        "refuted": "result===(obj==null)",
+        "status": "replayed",
+        "model": {
+          "obj": "null",
+          "result": "false"
+        },
+        "file": "counterexamples/c13.smt2",
+        "sha256": "6eef1932629047cee87162aa5aa7ca511e13143cbf262016532bf82d2d2a9143"
+      }
+    },
+    {
+      "id": "trpc/isObject",
+      "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/utils.ts#L34",
+      "sha256": "1d9046fd7947ad8d02dbacf7a347322de3ec2d259d0aab2d7b2793df617572fc",
+      "annotatedSha256": "6f1579cdcfac90ed94303c026f948c667875ebc483413b49565ed3e94815d488",
+      "requires": "",
+      "ensures": [
+        "!result||!Array.isArray(value)",
+        "!result||value!==null",
+        "!result||typeof value==='object'"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "Array.isArray(value)",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "<array 2>",
+          "result": "false"
+        },
+        "file": "counterexamples/c14.smt2",
+        "sha256": "c992f3b6d311e6bc6cd8bd387a7da37fefa15b61ce5405e0c81b2d39e45e4151"
+      }
+    },
+    {
+      "id": "trpc/resolvePathSeparator",
+      "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/http/pathSeparator.ts#L18",
+      "sha256": "62c7f29d0d1c31e423467d4f09245c2a97d33a1daa5992a08430a36bec6ad161",
+      "annotatedSha256": "b3ca0b87c24b7861391ae90c3828a69b1779e72b2b77483148053da681c45d22",
+      "requires": "",
+      "ensures": [
+        "value!==undefined||result==='.'",
+        "value===undefined||result===value",
+        "result!==undefined"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===undefined",
+        "refuted": "result===value",
+        "status": "replayed",
+        "model": {
+          "value": "undefined",
+          "result": "\".\""
+        },
+        "file": "counterexamples/c15.smt2",
+        "sha256": "2f02e2647061bfbaab15e80f364089180e11d551dacae790696046e198d4ffef"
+      }
+    },
+    {
+      "id": "zod/nullish",
+      "source": "https://github.com/colinhacks/zod/blob/a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f/packages/zod/src/v4/core/util.ts#L327",
+      "sha256": "2f7b6949509bfb7d36bcc68e52d846d4d54d289c0836e096ef428c3b43c81d8f",
+      "annotatedSha256": "3440ca05e1e7fadf3919a1216da5ef384fecef85e931608f6707d2c7139465fc",
+      "requires": "",
+      "ensures": [
+        "result===(input==null)",
+        "input!==false||!result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "input===0",
+        "refuted": "result===!input",
+        "status": "replayed",
+        "model": {
+          "input": "-0",
+          "result": "false"
+        },
+        "file": "counterexamples/c16.smt2",
+        "sha256": "b8a66f64be965af214d8ff6c743f7e477e1fc11783da028f736ee7b37e2425e3"
+      }
+    },
+    {
+      "id": "angular/isPrimitiveValue",
+      "source": "https://github.com/angular/angular/blob/8fcdd696dbbdf86276eeb8afe25413fa11e76115/packages/core/src/debug/debug_node.ts#L415",
+      "sha256": "df414c0e7d7a94ae0a58a241be9b2f2aaa702269e5ca1c4f7289105e8bb58323",
+      "annotatedSha256": "c0ed777e9a05cf6ff272d5a85589c2844981c0144d58695c75b23421044d819b",
+      "requires": "",
+      "ensures": [
+        "!result||!Array.isArray(value)",
+        "!Number.isNaN(value)||result",
+        "value!==null||result",
+        "value!==undefined||!result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===1n",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "1n",
+          "result": "false"
+        },
+        "file": "counterexamples/c17.smt2",
+        "sha256": "c2b812ad91195eb0a4e94758e538a404e1e0cea06e3ef9a3b22b8eb2bf915bec"
+      }
+    },
+    {
+      "id": "rxjs/defaultCompare",
+      "source": "https://github.com/ReactiveX/rxjs/blob/aa809af2ec0a51475253c9be17aeb42e1206215e/packages/rxjs/src/distinct-until-changed.ts#L55",
+      "sha256": "c441d8aea074eee2d852f7c4ccc05010c5e1e60b3096f34a9569ba127f6238ce",
+      "annotatedSha256": "2e418e2d90e218abc987d8df4ae74a27e5221e36a6c9dac441aa0c515940985a",
+      "requires": "",
+      "ensures": [
+        "!result||typeof previous===typeof current",
+        "!Number.isNaN(previous)||!result",
+        "previous!==0||current!==0||result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "Number.isNaN(previous)&&Number.isNaN(current)",
+        "refuted": "result===Object.is(previous,current)",
+        "status": "replayed",
+        "model": {
+          "previous": "NaN",
+          "current": "NaN",
+          "result": "false"
+        },
+        "file": "counterexamples/c18.smt2",
+        "sha256": "96dbe51c72ffc78e04968fc059e969c7232806913c8b70a840d71d0167e88be5"
+      }
+    },
+    {
+      "id": "next/integer",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/build/analyze/graph-dump.ts#L54",
+      "sha256": "eec37bd2cb762af164865c5666f50d9682ce6bda3cac53d481d78a76c7869984",
+      "annotatedSha256": "9d5da4dc5116a4e0108c4b5e556228997fcb5fa7f0e22372d8d170e5caa50881",
+      "requires": "",
+      "ensures": [
+        "!result||Number.isInteger(value)",
+        "!result||limit>0",
+        "!result||value<=Number.MAX_SAFE_INTEGER"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===1&&limit===1",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "1",
+          "limit": "1",
+          "result": "false"
+        },
+        "file": "counterexamples/c19.smt2",
+        "sha256": "dbf3237ceac125d9034dc738c7e6df56fd65ac38afc9f429dada256e092bb6c8"
+      }
+    },
+    {
+      "id": "next/getValueType",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/build/static-paths/app.ts#L652",
+      "sha256": "abf8c3ee4c90d3fd913c2d6d9b0d3b2c82fdda2459474eb20cb8e75712443913",
+      "annotatedSha256": "6115744725104dfce05d8f2d340a777013aaf0b3af3ef2c8a1d1ce03d73239b0",
+      "requires": "",
+      "ensures": [
+        "value!==null||result==='null'",
+        "!Array.isArray(value)||result==='array'",
+        "!Number.isInteger(value)||result==='number'"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===null",
+        "refuted": "result===typeof value",
+        "status": "replayed",
+        "model": {
+          "value": "null",
+          "result": "\"null\""
+        },
+        "file": "counterexamples/c20.smt2",
+        "sha256": "3eb65285066e9608efc362aa01c507a304acdc08fe2e511af8ecf957568467c8"
+      }
+    },
+    {
+      "id": "next/isTerminalEditor",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/next-devtools/server/launch-editor.ts#L33",
+      "sha256": "5f7ab3e497c9ea836880f4db272b35eaa2f962e4367613fe8b08e51e30d666bb",
+      "annotatedSha256": "926bce658e0435314c9f0a4e20c8b7f9d50bcceb0c04eb0eb20687fd383152a8",
+      "requires": "",
+      "ensures": [
+        "editor!=='nvim'||result",
+        "editor!=='nano'||result",
+        "editor!=='code'||!result",
+        "!result||editor.length>0"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "editor==='VIM'",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "editor": "\"VIM\"",
+          "result": "false"
+        },
+        "file": "counterexamples/c21.smt2",
+        "sha256": "6751c56a618874443c6afef0c3ac0795a8618187ad46e7a8716306f5e95f33ef"
+      }
+    },
+    {
+      "id": "next/limitUntrustedHeaderValueForLogs",
+      "source": "https://github.com/vercel/next.js/blob/b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d/packages/next/src/server/app-render/action-handler.ts#L610",
+      "sha256": "401a4637a336f99b2c82eb3c42c09ae869cee69adb09b6677cb304196a93e689",
+      "annotatedSha256": "b0c93899adefa41b7199e56721e3f6f45a8cb7f12f11823cfa09633b0d88d6e1",
+      "requires": "",
+      "ensures": [
+        "result.length<=103",
+        "value.length>100||result===value",
+        "value.length<=100||result.endsWith('...')"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "returns",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value==='ok'",
+        "refuted": "result.endsWith('...')",
+        "status": "replayed",
+        "model": {
+          "value": "\"ok\"",
+          "result": "\"ok\""
+        },
+        "file": "counterexamples/c22.smt2",
+        "sha256": "939905b1653512df82ebafba6aea5e71e96ca3a050a5e8152c40f773af5e076a"
+      }
+    },
+    {
+      "id": "remotion/validatePreferredEffectBackend",
+      "source": "https://github.com/remotion-dev/remotion/blob/f7bf0e882db6f7b06e0069bb418c6792f1ec2473/packages/core/src/effects/validate-preferred-effect-backend.ts#L2",
+      "sha256": "bcd257436c28cc059c0e06f38ad007dea0dda196fae5852cae1128873c87924f",
+      "annotatedSha256": "89b197212a55ec6f1a9b90b3514241621bd9f0b56fdd4bf091c65293925880bd",
+      "requires": "value==='auto'||value==='webgpu'||value==='webgl2'||value==='2d'",
+      "ensures": [
+        "result===value",
+        "typeof result==='string'"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "returns",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value==='2d'",
+        "refuted": "result!=='2d'",
+        "status": "replayed",
+        "model": {
+          "value": "\"2d\"",
+          "result": "\"2d\""
+        },
+        "file": "counterexamples/c23.smt2",
+        "sha256": "6a96ece88161fae3778992343fc2c2a32eabf5accd331920f67a174c424d15f5"
+      }
+    },
+    {
+      "id": "floating/getOppositeAxis",
+      "source": "https://github.com/floating-ui/floating-ui/blob/799dfa3c01a50f6e777ea5bf543e5d9865f4cc9c/packages/utils/src/index.ts#L72",
+      "sha256": "13189eec7b07b50a753fc0b4ccb4fdb364f8f221083064a4d194b05fa4c91fa4",
+      "annotatedSha256": "8ff252c5ea6c64d521500ebd7cd0482dce05a784d0fb682357f0b85d197d6ffa",
+      "requires": "",
+      "ensures": [
+        "result!==axis",
+        "result==='x'||result==='y'"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "axis==='x'",
+        "refuted": "result==='x'",
+        "status": "replayed",
+        "model": {
+          "axis": "\"x\"",
+          "result": "\"y\""
+        },
+        "file": "counterexamples/c24.smt2",
+        "sha256": "b68eefc8461e420f7fb84213e18cf6769bb7be72891dbda21e10406ce7340b2c"
+      }
+    },
+    {
+      "id": "floating/isNotNone",
+      "source": "https://github.com/floating-ui/floating-ui/blob/799dfa3c01a50f6e777ea5bf543e5d9865f4cc9c/packages/utils/src/dom.ts#L104",
+      "sha256": "883914ba9169c05e2f2ebed99a8b95947d0020ad33c905b449cefe0998fc4f9e",
+      "annotatedSha256": "38619fdb06c500600f81e64a723858ad4d8bfe2c28aa1e46316da475c3765a7a",
+      "requires": "",
+      "ensures": [
+        "!result||value.length>0",
+        "value!=='none'||!result",
+        "value!=='0'||result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===''",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "\"\"",
+          "result": "false"
+        },
+        "file": "counterexamples/c25.smt2",
+        "sha256": "64957e3900425e3160908750b07e2e11b33ca8f916a56aab7a2d9eeb65795b33"
+      }
+    },
+    {
+      "id": "hono/getSpecificity",
+      "source": "https://github.com/honojs/hono/blob/d21b2d8711dc2f88e45d86bf0fdbc0d910288965/src/helper/accepts/accepts.ts#L42",
+      "sha256": "a0a36a93ba4e82c08765f823a36f38db0e7b8f8c999816ffecb3c217a99447ad",
+      "annotatedSha256": "cc712ce8e33daf782a1a0cf38daea7599ed7faf37327a261d8706eef5afa1af5",
+      "requires": "",
+      "ensures": [
+        "result>=1&&result<=3",
+        "type!=='*'||result===1",
+        "type!=='text/plain'||result===3"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "type==='*'",
+        "refuted": "result===3",
+        "status": "replayed",
+        "model": {
+          "type": "\"*\"",
+          "result": "1"
+        },
+        "file": "counterexamples/c26.smt2",
+        "sha256": "3cd18ea8b64fb393759677224963ccd7e85edbd1a34ed692761decb2791add70"
+      }
+    },
+    {
+      "id": "date/validateWeekDate",
+      "source": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/parseISO/index.ts#L295",
+      "sha256": "feee234da18fb64d8cb9f9052934f687d4346dd68afd11c4d6684a7ed4cffb85",
+      "annotatedSha256": "695f1b4eb497b96e7da7a150be60c8ae69c271f14d9dc25eec487966ed008511",
+      "requires": "",
+      "ensures": [
+        "!result||week>0",
+        "!result||day<7",
+        "!(week===53&&day===6)||result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "_year===2020&&week===1&&day===0",
+        "refuted": "!result",
+        "status": "replayed",
+        "model": {
+          "_year": "2020",
+          "week": "1",
+          "day": "-0",
+          "result": "true"
+        },
+        "file": "counterexamples/c27.smt2",
+        "sha256": "51d28fd2448ebcb12090ce729492c0c593114c94bc14b8d2fc73f6c2fc4ce143"
+      }
+    },
+    {
+      "id": "date/validateTime",
+      "source": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/parseISO/index.ts#L299",
+      "sha256": "feee234da18fb64d8cb9f9052934f687d4346dd68afd11c4d6684a7ed4cffb85",
+      "annotatedSha256": "2e3a751fd626ca39b448557531ce4ed820e82a8102a890e13e2f88955a313c15",
+      "requires": "",
+      "ensures": [
+        "!result||hours<25",
+        "!result||hours!==24||(minutes===0&&seconds===0)",
+        "!result||seconds<60"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "hours===24&&minutes===0&&seconds===0",
+        "refuted": "!result||hours<24",
+        "status": "replayed",
+        "model": {
+          "hours": "24",
+          "minutes": "0",
+          "seconds": "0",
+          "result": "true"
+        },
+        "file": "counterexamples/c28.smt2",
+        "sha256": "40f521b128787c2adb0417ca4d3027c305a51919d46664299b5955fe2f3d1bc0"
+      }
+    },
+    {
+      "id": "date/validateTimezone",
+      "source": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/parseISO/index.ts#L318",
+      "sha256": "feee234da18fb64d8cb9f9052934f687d4346dd68afd11c4d6684a7ed4cffb85",
+      "annotatedSha256": "284f04a46d28a300182c917e18448f57481f5329ccefc735840ab369413c0f6c",
+      "requires": "",
+      "ensures": [
+        "!result||minutes>=0",
+        "!result||minutes<60",
+        "minutes!==59||result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "_hours===0&&minutes===59.5",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "_hours": "0",
+          "minutes": "59.5",
+          "result": "false"
+        },
+        "file": "counterexamples/c29.smt2",
+        "sha256": "c53b634ba0c8d4db68a81383e5357d41ad0bd72c2d505dcd4eacfdbe8962c6b6"
+      }
+    },
+    {
+      "id": "date/dayPeriodEnumToHours",
+      "source": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/src/parse/_lib/utils.ts#L113",
+      "sha256": "6ce804e83e1a1ba2a171742cfaa85d9ac6329f9fddc7a96dc524d7a64c5f7eda",
+      "annotatedSha256": "e9f2ffcb69148385775b497f6bb5526591b5e238670ac3c9f69da3d6ace3b673",
+      "requires": "",
+      "ensures": [
+        "result>=0&&result<24",
+        "dayPeriod!=='noon'||result===12",
+        "dayPeriod!=='midnight'||result===0"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "dayPeriod==='morning'",
+        "refuted": "result===0",
+        "status": "replayed",
+        "model": {
+          "dayPeriod": "\"morning\"",
+          "result": "4"
+        },
+        "file": "counterexamples/c30.smt2",
+        "sha256": "c5cf0e02229f4970bb84e9da0cf0b4a1cd524806c2c9c727d7502080d89a56d8"
+      }
+    },
+    {
+      "id": "pixi/sizeOf",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/utils/data/ViewableBuffer.ts#L160",
+      "sha256": "f4001af009dcab1fda79a020bb11ce214f9b7a6cfdb758c4d5b30a67f570eeed",
+      "annotatedSha256": "07efd2417705bc7f124881dd010bf7df71a35967cbaeea91a58c4446573e1de3",
+      "requires": "type==='int8'||type==='uint8'||type==='int16'||type==='uint16'||type==='int32'||type==='uint32'||type==='float32'",
+      "ensures": [
+        "result===1||result===2||result===4",
+        "type!=='uint16'||result===2",
+        "type!=='float32'||result===4"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "returns",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "type==='int8'",
+        "refuted": "result>=2",
+        "status": "replayed",
+        "model": {
+          "type": "\"int8\"",
+          "result": "1"
+        },
+        "file": "counterexamples/c31.smt2",
+        "sha256": "5cc62a757c56410a97aac57a7995e9bb1a65581064f61adeadf05c7663c6faf4"
+      }
+    },
+    {
+      "id": "pixi/getAlignmentOffset",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/scene/text/utils/canvasTextSplit.ts#L18",
+      "sha256": "f6babf04228a286d605b59683a86b805ea001741c6aaba44e2b2ab4367e90a47",
+      "annotatedSha256": "e7f877de55758c7e94a19057b48ea31933bc4ea56db2f67a6c12e13b92c0acf0",
+      "requires": "Number.isFinite(lineWidth)&&Number.isFinite(largestLine)&&0<=lineWidth&&lineWidth<=largestLine",
+      "ensures": [
+        "result>=0",
+        "result<=largestLine",
+        "alignment!=='left'||result===0"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "alignment==='right'&&lineWidth===5&&largestLine===10",
+        "refuted": "result===0",
+        "status": "replayed",
+        "model": {
+          "alignment": "\"right\"",
+          "lineWidth": "5",
+          "largestLine": "10",
+          "result": "5"
+        },
+        "file": "counterexamples/c32.smt2",
+        "sha256": "cde739c484e54c18cb6bf7a5be58e867d7829e5a7f94943b4b9a069a5aa27a3d"
+      }
+    },
+    {
+      "id": "pixi/isPow2",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/maths/misc/pow2.ts#L32",
+      "sha256": "e5268f660bcd9eb1202b13ab807a4b8fe9cb1bf9ce974b8ccaeb122bdbd73609",
+      "annotatedSha256": "9c2ce9de3920551e59703ce16c2dc47d0316bb232b622e50e8ac7ca0eedfa44a",
+      "requires": "",
+      "ensures": [
+        "!result||v!==0",
+        "v!==1||result",
+        "v!==2||result",
+        "v!==3||!result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "v===0.5",
+        "refuted": "!result||Number.isInteger(v)",
+        "status": "replayed",
+        "model": {
+          "v": "0.5",
+          "result": "true"
+        },
+        "file": "counterexamples/c33.smt2",
+        "sha256": "c46a06b181cdffb6fcf9886fdac30ca94a0aedfa8040958bb5dd88d1855c6097"
+      }
+    },
+    {
+      "id": "pixi/nextPow2",
+      "source": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/maths/misc/pow2.ts#L11",
+      "sha256": "e5268f660bcd9eb1202b13ab807a4b8fe9cb1bf9ce974b8ccaeb122bdbd73609",
+      "annotatedSha256": "36df4d1e36e967a12b606affb4f87e1baad5c84c62fece75bb32b4c6768c116d",
+      "requires": "Number.isInteger(v)&&v>=0&&v<=255",
+      "ensures": [
+        "result>=v",
+        "result<=256",
+        "v!==0||result===1"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "v===3",
+        "refuted": "result===v",
+        "status": "replayed",
+        "model": {
+          "v": "3",
+          "result": "4"
+        },
+        "file": "counterexamples/c34.smt2",
+        "sha256": "cbb9938c4eb377e16e5039438051a1d35cc23c1a5d7e7a5f6454ad3296d0c32a"
+      }
+    },
+    {
+      "id": "toolkit/clamp",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/bigint/clamp.ts#L45",
+      "sha256": "a993a5d5fd7951d9bc6e3f66f7c77a949f0e447a60dd93b62076c9fc0703b413",
+      "annotatedSha256": "444ad33113354c9ef7255ba827fa19b8e13db5e7bd29fc4c0174b234f299e6f3",
+      "requires": "bound2===undefined||bound1<=bound2",
+      "ensures": [
+        "bound2!==undefined||result<=bound1",
+        "bound2===undefined||result<=bound2",
+        "bound2===undefined||result>=bound1"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===9n&&bound1===5n&&bound2===undefined",
+        "refuted": "result===value",
+        "status": "replayed",
+        "model": {
+          "value": "9n",
+          "bound1": "5n",
+          "bound2": "undefined",
+          "result": "5n"
+        },
+        "file": "counterexamples/c35.smt2",
+        "sha256": "d68ec5fcd59c10ebc3d35b361a5dde1a1cf78bc81aa87dcd4a7ff049774c5a9b"
+      }
+    },
+    {
+      "id": "toolkit/inRange",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/bigint/inRange.ts#L46",
+      "sha256": "d7f0985db86e2d7b2b59fe9ef2ae876d73c21ca5b50749d45872d6c7b9bfe185",
+      "annotatedSha256": "0903218f8a307610743902e18bc24c83e91a2e13d89484f265aee9e707842f28",
+      "requires": "maximum===undefined?minimum>0n:minimum<maximum",
+      "ensures": [
+        "!result||(maximum===undefined?value>=0n&&value<minimum:value>=minimum&&value<maximum)",
+        "maximum===undefined||value!==minimum||result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "returns",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===4n&&minimum===1n&&maximum===4n",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "4n",
+          "minimum": "1n",
+          "maximum": "4n",
+          "result": "false"
+        },
+        "file": "counterexamples/c36.smt2",
+        "sha256": "615956d349426421bedfd6d1c13d097f7affae7081e734d42a0e4fc7ffaabb4a"
+      }
+    },
+    {
+      "id": "toolkit/isLength",
+      "source": "https://github.com/toss/es-toolkit/blob/84ae12b596ffd2460eddc4f9691fa4cb44d886e2/src/predicate/isLength.ts#L22",
+      "sha256": "c3ce1d4c8faf583251c6f3d3404c2a003a0d49c60ed295a29139fcd4de781f1f",
+      "annotatedSha256": "e9a6d46328f097b1a24c706206293aea4b307d1877373263a0ea5e6b5e3bb51e",
+      "requires": "",
+      "ensures": [
+        "!result||Number.isInteger(value)",
+        "!result||(typeof value==='number'&&value>=0)",
+        "value!==0||result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value===0.5",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "value": "0.5",
+          "result": "false"
+        },
+        "file": "counterexamples/c37.smt2",
+        "sha256": "793688e7ca3ac89cac1963d0fb6380c8cdd7fe0e260639c37d7525d19ae7e837"
+      }
+    },
+    {
+      "id": "radashi/inRange",
+      "source": "https://github.com/radashi-org/radashi/blob/3abe94b3660ae28caf9b7bf859a541b2fecea373/src/number/inRange.ts#L38",
+      "sha256": "ae59dc2abc8063f35c5f55c2da215885c4975be0efd415ff4dda2ef851dec8a5",
+      "annotatedSha256": "4c00467efcda1de814b8c74041708ac624a38f8e53caf64cac7a023a1c0f8291",
+      "requires": "",
+      "ensures": [
+        "start!==end||!result",
+        "!result||Number.isFinite(number)||number===-Infinity",
+        "!(start<end&&number===end)||!result"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "number===10&&start===0&&end===10",
+        "refuted": "result",
+        "status": "replayed",
+        "model": {
+          "number": "10",
+          "start": "-0",
+          "end": "10",
+          "result": "false"
+        },
+        "file": "counterexamples/c38.smt2",
+        "sha256": "04c579727079552f17792b205e0b143dc3a8ed3ed4399017049921b535a3de1e"
+      }
+    },
+    {
+      "id": "radashi/clamp",
+      "source": "https://github.com/radashi-org/radashi/blob/3abe94b3660ae28caf9b7bf859a541b2fecea373/src/number/clamp.ts#L21",
+      "sha256": "f962b5483ae9252f77b20dbb0f264027781857cd9ad61ea07ef86ac555b6bafa",
+      "annotatedSha256": "a367226bfa429c024e7d51797b5b09952d175c1e032897bf7a1513355a632e93",
+      "requires": "Number.isFinite(n)&&(min==null||Number.isFinite(min))&&(max==null||Number.isFinite(max))&&(min==null||max==null||min<=max)",
+      "ensures": [
+        "min==null||min<=result",
+        "max==null||result<=max",
+        "min!=null||max!=null||Object.is(result,n)"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "returns",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "min===null&&max===1&&n===5",
+        "refuted": "result===n",
+        "status": "replayed",
+        "model": {
+          "n": "5",
+          "min": "null",
+          "max": "1",
+          "result": "1"
+        },
+        "file": "counterexamples/c39.smt2",
+        "sha256": "c06292937b7996d31bc6eb1e0b7bd98f43fa649307cbc4ff436ce68cb3bfd448"
+      }
+    },
+    {
+      "id": "immer/normalizeSliceIndex",
+      "source": "https://github.com/immerjs/immer/blob/f7ed8c8f61d4bff2b91ad4876dcd36b4514ed8bc/src/plugins/arrayMethods.ts#L198",
+      "sha256": "ee525078b178d282335925b0e6be5350f8241bb486a76f1920b07637138aee5d",
+      "annotatedSha256": "019f3e74e5261078fc1fac92a6eb592889dcf34b42df93ee662fd2b4ec580c07",
+      "requires": "Number.isFinite(index)&&Number.isFinite(length)&&length>=0",
+      "ensures": [
+        "result>=0",
+        "result<=length",
+        "index<length||result===length"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "index===-1&&length===5",
+        "refuted": "result===0",
+        "status": "replayed",
+        "model": {
+          "index": "-1",
+          "length": "5",
+          "result": "4"
+        },
+        "file": "counterexamples/c40.smt2",
+        "sha256": "e063db9967738cdf9f5abb10136170cce7c6eddb09fa0cdb4878520713edaeda"
+      }
+    },
+    {
+      "id": "vite/convertBase",
+      "source": "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/vite/src/node/cli.ts#L177",
+      "sha256": "155f05f7756032972ab2ecf03b914f29541c4598f1a1c32c488409f367e2176c",
+      "annotatedSha256": "02f186d82355e2ab023e63632e42f8a4d01a599a0f3e9aa61a0d7f1d2dd51cb0",
+      "requires": "",
+      "ensures": [
+        "v!==0||result===''",
+        "v===0||Object.is(result,v)",
+        "result!==0"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "Object.is(v,-0)",
+        "refuted": "Object.is(result,v)",
+        "status": "replayed",
+        "model": {
+          "v": "-0",
+          "result": "\"\""
+        },
+        "file": "counterexamples/c41.smt2",
+        "sha256": "f530056327b4ee4fd6ac5d2ba890edfe328229955e921eea707d544a46286bd1"
+      }
+    },
+    {
+      "id": "vite/normalizeMaxWorkers",
+      "source": "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/vite/src/node/plugins/css.ts#L3434",
+      "sha256": "777610147d8dd828f198596ec2148769abcc594d674c05451fb6c318f8c443a3",
+      "annotatedSha256": "8bb201752dc9da1eac98b8aeb0ed957c423d53e6cea5031e569bf0ecac655ad6",
+      "requires": "",
+      "ensures": [
+        "maxWorker!==true||result===undefined",
+        "maxWorker!==undefined||result===0",
+        "typeof maxWorker!=='number'||Object.is(result,maxWorker)"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "maxWorker===true",
+        "refuted": "result===true",
+        "status": "replayed",
+        "model": {
+          "maxWorker": "true",
+          "result": "undefined"
+        },
+        "file": "counterexamples/c42.smt2",
+        "sha256": "6f7973383f9e91c8100aa1a24c3c8ebddde67544591776cb6f31cef78795e5b5"
+      }
+    },
+    {
+      "id": "vue/legacyPrependModifier",
+      "source": "https://github.com/vuejs/core/blob/f6d7e14af7f5c581dff512dc510a6b3be4de25fa/packages/runtime-core/src/compat/renderHelpers.ts#L180",
+      "sha256": "3906b2da0e7f1b2244378bcf7a9ad408337dc8ca099247cbfeb79cb5614f1524",
+      "annotatedSha256": "32e940cdda2696889d9cf86948cf1a5769ac9508cf681c8708401bafc414c0ee",
+      "requires": "symbol.length<=16&&(typeof value!=='string'||value.length<=256)",
+      "ensures": [
+        "typeof value==='string'||Object.is(result,value)",
+        "typeof value!=='string'||(typeof result==='string'&&result.startsWith(symbol))"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "returns",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "value==='x'&&symbol==='!'",
+        "refuted": "result===value",
+        "status": "replayed",
+        "model": {
+          "value": "\"x\"",
+          "symbol": "\"!\"",
+          "result": "\"!x\""
+        },
+        "file": "counterexamples/c43.smt2",
+        "sha256": "ef5d80a0752d27972ab4dcb9d99edaf88a9dfb6bdd47c3b1df72614d18bec383"
+      }
+    },
+    {
+      "id": "three/inverseLerp",
+      "source": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L92",
+      "sha256": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
+      "annotatedSha256": "0cdaf1390b34e5b97f044d51864ef67e7df51ff22cc72a1e08e6a699fe68e641",
+      "requires": "Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(value)",
+      "ensures": [
+        "x!==y||result===0",
+        "x===y||value!==x||result===0"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "x===1&&y===1&&value===1",
+        "refuted": "result===1",
+        "status": "replayed",
+        "model": {
+          "x": "1",
+          "y": "1",
+          "value": "1",
+          "result": "0"
+        },
+        "file": "counterexamples/c44.smt2",
+        "sha256": "534644e7af09ec760708a009b3e35ae9d1a850703a4f97c0e4321f2d61f59602"
+      }
+    },
+    {
+      "id": "three/lerp",
+      "source": "https://github.com/mrdoob/three.js/blob/3927a1ffcee160651548290b611850d55962bc1b/src/math/MathUtils.js#L117",
+      "sha256": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf",
+      "annotatedSha256": "81e78c86f545ab9189046f6631dff353aa4354b6b3c1b0b36acb32da1cac7322",
+      "requires": "Number.isFinite(x)&&Number.isFinite(y)&&(t===0||t===1)",
+      "ensures": [
+        "t!==0||result===x",
+        "t!==1||result===y"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "Object.is(x,-0)&&y===1&&Object.is(t,0)",
+        "refuted": "Object.is(result,x)",
+        "status": "replayed",
+        "model": {
+          "x": "-0",
+          "y": "1",
+          "t": "0",
+          "result": "0"
+        },
+        "file": "counterexamples/c45.smt2",
+        "sha256": "21a6cf1db22dc969951503308bb0641be993b3f80b16a9ed1fe5730f93823cfb"
+      }
+    },
+    {
+      "id": "reactspring/progress",
+      "source": "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/shared/src/progress.ts#L1",
+      "sha256": "8d3c3edf5bb322bd710726ef0b5b449fccce5c2d4854fdf4aeaa3cf72c07b0c6",
+      "annotatedSha256": "b07d9010fc76b272cfd531ede9a858b1dd7a09a205abc75fdd1105a11a5e520e",
+      "requires": "Number.isFinite(min)&&Number.isFinite(max)",
+      "ensures": [
+        "min!==max||result===1",
+        "min===max||value!==min||result===0"
+      ],
+      "queries": [
+        {
+          "kind": "domain",
+          "verdict": "sat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        },
+        {
+          "kind": "ensures",
+          "verdict": "unsat"
+        }
+      ],
+      "control": {
+        "given": "min===3&&max===3&&value===3",
+        "refuted": "result===0",
+        "status": "replayed",
+        "model": {
+          "min": "3",
+          "max": "3",
+          "value": "3",
+          "result": "1"
+        },
+        "file": "counterexamples/c46.smt2",
+        "sha256": "f7e0f4cc16e75e1dac2d434d844df545f63bdee3c80f43e66830300ba5e8b07f"
+      }
+    }
+  ]
+}

@@ -1,3 +1,22 @@
+import { fileConst, inline } from "./inline.ts";
+import { execute } from "./flow.ts";
+import { constant, input, typeOptions, type Option } from "./types.ts";
+import {
+  and,
+  arithmetic,
+  coalesce,
+  equality,
+  isIndex,
+  missing,
+  not,
+  nullish,
+  refine,
+  restrict,
+  tag,
+  truthy,
+} from "./values.ts";
+import { possible } from "./ir.ts";
+import { unaryMath, numberOps, numericConstants } from "./numbers.ts";
 import ts from "ts-parser";
 import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
@@ -15,9 +34,8 @@ import {
 } from "./ir.ts";
 
 export const hash = (s: string) => createHash("sha256").update(s).digest("hex");
-export type ParseOptions = { legacyBool?: boolean };
+export type ParseOptions = { legacyBool?: boolean; unroll?: number };
 type Env = Map<string, Expr>;
-type Flow = { value?: Expr; ok: Expr };
 type Tag = { name: "requires" | "ensures"; text: string; line: number };
 const K = ts.SyntaxKind;
 const reserved = new Set([
@@ -29,6 +47,8 @@ const reserved = new Set([
   "Object",
   "NaN",
   "Infinity",
+  "undefined",
+  "Array",
   "eval",
   "arguments",
 ]);
@@ -59,6 +79,50 @@ function contractExpression(text: string) {
   );
   return s.expression.expression;
 }
+// A contract marker in source text is only a directive in a comment. Exclude
+// literal token spans (including regexp and template chunks), never interpolations.
+const marker = /@(?:requires?|ensures?|requi?res|ensurs|precondition|postcondition)\b/gi;
+function literalMarkers(sf: ts.SourceFile) {
+  const ignored = new Set<number>();
+  function visit(n: ts.Node) {
+    if (
+      ts.isStringLiteralLike(n) ||
+      ts.isTemplateLiteralToken(n) ||
+      ts.isRegularExpressionLiteral(n) ||
+      ts.isJsxText(n)
+    ) {
+      const start = n.getStart(sf);
+      for (const m of sf.text.slice(start, n.end).matchAll(marker)) ignored.add(start + m.index!);
+    } else ts.forEachChild(n, visit);
+  }
+  visit(sf);
+  return ignored;
+}
+function tagPieces(text: string) {
+  const pieces: { key: string; value: string; index: number }[] = [];
+  let i = 0;
+  while (i < text.length) {
+    const match = /^@([A-Za-z][\w-]*)\b/.exec(text.slice(i));
+    requireThat(match, "Malformed tag in contract block");
+    const index = i;
+    i += match[0].length;
+    const start = i;
+    let quote = "";
+    const predicate = match[1] === "requires" || match[1] === "ensures";
+    while (i < text.length) {
+      const c = text[i];
+      if (quote) {
+        if (c === "\\") i++;
+        else if (c === quote) quote = "";
+      } else if (c === "@") break;
+      else if (predicate && (c === "'" || c === '"' || c === "`")) quote = c;
+      i++;
+    }
+    requireThat(!quote, "Unclosed string in contract");
+    pieces.push({ key: match[1], value: text.slice(start, i).trim(), index });
+  }
+  return pieces;
+}
 function tags(sf: ts.SourceFile, n: ts.Node, seen: Set<number>): Tag[] {
   const all: Tag[] = [];
   for (const r of ts.getLeadingCommentRanges(sf.text, n.getFullStart()) ?? []) {
@@ -71,16 +135,14 @@ function tags(sf: ts.SourceFile, n: ts.Node, seen: Set<number>): Tag[] {
       const text = row.replace(/^\s*\*?\s*/, "").trimEnd();
       if (text.startsWith("@")) {
         inside = false;
-        let consumed = 0;
-        for (const m of text.matchAll(/@([A-Za-z][\w-]*)\b([^@]*)/g)) {
-          requireThat(m.index === consumed, "Malformed tag in contract block");
-          consumed += m[0].length;
-          const key = m[1];
+        for (const { key, value, index } of tagPieces(text)) {
           if (key === "requires" || key === "ensures") {
-            requireThat(m[2].trim(), "Empty @" + key);
-            const pos = offset + row.indexOf(text) + m.index!;
+            requireThat(value, "Empty @" + key);
+            const pos = offset + row.indexOf(text) + index;
             seen.add(pos);
-            all.push({ name: key, text: m[2].trim(), line: line(sf, pos) });
+            const start = pos + text.slice(index).indexOf(value, key.length + 1);
+            for (const m of value.matchAll(marker)) seen.add(start + m.index!);
+            all.push({ name: key, text: value, line: line(sf, pos) });
             inside = true;
           } else
             requireThat(
@@ -102,7 +164,6 @@ function tags(sf: ts.SourceFile, n: ts.Node, seen: Set<number>): Tag[] {
               "Unrecognized @" + key + " in contract block",
             );
         }
-        requireThat(consumed === text.length, "Malformed tag in contract block");
       } else if (inside && text) throw Error("Write each contract on one line");
       offset += row.length + (sf.text.startsWith("\r\n", offset + row.length) ? 2 : 1);
     }
@@ -147,71 +208,146 @@ function namedConstant(sf: ts.SourceFile, name: string, includes: ReadonlyMap<st
   }
   throw Error("Unsupported free variable " + name);
 }
+// Conservatively reject even an unrelated same-spelling binding. Index once
+// per SourceFile so large compiler bundles don't require a walk per reference.
+const index = new WeakMap<ts.SourceFile, Map<string, ts.Node[]>>();
 function hasBinding(sf: ts.SourceFile, name: string, except?: ts.Node) {
-  let shadowed = false;
-  function visit(n: ts.Node) {
-    if (ts.isIdentifier(n) && n.text === name) {
-      const p = n.parent;
-      if (
-        p !== except &&
-        (p as ts.NamedDeclaration).name === n &&
-        !ts.isPropertyAccessExpression(p) &&
-        !ts.isPropertyAssignment(p) &&
-        !ts.isMethodDeclaration(p) &&
-        !ts.isPropertyDeclaration(p)
-      )
-        shadowed = true;
+  let names = index.get(sf);
+  if (!names) {
+    const table = new Map<string, ts.Node[]>();
+    function visit(n: ts.Node) {
+      if (ts.isIdentifier(n)) {
+        const p = n.parent;
+        if (
+          (p as ts.NamedDeclaration).name === n &&
+          !ts.isPropertyAccessExpression(p) &&
+          !ts.isPropertyAssignment(p) &&
+          !ts.isMethodDeclaration(p) &&
+          !ts.isPropertyDeclaration(p)
+        ) {
+          const list = table.get(n.text) ?? [];
+          list.push(p);
+          table.set(n.text, list);
+        }
+      }
+      ts.forEachChild(n, visit);
     }
-    if (!shadowed) ts.forEachChild(n, visit);
+    visit(sf);
+    index.set(sf, table);
+    names = table;
   }
-  visit(sf);
-  return shadowed;
+  return names.get(name)?.some((p) => p !== except) ?? false;
 }
 type Fn = ts.FunctionDeclaration | ts.ArrowFunction | ts.FunctionExpression | ts.MethodDeclaration;
+export type Target =
+  | ts.Statement
+  | ts.MethodDeclaration
+  | ts.ArrowFunction
+  | ts.FunctionExpression
+  | ts.PropertyDeclaration
+  | ts.PropertyAssignment;
+export function targetOf(n: ts.FunctionLikeDeclaration): Target | undefined {
+  if (ts.isFunctionDeclaration(n) || ts.isMethodDeclaration(n)) return n;
+  if (!ts.isArrowFunction(n) && !ts.isFunctionExpression(n)) return;
+  const p = n.parent;
+  if (
+    ts.isVariableDeclaration(p) &&
+    p.initializer === n &&
+    ts.isVariableDeclarationList(p.parent) &&
+    ts.isVariableStatement(p.parent.parent)
+  )
+    return p.parent.parent;
+  if ((ts.isPropertyDeclaration(p) || ts.isPropertyAssignment(p)) && p.initializer === n) return p;
+  return n;
+}
+function location(sf: ts.SourceFile, n: ts.Node) {
+  const p = sf.getLineAndCharacterOfPosition(n.getStart(sf));
+  return "@" + (p.line + 1) + ":" + (p.character + 1);
+}
+function owner(sf: ts.SourceFile, n: ts.Node) {
+  let scope = "";
+  for (let p = n.parent; p && !ts.isSourceFile(p); p = p.parent) {
+    if (
+      ts.isModuleDeclaration(p) ||
+      ts.isClassLike(p) ||
+      ts.isFunctionLike(p) ||
+      ts.isVariableDeclaration(p)
+    ) {
+      const key = p.name && ts.isIdentifier(p.name) ? p.name.text : location(sf, p);
+      scope = key + "." + scope;
+    }
+  }
+  return scope;
+}
 function readBody(
   sf: ts.SourceFile,
-  n: ts.Statement | ts.MethodDeclaration,
+  n: Target,
   scope: string,
   includes: ReadonlyMap<string, string>,
   options: ParseOptions,
+  stack: Target[] = [],
+  expansion = { remaining: 32 },
 ) {
+  requireThat(
+    !stack.includes(n) && --expansion.remaining >= 0,
+    "Cyclic callee or helper expansion limit reached",
+  );
+  for (let p = n.parent; p && !ts.isSourceFile(p); p = p.parent)
+    requireThat(!ts.isWithStatement(p), "Dynamic with scopes are unsupported");
   let fn: Fn, name: string;
-  if (ts.isVariableStatement(n))
-    requireThat(!(n.declarationList.flags & ts.NodeFlags.Using), "Resource disposal is unsupported");
-  if (ts.isFunctionDeclaration(n) && n.name) {
+  if (ts.isMethodDeclaration(n) || ts.isPropertyDeclaration(n)) {
+    requireThat(
+      !ts.canHaveDecorators(n) || !ts.getDecorators(n)?.length,
+      "Decorated declarations are unsupported",
+    );
+    const cls = n.parent;
+    if (ts.isClassLike(cls)) {
+      requireThat(!ts.getDecorators(cls)?.length, "Decorated classes are unsupported");
+      if (!n.modifiers?.some((m) => m.kind === K.StaticKeyword)) scope += "prototype.";
+    }
+  }
+  if (
+    ts.isFunctionDeclaration(n) ||
+    ts.isMethodDeclaration(n) ||
+    ts.isArrowFunction(n) ||
+    ts.isFunctionExpression(n)
+  ) {
     fn = n;
-    name = ident(n.name);
-  } else if (ts.isMethodDeclaration(n) && n.modifiers?.some((m) => m.kind === K.StaticKeyword)) {
-    fn = n;
-    name = ident(n.name);
-  } else if (ts.isVariableStatement(n) && n.declarationList.declarations.length === 1) {
-    const d = n.declarationList.declarations[0];
+    name = n.name ? ident(n.name) : ts.isFunctionDeclaration(n) ? "default" : "callback" + location(sf, n);
+  } else if (ts.isVariableStatement(n) || ts.isPropertyDeclaration(n) || ts.isPropertyAssignment(n)) {
+    if (ts.isVariableStatement(n)) {
+      requireThat(!(n.declarationList.flags & ts.NodeFlags.Using), "Resource disposal is unsupported");
+      requireThat(n.declarationList.declarations.length === 1, "Attach contracts to a single binding");
+    }
+    const d = ts.isVariableStatement(n) ? n.declarationList.declarations[0] : n;
     name = ident(d.name);
     requireThat(
       d.initializer && (ts.isArrowFunction(d.initializer) || ts.isFunctionExpression(d.initializer)),
       "Expected one function initializer",
     );
     fn = d.initializer;
-  } else throw Error("Attach contracts to a named function or one function-valued variable");
+  } else throw Error("Attach contracts to a function declaration or function-valued binding");
   requireThat(
     fn.body &&
       !fn.asteriskToken &&
       !fn.modifiers?.some((m) => m.kind === K.AsyncKeyword || m.kind === K.Decorator),
     "Only synchronous function bodies are supported",
   );
-  requireThat(!reserved.has(name) && !fn.typeParameters, "Reserved name or generic function");
+  requireThat(!reserved.has(name), "Reserved name");
+  const generics = new Map<string, ts.TypeNode | undefined>();
+  for (const param of fn.typeParameters ?? []) generics.set(ident(param.name), param.constraint);
+  const aliases = new Map<string, ts.TypeNode | undefined>();
+  if (ts.isSourceFile(n.parent))
+    for (const st of sf.statements)
+      if (ts.isTypeAliasDeclaration(st) && !st.typeParameters && !hasBinding(sf, st.name.text, st))
+        aliases.set(st.name.text, st.type);
+  const assumptions: Expr[] = [];
   const env: Env = new Map();
   const id = scope + name;
   const params = fn.parameters.map((p, i) => {
     const name = ident(p.name);
     requireThat(
-      !p.initializer &&
-        !p.dotDotDotToken &&
-        !p.questionToken &&
-        !p.modifiers &&
-        !env.has(name) &&
-        !reserved.has(name) &&
-        name !== "this",
+      !p.dotDotDotToken && !p.modifiers && !env.has(name) && !reserved.has(name) && name !== "this",
       "Unsupported or duplicate parameter " + name,
     );
     // TS's getJSDocType only consults the nearest block. A newly inserted
@@ -236,18 +372,21 @@ function readBody(
         options.legacyBool && !hasBinding(sf, "bool"),
         "Use --legacy-bool only for the built-in TS 0.8 bool type",
       );
-    const sort: Sort =
-      type?.kind === K.NumberKeyword
-        ? "number"
-        : type?.kind === K.BooleanKeyword || oldBool
-          ? "boolean"
-          : "unknown";
-    requireThat(
-      type && (sort !== "unknown" || type.kind === K.UnknownKeyword),
-      "Expected number, boolean, or unknown on " + name,
-    );
-    env.set(name, { ...expr("arg", sort), value: i });
-    return { name, sort };
+    const initial = p.initializer ? constant(p.initializer) : undefined;
+    requireThat(!p.initializer || initial, "Unsupported parameter initializer");
+    const alternatives: Option[] = oldBool
+      ? [{ kind: "boolean" }]
+      : !type &&
+          !/\.[cm]?jsx?$/i.test(sf.fileName) &&
+          initial &&
+          initial.sort !== "unknown" &&
+          ["string", "number", "boolean", "bigint"].includes(initial.sort)
+        ? [{ kind: initial.sort }]
+        : typeOptions(type, generics, aliases);
+    if (p.questionToken || initial) alternatives.push({ kind: "undefined" });
+    const { parameter, effective } = input(name, i, alternatives, assumptions, initial);
+    env.set(name, effective);
+    return parameter;
   });
   const constants: Definition["constants"] = [];
   const bound = new Set<string>();
@@ -266,6 +405,7 @@ function readBody(
     if (ts.isVariableDeclaration(node)) {
       const name = ident(node.name);
       requireThat(!env.has(name), "Local rebinds parameter " + name);
+      requireThat(!bound.has(name), "Local shadows another local " + name);
       bound.add(name);
     }
     ts.forEachChild(node, collectBindings);
@@ -277,69 +417,111 @@ function readBody(
     if (!builtins.has(name)) requireThat(!hasBinding(sf, name), "Shadowed builtin " + name);
     builtins.add(name);
   }
+  let currentPath = truth(true);
+  let safety = truth(true);
+  const under = <T>(guard: Expr, readIt: () => T): T => {
+    const old = currentPath;
+    currentPath = and(old, guard);
+    try {
+      return readIt();
+    } finally {
+      currentPath = old;
+    }
+  };
+  function protect(goal: Expr) {
+    safety = and(safety, choose(currentPath, goal, truth(true)));
+  }
   function read(x: ts.Expression, e: Env, spec = false): Expr {
     const sub = (y: ts.Expression) => read(y, e, spec);
-    if (ts.isParenthesizedExpression(x)) return sub(x.expression);
-    if (ts.isNumericLiteral(x)) {
-      requireThat(!/^0[0-9]/.test(x.getText()), "Legacy octal is ambiguous");
-      return lit(Number(x.text));
-    }
-    if (x.kind === K.TrueKeyword || x.kind === K.FalseKeyword) return truth(x.kind === K.TrueKeyword);
+    const obligation = (goal: Expr) => {
+      requireThat(!spec, "Contract expressions must be total. Avoid a partial operation in this predicate.");
+      protect(goal);
+    };
+    if (
+      ts.isParenthesizedExpression(x) ||
+      ts.isSatisfiesExpression(x) ||
+      ts.isAsExpression(x) ||
+      ts.isTypeAssertionExpression(x) ||
+      ts.isNonNullExpression(x)
+    )
+      return sub(x.expression);
+    const v = constant(x);
+    if (v) return v;
     if (ts.isIdentifier(x)) {
       const name = ident(x);
       const local = e.get(name);
       if (local) return local;
+      if (name === "undefined") {
+        intrinsic(name);
+        return missing();
+      }
       if (name === "NaN" || name === "Infinity") {
         intrinsic(name);
         return lit(name === "NaN" ? NaN : Infinity);
       }
       requireThat(!bound.has(name) && !reserved.has(name), "Unbound or shadowed name " + name);
+      const localConst = fileConst(sf, name);
+      if (localConst && !hasBinding(sf, name, localConst.decl)) {
+        const scalar = constant(localConst.value);
+        if (scalar) return scalar;
+      }
       const found = constants.find((c) => c.name === name) ?? namedConstant(sf, name, includes);
       if (!constants.includes(found)) constants.push(found);
       return lit(found.value);
     }
-    if (ts.isConditionalExpression(x)) return choose(sub(x.condition), sub(x.whenTrue), sub(x.whenFalse));
+    if (ts.isPropertyAccessExpression(x)) {
+      const key = ident(x.name);
+      if (ts.isIdentifier(x.expression) && !x.questionDotToken) {
+        const obj = ident(x.expression);
+        if (Object.hasOwn(numericConstants, obj + "." + key)) {
+          intrinsic(obj);
+          return lit(numericConstants[obj + "." + key]);
+        }
+      }
+      const obj = sub(x.expression);
+      if (key === "length") {
+        const target = x.questionDotToken ? restrict(obj, ["string"]) : obj;
+        requireThat(
+          !x.questionDotToken || possible(obj).every((k) => ["string", "null", "undefined"].includes(k)),
+          "Cannot infer the type of an optional length",
+        );
+        const length = expr("length", "number", expect(target, "string"));
+        return x.questionDotToken ? choose(nullish(obj), missing(), length) : length;
+      }
+      throw Error("Unsupported property " + key);
+    }
+    if (ts.isTypeOfExpression(x)) return expr("typeOf", "string", sub(x.expression));
+    if (ts.isConditionalExpression(x)) {
+      const c = truthy(sub(x.condition));
+      return choose(
+        c,
+        under(c, () => read(x.whenTrue, refine(e, c, true), spec)),
+        under(not(c), () => read(x.whenFalse, refine(e, c, false), spec)),
+      );
+    }
     if (ts.isPrefixUnaryExpression(x)) {
       const a = sub(x.operand);
-      if (x.operator === K.ExclamationToken) return expr("!", "boolean", expect(a, "boolean"));
-      if (x.operator === K.MinusToken) return expr("neg", "number", expect(a, "number"));
+      if (x.operator === K.ExclamationToken) return not(truthy(a));
+      if (x.operator === K.TildeToken) return expr("~", "number", expect(a, "number"));
+      if (x.operator === K.MinusToken)
+        return a.sort === "bigint" ? expr("neg", "bigint", a) : expr("neg", "number", expect(a, "number"));
       if (x.operator === K.PlusToken) return expect(a, "number");
     }
     if (ts.isBinaryExpression(x)) {
-      const op = x.operatorToken.getText() as Op;
-      if (
-        ts.isTypeOfExpression(x.left) &&
-        ts.isStringLiteral(x.right) &&
-        x.right.text === "number" &&
-        (op === "===" || op === "!==")
-      ) {
-        const test = expr("isNumber", "boolean", sub(x.left.expression));
-        return op === "===" ? test : expr("!", "boolean", test);
-      }
+      const token = x.operatorToken.getText();
       const a = sub(x.left);
-      let rightEnv = e;
-      // Exactly this short-circuit test proves the right operand sees a number.
-      if (op === "&&" && a.op === "isNumber" && a.args[0].sort === "unknown" && a.args[0].op === "arg") {
-        rightEnv = new Map(e);
-        const ref = a.args[0];
-        rightEnv.set(params[ref.value!].name, { ...ref, sort: "number" });
+      if (token === "&&" || token === "||" || token === "??") {
+        const c = token === "??" ? nullish(a) : truthy(a);
+        const yes = token !== "||";
+        const b = under(yes ? c : not(c), () => read(x.right, refine(e, c, yes), spec));
+        if (token === "??") return coalesce(a, b);
+        if (a.sort === "boolean" && b.sort === "boolean") return expr(token, "boolean", a, b);
+        return yes ? choose(c, b, a) : choose(c, a, b);
       }
-      const b = read(x.right, rightEnv, spec);
-      if (op === "&&" || op === "||") return expr(op, "boolean", expect(a, "boolean"), expect(b, "boolean"));
-      if (op === "===" || op === "!==") {
-        requireThat(
-          a.sort === b.sort && a.sort !== "unknown",
-          "Strict equality requires like primitive operands",
-        );
-        return expr(op, "boolean", a, b);
-      }
-      if (["+", "-", "*", "/", "<", "<=", ">", ">="].includes(op))
-        return expr(
-          op,
-          ["<", "<=", ">", ">="].includes(op) ? "boolean" : "number",
-          expect(a, "number"),
-          expect(b, "number"),
-        );
+      const op = token as Op;
+      const b = sub(x.right);
+      if (["===", "!==", "==", "!="].includes(op)) return equality(op, a, b);
+      if (numberOps.has(op) || ["<", "<=", ">", ">="].includes(op)) return arithmetic(op, a, b, obligation);
     }
     if (ts.isCallExpression(x) && !x.questionDotToken && !x.typeArguments) {
       const args = x.arguments.map(sub);
@@ -347,80 +529,72 @@ function readBody(
         requireThat(args.length === 1, "Expected one domain argument");
         return expr(ident(x.expression) as Op, "boolean", expect(args[0], "number"));
       }
+      if (!spec && ts.isIdentifier(x.expression)) {
+        const key = ident(x.expression);
+        const helper = fileConst(sf, key);
+        if (helper && (ts.isArrowFunction(helper.value) || ts.isFunctionExpression(helper.value))) {
+          requireThat(
+            !e.has(key) && !bound.has(key) && !hasBinding(sf, key, helper.decl),
+            "Shadowed helper " + key,
+          );
+          const def = readBody(sf, helper.statement, "", includes, options, [...stack, n], expansion);
+          for (const c of def.constants)
+            if (!constants.some((other) => other.file === c.file && other.name === c.name)) constants.push(c);
+          return inline(def, args, protect);
+        }
+      }
       if (ts.isPropertyAccessExpression(x.expression) && !x.expression.questionDotToken) {
-        const obj = ident(x.expression.expression),
+        const receiver = x.expression.expression,
           fn = ident(x.expression.name) as Op;
-        intrinsic(obj);
-        if (
-          obj === "Number" &&
-          ["isNaN", "isFinite", "isSafeInteger", "isInteger"].includes(fn) &&
-          args.length === 1
-        )
-          return expr(fn, "boolean", ...args);
-        if (obj === "Object" && fn === "is" && args.length === 2)
-          return expr(fn, "boolean", ...args.map((a) => expect(a, "number")));
-        if (
-          obj === "Math" &&
-          ((["min", "max"].includes(fn) && args.length === 2) ||
-            (["floor", "abs", "trunc", "ceil"].includes(fn) && args.length === 1))
-        )
-          return expr(fn, "number", ...args.map((a) => expect(a, "number")));
+        if (ts.isIdentifier(receiver) && ["Number", "Object", "Math", "Array"].includes(receiver.text)) {
+          const obj = ident(receiver);
+          intrinsic(obj);
+          if (
+            obj === "Number" &&
+            ["isNaN", "isFinite", "isSafeInteger", "isInteger"].includes(fn) &&
+            args.length === 1
+          )
+            return expr(fn, "boolean", args[0]);
+          if (obj === "Array" && x.expression.name.text === "isArray" && args.length === 1)
+            return tag(args[0], ["array"]);
+          if (obj === "Object" && fn === "is" && args.length === 2) return equality("is", args[0], args[1]);
+          if (obj === "Math") {
+            if ((fn === "min" || fn === "max") && args.length >= 2)
+              return args.map((a) => expect(a, "number")).reduce((a, b) => expr(fn, "number", a, b));
+            if ((fn === "imul" && args.length === 2) || (unaryMath.has(fn) && args.length === 1))
+              return expr(fn, "number", ...args.map((a) => expect(a, "number")));
+          }
+        } else if (["startsWith", "endsWith", "includes", "slice", "charAt"].includes(fn)) {
+          const input = expect(sub(receiver), "string");
+          if (["startsWith", "endsWith", "includes"].includes(fn) && args.length === 1)
+            return expr(fn, "boolean", input, expect(args[0], "string"));
+          if (fn === "charAt" && args.length === 1 && isIndex(args[0]))
+            return { ...expr(fn, "string", input), value: args[0].value };
+          if (fn === "slice" && args.length >= 1 && args.length <= 2 && args.every(isIndex))
+            return {
+              ...expr(fn, "string", input),
+              value: args[0].value,
+              text: args.length === 2 ? String(Math.max(0, args[1].value! - args[0].value!)) : undefined,
+            };
+        }
       }
     }
     throw Error("Unsupported " + ts.SyntaxKind[x.kind] + " near " + x.getText().slice(0, 70));
   }
-  let remaining = 4096;
-  function flow(stmts: readonly ts.Statement[], e: Env): Flow {
-    requireThat(--remaining > 0, "Too many branch continuations");
-    const [s, ...more] = stmts;
-    requireThat(s, "Implicit return or incomplete path");
-    if (ts.isReturnStatement(s) && s.expression) {
-      return { value: read(s.expression, e), ok: truth(true) };
-    }
-    if (ts.isThrowStatement(s)) {
-      // The exception itself need not be constructed on a verified path.
-      return { ok: truth(false) };
-    }
-    if (ts.isVariableStatement(s) && s.declarationList.declarations.length === 1) {
-      const v = s.declarationList.declarations[0],
-        name = ident(v.name);
-      requireThat(
-        v.initializer &&
-          !e.has(name) &&
-          (name === "result" || !reserved.has(name)) &&
-          !constants.some((c) => c.name === name),
-        "Expected a fresh, initialized local",
-      );
-      const a = read(v.initializer, e);
-      return flow(more, new Map(e).set(name, a));
-    }
-    if (ts.isIfStatement(s)) {
-      const cond = expect(read(s.expression, e), "boolean");
-      const branch = (b?: ts.Statement): Flow => {
-        const branch = b ? (ts.isBlock(b) ? [...b.statements] : [b]) : [];
-        requireThat(
-          !branch.some((x) => ts.isVariableStatement(x)),
-          "Branch-local declarations are not supported",
-        );
-        return flow([...branch, ...more], e);
-      };
-      const a = branch(s.thenStatement),
-        b = branch(s.elseStatement);
-      return {
-        ok: choose(cond, a.ok, b.ok),
-        value: a.value && b.value ? choose(cond, a.value, b.value) : (a.value ?? b.value),
-      };
-    }
-    throw Error("Unsupported statement " + ts.SyntaxKind[s.kind]);
-  }
-  const checked = ts.isBlock(fn.body)
-    ? flow([...fn.body.statements], env)
-    : { value: read(fn.body, env), ok: truth(true) };
-  const body = checked.value;
-  requireThat(body && body.sort !== "unknown", "No primitive return");
+  const checked = execute(fn.body, env, {
+    ident,
+    read,
+    under,
+    protect,
+    limit: options.unroll ?? 8,
+    validLocal: (name) =>
+      (name === "result" || !reserved.has(name)) && !constants.some((c) => c.name === name),
+  });
+  const body = checked.value ?? (checked.bounded.op === "false" ? missing() : undefined);
+  requireThat(body, "No return value");
   function clauses(t: Tag[], kind: Tag["name"]) {
     const local = new Map(env);
-    if (kind === "ensures") local.set("result", expr("result", body!.sort));
+    if (kind === "ensures") local.set("result", { ...expr("result", body!.sort), kinds: body!.kinds });
     return t
       .filter((x) => x.name === kind)
       .map((x) => {
@@ -443,10 +617,12 @@ function readBody(
     body,
     clauses,
     constants,
-    returns: checked.ok,
+    assumptions,
+    returns: and(checked.ok, safety),
+    bounded: checked.bounded,
+    unroll: options.unroll ?? 8,
   };
 }
-type Target = ts.Statement | ts.MethodDeclaration;
 export function assessBody(sf: ts.SourceFile, n: Target, options: ParseOptions = {}) {
   const { body } = readBody(sf, n, "", new Map(), options);
   return body.sort;
@@ -473,32 +649,24 @@ export function parse(
 ): Definition[] {
   const sf = source(file, text);
   requireThat(!sf.isDeclarationFile, "Declaration files have no executable implementation");
-  const seen = new Set<number>(),
+  const seen = literalMarkers(sf),
     defs: Definition[] = [];
-  function visit(statements: ts.NodeArray<ts.Statement>, scope: string) {
-    for (const n of statements) {
-      try {
-        const t = tags(sf, n, seen);
-        if (t.length) defs.push(parseDefinition(sf, n, t, scope, includes, options));
-        if (ts.isClassDeclaration(n) && n.name) {
-          for (const method of n.members) {
-            if (!ts.isMethodDeclaration(method)) continue;
-            const contract = tags(sf, method, seen);
-            if (contract.length)
-              defs.push(
-                parseDefinition(sf, method, contract, scope + ident(n.name) + ".", includes, options),
-              );
-          }
+  function visit(n: ts.Node) {
+    if (ts.isFunctionLike(n) && "body" in n && n.body) {
+      const entry = targetOf(n);
+      if (entry)
+        try {
+          const clauses = tags(sf, entry, seen);
+          if (clauses.length)
+            defs.push(parseDefinition(sf, entry, clauses, owner(sf, entry), includes, options));
+        } catch (err) {
+          throw Error(file + ":" + line(sf, entry.getStart()) + " " + (err as Error).message);
         }
-        if (ts.isModuleDeclaration(n) && ts.isIdentifier(n.name) && n.body && ts.isModuleBlock(n.body))
-          visit(n.body.statements, scope + n.name.text + ".");
-      } catch (err) {
-        throw Error(file + ":" + line(sf, n.getStart()) + " " + (err as Error).message);
-      }
     }
+    ts.forEachChild(n, visit);
   }
-  visit(sf.statements, "");
-  for (const m of text.matchAll(/@(?:requires?|ensures?|requi?res|ensurs|precondition|postcondition)\b/gi)) {
+  visit(sf);
+  for (const m of text.matchAll(marker)) {
     requireThat(
       seen.has(m.index!),
       file + ":" + line(sf, m.index!) + " Misplaced or unknown contract " + m[0],

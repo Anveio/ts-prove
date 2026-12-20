@@ -11,6 +11,7 @@ const help = `Usage
   ts-prove scan <paths...> [--details] [--json]   Inventory only. No proof checker runs.
   ts-prove check <files...> [--expect N] [--expect-claims N] [--json] [--out DIR]
   ts-prove emit <files...> --out DIR
+  --unroll N         Maximum iterations per loop, 0-32 (default 8). Prove this bound.
   --legacy-bool      Interpret bool as the old TS 0.8 boolean primitive.
   --include FILE     Resolve a numeric constant from a local module. Repeat as needed.
   --require-rattle   Fail if any contract lacks a Rattle translation.
@@ -27,6 +28,7 @@ function main() {
     strict: true,
     options: {
       details: { type: "boolean" },
+      unroll: { type: "string" },
       include: { type: "string", multiple: true },
       out: { type: "string" },
       json: { type: "boolean" },
@@ -42,12 +44,18 @@ function main() {
     console.log(help);
     return;
   }
+  const unroll = Number(v.unroll ?? 8);
+  requireThat(
+    v.unroll === undefined ||
+      (v.unroll === String(unroll) && Number.isInteger(unroll) && unroll >= 0 && unroll <= 32),
+    "--unroll needs an integer 0 through 32",
+  );
   if (command === "scan") {
     requireThat(
-      files.length && Object.keys(v).every((k) => ["details", "json", "legacy-bool"].includes(k)),
+      files.length && Object.keys(v).every((k) => ["details", "json", "legacy-bool", "unroll"].includes(k)),
       help,
     );
-    const info = scanPaths(files, { legacyBool: v["legacy-bool"] }, v.details);
+    const info = scanPaths(files, { legacyBool: v["legacy-bool"], unroll }, v.details);
     if (v.json) console.log(JSON.stringify(info, null, 2));
     else {
       console.log(
@@ -75,7 +83,7 @@ function main() {
   requireThat(new Set(files.map((f) => resolve(f))).size === files.length, "Duplicate input path");
   const includes = new Map((v.include ?? []).map((f) => [resolve(f), readFileSync(f, "utf8")]));
   const ds = files.flatMap((f) =>
-    parse(f, readFileSync(f, "utf8"), includes, { legacyBool: v["legacy-bool"] }),
+    parse(f, readFileSync(f, "utf8"), includes, { legacyBool: v["legacy-bool"], unroll }),
   );
   const claims = ds.reduce((n, d) => n + d.ensures.length, 0);
   for (const [key, value] of [

@@ -1,17 +1,14 @@
+import { storage, is, extendedDefinitions, membership, valueTerm, bigTerm, equalTerm } from "./smt-values.ts";
 import { indexWidth, type Definition, type Expr } from "./ir.ts";
 
 export type Query = {
-  kind: "domain" | "returns" | "ensures";
+  kind: "domain" | "bound" | "returns" | "ensures";
   line: number;
   label: string;
   expect: "sat" | "unsat";
   smt: string;
 };
-const bits = (x: number) => {
-  const view = new DataView(new ArrayBuffer(8));
-  view.setFloat64(0, x);
-  return "((_ to_fp 11 53) #x" + view.getBigUint64(0).toString(16).padStart(16, "0") + ")";
-};
+import { bits, numberTerm, wordDefinition } from "./numbers.ts";
 const definitions = [
   "(set-logic QF_FPBV)",
   "(define-fun finite ((x Float64)) Bool (and (not (fp.isNaN x)) (not (fp.isInfinite x))))",
@@ -38,13 +35,12 @@ const definitions = [
   }),
 ];
 const call = (op: string, ...params: string[]) => "(" + op + " " + params.join(" ") + ")";
-const num = (e: Expr) =>
-  e.sort === "unknown" ? "numeric" + e.value : e.sort === "number" ? "true" : "false";
 export function queries(d: Definition): Query[] {
   const width = indexWidth(d);
   const lines = [...definitions];
+  let words = false,
+    extended = d.params.some((p) => p.sort !== "number" && p.sort !== "boolean");
   d.params.forEach((p, i) => {
-    if (p.sort === "unknown") lines.push("(declare-const numeric" + i + " Bool)");
     if (width) {
       // Every w-bit unsigned integer is represented exactly in binary64 for w <= 53.
       // Include -0 as an independent choice for the integer zero.
@@ -65,9 +61,28 @@ export function queries(d: Definition): Query[] {
           i +
           ")))",
       );
-    } else lines.push("(declare-const x" + i + " " + (p.sort === "boolean" ? "Bool" : "Float64") + ")");
+    } else lines.push("(declare-const x" + i + " " + storage(p.sort) + ")");
+    if (p.sort === "null" || p.sort === "undefined") lines.push("(assert " + is(p.sort, "x" + i) + ")");
+    if (p.sort === "unknown") {
+      if (p.kinds?.length) lines.push("(assert " + membership(p.kinds, "x" + i) + ")");
+      lines.push("(assert (=> " + is("string", "x" + i) + " (validLength (getStr x" + i + "))))");
+    }
+    if (p.sort === "string") lines.push("(assert (validLength x" + i + "))");
   });
   const cache = new Map<Expr, string>();
+  // Compare exact lengths in their native integer representation. The domain
+  // excludes oversized input strings and creation checks cover concatenations.
+  function exactLength(e: Expr, fuel = 64): string | undefined {
+    if (fuel <= 0) return;
+    if (e.op === "result") return exactLength(d.body, fuel - 1);
+    if (e.op === "length") return "(seq.len " + render(e.args[0]) + ")";
+    if (e.op === "literal" && Number.isSafeInteger(e.value) && e.value! >= 0) return String(e.value);
+    if (e.op === "if" && e.sort === "number") {
+      const a = exactLength(e.args[1], fuel - 1),
+        b = exactLength(e.args[2], fuel - 1);
+      if (a && b) return call("ite", render(e.args[0]), a, b);
+    }
+  }
   function render(e: Expr): string {
     if (e.op === "literal") return bits(e.value!);
     if (e.op === "arg") return "x" + e.value;
@@ -76,85 +91,127 @@ export function queries(d: Definition): Query[] {
     if (old) return old;
     const [a, b, c] = e.args.map(render);
     let value: string;
-    switch (e.op) {
-      case "if":
-        value = call("ite", a, b, c);
-        break;
-      case "min":
-      case "max":
-        value = call("js" + e.op, a, b);
-        break;
-      case "abs":
-      case "neg":
-        value = call("fp." + e.op, a);
-        break;
-      case "trunc":
-      case "floor":
-      case "ceil":
-        value = call("fp.roundToIntegral", { trunc: "RTZ", floor: "RTN", ceil: "RTP" }[e.op], a);
-        break;
-      case "+":
-      case "-":
-      case "*":
-      case "/":
-        value = call("fp." + { "+": "add", "-": "sub", "*": "mul", "/": "div" }[e.op], "RNE", a, b);
-        break;
-      case "<":
-      case "<=":
-      case ">":
-      case ">=":
-        value = call("fp." + { "<": "lt", "<=": "leq", ">": "gt", ">=": "geq" }[e.op], a, b);
-        break;
-      case "===":
-      case "!==": {
-        const eq = call(e.args[0].sort === "number" ? "fp.eq" : "=", a, b);
-        value = e.op === "===" ? eq : call("not", eq);
-        break;
+    if (e.sort !== "number" && e.sort !== "boolean") extended = true;
+    const exact =
+      extended && e.args[0]?.sort === "number" && ["<", ">", "<=", ">=", "==="].includes(e.op)
+        ? e.args.map((x) => exactLength(x))
+        : undefined;
+    if (exact && exact[0] && exact[1]) value = call(e.op === "===" ? "=" : e.op, exact[0], exact[1]);
+    else if (
+      e.args[0]?.sort === "bigint" &&
+      ["neg", "+", "-", "*", "/", "%", "<", ">", "<=", ">="].includes(e.op)
+    )
+      value = bigTerm(e, a, b);
+    else
+      switch (e.op) {
+        case "if":
+          value = call("ite", a, b, c);
+          break;
+        case "min":
+        case "max":
+          value = call("js" + e.op, a, b);
+          break;
+        case "abs":
+        case "neg":
+          value = call("fp." + e.op, a);
+          break;
+        case "trunc":
+        case "floor":
+        case "ceil":
+          value = call("fp.roundToIntegral", { trunc: "RTZ", floor: "RTN", ceil: "RTP" }[e.op], a);
+          break;
+        case "+":
+        case "-":
+        case "*":
+        case "/":
+          value = call("fp." + { "+": "add", "-": "sub", "*": "mul", "/": "div" }[e.op], "RNE", a, b);
+          break;
+        case "<":
+        case "<=":
+        case ">":
+        case ">=":
+          value = call("fp." + { "<": "lt", "<=": "leq", ">": "gt", ">=": "geq" }[e.op], a, b);
+          break;
+        case "===":
+        case "!==": {
+          const eq = equalTerm(e.args[0].sort, a, b, false);
+          value = e.op === "===" ? eq : call("not", eq);
+          break;
+        }
+        // Logical equality of SMT floats distinguishes zeros and equates NaNs.
+        case "is":
+          value = call("=", a, b);
+          break;
+        case "&&":
+        case "||":
+          value = call(e.op === "&&" ? "and" : "or", a, b);
+          break;
+        case "!":
+          value = call("not", a);
+          break;
+        case "isNumber":
+          value = e.args[0].sort === "unknown" ? is("number", a) : String(e.args[0].sort === "number");
+          break;
+        case "isInteger":
+        case "isSafeInteger":
+        case "isFinite":
+        case "isNaN": {
+          const check = {
+            isInteger: "integer",
+            isSafeInteger: "safe",
+            isFinite: "finite",
+            isNaN: "fp.isNaN",
+          }[e.op];
+          value =
+            e.args[0].sort === "number"
+              ? call(check, a)
+              : e.args[0].sort === "unknown"
+                ? call("and", is("number", a), call(check, "(getNum " + a + ")"))
+                : "false";
+          break;
+        }
+        case "u32":
+        case "index53":
+          value =
+            width && e.args[0].op === "arg" && (e.op === "index53" || width === 32) ? "true" : call(e.op, a);
+          break;
+        case "box":
+        case "unbox":
+        case "tag":
+        case "typeOf":
+        case "string":
+        case "bigint":
+        case "null":
+        case "undefined":
+        case "length":
+        case "truthy":
+        case "concat":
+        case "startsWith":
+        case "endsWith":
+        case "includes":
+        case "slice":
+        case "charAt":
+        case "validLength":
+          value = valueTerm(e, a, b);
+          break;
+        default:
+          value = numberTerm(e.op, a, b, () => {
+            words = true;
+          });
       }
-      // Logical equality of SMT floats distinguishes zeros and equates NaNs.
-      case "is":
-        value = call("=", a, b);
-        break;
-      case "&&":
-      case "||":
-        value = call(e.op === "&&" ? "and" : "or", a, b);
-        break;
-      case "!":
-        value = call("not", a);
-        break;
-      case "isNumber":
-        value = num(e.args[0]);
-        break;
-      case "isInteger":
-      case "isSafeInteger":
-      case "isFinite":
-      case "isNaN": {
-        const check = { isInteger: "integer", isSafeInteger: "safe", isFinite: "finite", isNaN: "fp.isNaN" }[
-          e.op
-        ];
-        value = e.args[0].sort === "boolean" ? "false" : call("and", num(e.args[0]), call(check, a));
-        break;
-      }
-      case "u32":
-      case "index53":
-        value =
-          width && e.args[0].op === "arg" && (e.op === "index53" || width === 32) ? "true" : call(e.op, a);
-        break;
-      default:
-        throw Error("Unexpected IR operation");
-    }
     const key = "v" + cache.size;
-    lines.push(
-      "(define-fun " + key + " () " + (e.sort === "boolean" ? "Bool" : "Float64") + " " + value + ")",
-    );
+    lines.push("(define-fun " + key + " () " + storage(e.sort) + " " + value + ")");
     cache.set(e, key);
     return key;
   }
   const body = render(d.body),
-    ok = render(d.returns);
-  lines.push("(define-fun result () " + (d.body.sort === "boolean" ? "Bool" : "Float64") + " " + body + ")");
-  const pres = d.requires.map((x) => render(x.expr));
+    ok = render(d.returns),
+    bound = d.bounded ? render(d.bounded) : "true";
+  lines.push("(define-fun result () " + storage(d.body.sort) + " " + body + ")");
+  const pres = [...(d.assumptions ?? []).map(render), ...d.requires.map((x) => render(x.expr))];
   const posts = d.ensures.map((x) => render(x.expr));
+  if (extended) lines.splice(0, 1, "(set-logic ALL)", ...extendedDefinitions);
+  if (words) lines.splice(1, 0, wordDefinition);
   for (const x of pres) lines.push("(assert " + x + ")");
   const make = (kind: Query["kind"], line: number, label: string, violation?: string): Query => ({
     kind,
@@ -165,31 +222,10 @@ export function queries(d: Definition): Query[] {
   });
   return [
     make("domain", d.line, "nonempty preconditions"),
+    ...(bound === "true"
+      ? []
+      : [make("bound", d.line, "loop completes in " + d.unroll + " iteration(s)", bound)]),
     ...(ok === "true" ? [] : [make("returns", d.line, "normal return", ok)]),
     ...posts.map((p, i) => make("ensures", d.ensures[i].line, d.ensures[i].label, p)),
   ];
-}
-
-export function withValues(d: Definition, q: Query) {
-  const parts = q.smt.split("(check-sat)");
-  const fields: string[] = [];
-  const hex = (s: string) => "(ite (fp.isNaN " + s + ") #x7ff8000000000000 (fp.to_ieee_bv " + s + "))";
-  const add = (term: string, sort: string) => {
-    const key = "out" + fields.length;
-    parts[0] +=
-      "(define-fun " +
-      key +
-      " () " +
-      (sort === "boolean" ? "Bool" : "(_ BitVec 64)") +
-      " " +
-      (sort === "boolean" ? term : hex(term)) +
-      ")\n";
-    fields.push(key);
-  };
-  d.params.forEach((p, i) => {
-    add("x" + i, p.sort);
-    if (p.sort === "unknown") add("numeric" + i, "boolean");
-  });
-  add("result", d.body.sort);
-  return parts[0] + "(check-sat)\n(get-value (" + fields.join(" ") + "))\n";
 }

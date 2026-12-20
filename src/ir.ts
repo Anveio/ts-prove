@@ -1,6 +1,38 @@
 // Solver symbols are generated from indices. No user text becomes proof code.
-export type Sort = "number" | "boolean" | "unknown";
+export type Primitive = "number" | "boolean" | "string" | "bigint" | "null" | "undefined";
+export type Kind = Primitive | "object" | "array" | "function" | "symbol";
+export const kinds: Kind[] = [
+  "number",
+  "boolean",
+  "string",
+  "bigint",
+  "null",
+  "undefined",
+  "object",
+  "array",
+  "function",
+  "symbol",
+];
+export type Sort = Primitive | "unknown";
+export type Parameter = { name: string; sort: Sort; kinds?: Kind[] };
 export type Op =
+  | "string"
+  | "bigint"
+  | "null"
+  | "undefined"
+  | "tag"
+  | "typeOf"
+  | "truthy"
+  | "box"
+  | "unbox"
+  | "length"
+  | "concat"
+  | "startsWith"
+  | "endsWith"
+  | "includes"
+  | "charAt"
+  | "slice"
+  | "validLength"
   | "literal"
   | "arg"
   | "result"
@@ -11,11 +43,26 @@ export type Op =
   | "-"
   | "*"
   | "/"
+  | "%"
+  | "~"
+  | "&"
+  | "|"
+  | "^"
+  | "<<"
+  | ">>"
+  | ">>>"
+  | "imul"
+  | "round"
+  | "sign"
+  | "fround"
+  | "clz32"
   | "neg"
   | "!"
   | "&&"
   | "||"
   | "==="
+  | "=="
+  | "!="
   | "!=="
   | "<"
   | ">"
@@ -35,17 +82,20 @@ export type Op =
   | "is"
   | "u32"
   | "index53";
-export type Expr = { op: Op; sort: Sort; args: Expr[]; value?: number };
+export type Expr = { op: Op; sort: Sort; args: Expr[]; value?: number; text?: string; kinds?: Kind[] };
 export type Clause = { label: string; line: number; expr: Expr };
 export type Definition = {
   file: string;
   line: number;
   name: string;
-  params: { name: string; sort: Sort }[];
+  params: Parameter[];
+  assumptions?: Expr[];
   requires: Clause[];
   ensures: Clause[];
   body: Expr;
   returns: Expr;
+  bounded?: Expr;
+  unroll?: number;
   constants: { name: string; file: string; value: number; sha256: string }[];
   sha256: string;
 };
@@ -61,9 +111,14 @@ export function expect(e: Expr, s: Sort) {
 }
 export function choose(c: Expr, a: Expr, b: Expr): Expr {
   expect(c, "boolean");
-  requireThat(a.sort === b.sort, "Mixed branch types");
+  if (a.sort !== b.sort) {
+    a = box(a);
+    b = box(b);
+  }
   if (a === b || (a.op === b.op && ["true", "false"].includes(a.op))) return a;
-  return expr("if", a.sort, c, a, b);
+  const result = expr("if", a.sort, c, a, b);
+  if (result.sort === "unknown") result.kinds = [...new Set([...possible(a), ...possible(b)])];
+  return result;
 }
 export function terms(e: Expr): Expr[] {
   return e.op === "&&" ? e.args.flatMap(terms) : [e];
@@ -78,4 +133,9 @@ export function indexWidth(d: Definition): 32 | 53 | undefined {
         guards.some((g) => g.op === op && g.args[0].op === "arg" && g.args[0].value === i),
     );
   return exact("u32") ? 32 : exact("index53") ? 53 : undefined;
+}
+
+export const possible = (e: Expr): Kind[] => (e.sort === "unknown" ? (e.kinds ?? kinds) : [e.sort]);
+export function box(e: Expr): Expr {
+  return e.sort === "unknown" ? e : { ...expr("box", "unknown", e), kinds: [e.sort] };
 }

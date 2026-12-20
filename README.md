@@ -43,7 +43,7 @@ Point the checker at a file in another checkout with `bun run check ../app/src/r
 
 ## Which proof ran?
 
-- **Z3** checks that the preconditions are satisfiable, that no allowed path throws and that each postcondition has no counterexample in the [binary64 model](https://smt-lib.org/theories-FloatingPoint.shtml). It models infinities, NaN, signed zero and rounding.
+- **Z3** checks that the preconditions are satisfiable, that no allowed path throws and that each postcondition has no counterexample in the supported JavaScript model. It covers [binary64](https://smt-lib.org/theories-FloatingPoint.shtml) including signed zero and NaN, 32-bit bitwise operations, BigInt arithmetic, UTF-16 strings and tagged values. Each bounded loop needs its own completion check.
 - **AnTT** also checks a witness, each branch, subtraction safety and intermediate bounds for the exact unsigned fragment. This is the proof checker from [Rattle](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt).
 - **Native Rattle** verifies a generated, linked program on Linux x86-64. [The workflow](.github/workflows/verdict.yml) builds [the translated bodies](bench/generated.rt) with proofs enabled and an empty axiom list. It also checks that a broken return is rejected. Use `--native` with a bootstrapped `RATTLE_ROOT`. The `--require-rattle` flag requires translation and AnTT checks. Only `--native` runs the linked native build locally.
 - **Emit** writes proof inputs for inspection. It runs no checker. The manifest labels the actual checks.
@@ -53,6 +53,13 @@ The parser and translation are trusted. The [witness helper](src/witness.ts) is 
 ## Check coverage before adding contracts
 
 Run `bun run scan ../app/src --details --json` to inventory TypeScript and JavaScript functions, methods and callbacks. A candidate is a body the frontend can translate without additional source dependencies. This command does not invent contracts or run a solver. Unhandled statements, including resource disposal via `using`, are rejected.
+
+[Production compatibility](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The separate proof suite checks 142 postconditions on 47 selected bodies across 24 repositories and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
+
+```sh
+bun run corpus:prove ky pixi/isPow2
+bun run corpus:verify
+```
 
 ## Older TypeScript
 

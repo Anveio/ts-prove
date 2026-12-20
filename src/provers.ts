@@ -3,7 +3,8 @@ import { existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import type { Definition } from "./ir.ts";
-import { withValues, type Query } from "./smt.ts";
+import { modelRequest } from "./model.ts";
+import { type Query } from "./smt.ts";
 
 const tool = (name: string, file: string) => {
   const given = process.env[name];
@@ -26,30 +27,9 @@ export function solve(smt: string): "sat" | "unsat" {
   if (out !== "sat" && out !== "unsat") throw Error("Z3 did not decide the obligation. " + out.slice(0, 400));
   return out;
 }
-function decode(s: string) {
-  if (s === "true" || s === "false") return s;
-  const v = new DataView(new ArrayBuffer(8));
-  v.setBigUint64(0, BigInt("0x" + s.slice(2)));
-  const n = v.getFloat64(0);
-  return Object.is(n, -0) ? "-0" : String(n);
-}
 export function counterexample(d: Definition, q: Query) {
-  const output = z3(["-in", "-smt2", "-T:60"], withValues(d, q));
-  if (!output.startsWith("sat\n")) throw Error("No model returned");
-  const matches = [...output.matchAll(/\(out(\d+)\s+(true|false|#x[0-9a-fA-F]{16})\)/g)];
-  let k = 0;
-  const next = () => {
-    const m = matches[k];
-    if (!m || Number(m[1]) !== k) throw Error("Malformed model");
-    ++k;
-    return decode(m[2]);
-  };
-  const entries = d.params.map((p) => {
-    const value = next();
-    return [p.name, p.sort === "unknown" && next() === "false" ? "<non-number>" : value];
-  });
-  if (q.kind !== "returns") entries.push(["result", next()]);
-  return Object.fromEntries(entries) as Record<string, string>;
+  const request = modelRequest(d, q);
+  return request.decode(z3(["-in", "-smt2", "-T:60"], request.smt));
 }
 export const project = '{"name":"contracts","native-extensions":["nat"]}\n';
 export function checkAnTT(proof: string) {

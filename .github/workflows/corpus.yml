@@ -1,0 +1,29 @@
+name: Production inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/corpus.yml'
+      - 'src/**'
+      - 'bench/corpus/**'
+      - 'package.json'
+      - 'bun.lock'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: latest
+      - run: bun --version && bun install --frozen-lockfile --ignore-scripts
+      - name: Fetch the pinned production trees without installing their dependencies
+        run: bun run corpus:fetch
+      - name: Verify each source blob and compare both translation inventories
+        run: bun run corpus:scan

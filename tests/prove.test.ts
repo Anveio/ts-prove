@@ -61,7 +61,7 @@ describe("ordinary TypeScript", () => {
       wrap("return x;", "@requires x >= 0"),
       wrap("return x;", "@ensures result > 0); alert(1); (true"),
       wrap("while (true) {}", "@ensures result > 0"),
-      wrap("return x as number;", "@ensures result >= 0"),
+      wrap("return (x as any).foo();", "@ensures result >= 0"),
       wrap("return Math.random();", "@ensures result >= 0"),
       wrap("return x++;", "@ensures result > 0"),
       wrap("return x;", "@ensures result >= 0 @ensurs result <= 10"),

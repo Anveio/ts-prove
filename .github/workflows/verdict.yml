@@ -10,6 +10,10 @@ on:
       - 'bench/native.ts'
       - 'bench/fixtures.ts'
       - 'bench/generated.rt'
+      - 'bench/corpus/*.ts'
+      - 'bench/corpus/*.rt'
+      - 'bench/corpus/pins.json'
+      - 'bench/corpus/files.json'
       - 'examples/legacy.ts'
       - 'package.json'
       - 'bun.lock'
@@ -27,6 +31,7 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --ignore-scripts --frozen-lockfile && bun bench/native.ts
+      - run: bun bench/corpus/prove.ts --native-only
       - name: Check runner architecture
         run: |
           test "$(uname -m)" = x86_64
@@ -47,3 +52,5 @@ jobs:
           echo "RATTLE_ROOT=$RATTLE_WORKSPACE" >> "$GITHUB_ENV"
       - name: Verify the seven translated bodies and reject a false return
         run: bash scripts/native.sh bench/generated.rt --test-mutation
+      - name: Verify the additional production translations
+        run: bash scripts/native.sh bench/corpus/translated.rt

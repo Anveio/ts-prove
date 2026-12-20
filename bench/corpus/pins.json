@@ -1,0 +1,270 @@
+[
+  {
+    "id": "vscode",
+    "repo": "microsoft/vscode",
+    "ref": "281d13b6dbb0010824c5a15b782d9f71639e9008",
+    "roots": [
+      "src/vs"
+    ]
+  },
+  {
+    "id": "typescript",
+    "repo": "microsoft/TypeScript",
+    "ref": "c63de15a992d37f0d6cec03ac7631872838602cb",
+    "roots": [
+      "src/compiler"
+    ]
+  },
+  {
+    "id": "next",
+    "repo": "vercel/next.js",
+    "ref": "b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d",
+    "roots": [
+      "packages/next/src"
+    ]
+  },
+  {
+    "id": "angular",
+    "repo": "angular/angular",
+    "ref": "8fcdd696dbbdf86276eeb8afe25413fa11e76115",
+    "roots": [
+      "packages/core/src"
+    ]
+  },
+  {
+    "id": "vue",
+    "repo": "vuejs/core",
+    "ref": "f6d7e14af7f5c581dff512dc510a6b3be4de25fa",
+    "roots": [
+      "packages/reactivity/src",
+      "packages/runtime-core/src"
+    ]
+  },
+  {
+    "id": "hono",
+    "repo": "honojs/hono",
+    "ref": "d21b2d8711dc2f88e45d86bf0fdbc0d910288965",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "zod",
+    "repo": "colinhacks/zod",
+    "ref": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+    "roots": [
+      "packages/zod/src/v4/core"
+    ]
+  },
+  {
+    "id": "date",
+    "repo": "date-fns/date-fns",
+    "ref": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "roots": [
+      "pkgs/core/src"
+    ]
+  },
+  {
+    "id": "ky",
+    "repo": "sindresorhus/ky",
+    "ref": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+    "roots": [
+      "source"
+    ]
+  },
+  {
+    "id": "three",
+    "repo": "mrdoob/three.js",
+    "ref": "3927a1ffcee160651548290b611850d55962bc1b",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "pixi",
+    "repo": "pixijs/pixijs",
+    "ref": "faa85b9db4656c4cfcca7ad21a2d0049b18ff85b",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "query",
+    "repo": "TanStack/query",
+    "ref": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+    "roots": [
+      "packages/query-core/src"
+    ]
+  },
+  {
+    "id": "immer",
+    "repo": "immerjs/immer",
+    "ref": "f7ed8c8f61d4bff2b91ad4876dcd36b4514ed8bc",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "redux",
+    "repo": "reduxjs/redux",
+    "ref": "82edd722b27385c2a42713d4ce4b30c8cf512b5b",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "zustand",
+    "repo": "pmndrs/zustand",
+    "ref": "e76346b36c1e29e4de747996748fda3b22cda6d9",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "pattern",
+    "repo": "gvergnaud/ts-pattern",
+    "ref": "05e20b6698228090ed3d86039db75a81eca2a673",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "toolkit",
+    "repo": "toss/es-toolkit",
+    "ref": "84ae12b596ffd2460eddc4f9691fa4cb44d886e2",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "remotion",
+    "repo": "remotion-dev/remotion",
+    "ref": "f7bf0e882db6f7b06e0069bb418c6792f1ec2473",
+    "roots": [
+      "packages/core/src"
+    ]
+  },
+  {
+    "id": "rxjs",
+    "repo": "ReactiveX/rxjs",
+    "ref": "aa809af2ec0a51475253c9be17aeb42e1206215e",
+    "roots": [
+      "packages/rxjs/src"
+    ]
+  },
+  {
+    "id": "vite",
+    "repo": "vitejs/vite",
+    "ref": "e89f649086e1fe3b5a8fa73185bffafdae01ed41",
+    "roots": [
+      "packages/vite/src"
+    ]
+  },
+  {
+    "id": "nest",
+    "repo": "nestjs/nest",
+    "ref": "5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf",
+    "roots": [
+      "packages/core",
+      "packages/common"
+    ]
+  },
+  {
+    "id": "trpc",
+    "repo": "trpc/trpc",
+    "ref": "cc244082da130563811707d8d3bd0bbfef1c99dd",
+    "roots": [
+      "packages/server/src"
+    ]
+  },
+  {
+    "id": "is",
+    "repo": "sindresorhus/is",
+    "ref": "e9c026c611c1160eaad50da00be4e676b626018f",
+    "roots": [
+      "source"
+    ]
+  },
+  {
+    "id": "pqueue",
+    "repo": "sindresorhus/p-queue",
+    "ref": "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+    "roots": [
+      "source"
+    ]
+  },
+  {
+    "id": "math",
+    "repo": "d3/d3-array",
+    "ref": "24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "radashi",
+    "repo": "radashi-org/radashi",
+    "ref": "3abe94b3660ae28caf9b7bf859a541b2fecea373",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "floating",
+    "repo": "floating-ui/floating-ui",
+    "ref": "799dfa3c01a50f6e777ea5bf543e5d9865f4cc9c",
+    "roots": [
+      "packages/core/src",
+      "packages/utils/src"
+    ]
+  },
+  {
+    "id": "reactspring",
+    "repo": "pmndrs/react-spring",
+    "ref": "40c3ce882117b05f8f597e00026ba385d218bc04",
+    "roots": [
+      "packages/shared/src"
+    ]
+  },
+  {
+    "id": "reselect",
+    "repo": "reduxjs/reselect",
+    "ref": "0b05892b9f4ff2433271fce4dd898871b878de68",
+    "roots": [
+      "src"
+    ]
+  },
+  {
+    "id": "lit",
+    "repo": "lit/lit",
+    "ref": "42d7d267dfecb5aeb5c72207a162b42027f9961a",
+    "roots": [
+      "packages/lit-html/src",
+      "packages/reactive-element/src"
+    ]
+  },
+  {
+    "id": "effector",
+    "repo": "effector/effector",
+    "ref": "a886579005b8df2691297f41d7d0a84de42de839",
+    "roots": [
+      "src/effector"
+    ]
+  },
+  {
+    "id": "tslib",
+    "repo": "microsoft/tslib",
+    "ref": "946f2364fcd9acaf09d97f5aae72e0b8f9871fae",
+    "roots": [
+      "tslib.es6.mjs"
+    ]
+  },
+  {
+    "id": "ts2014",
+    "repo": "microsoft/TypeScript",
+    "ref": "85ead1e043a7c9102af81510166d865bcbc46de0",
+    "roots": [
+      "src/services/core"
+    ]
+  }
+]

@@ -8,6 +8,7 @@ on:
       - 'src/**'
       - 'scripts/**'
       - 'bench/*.ts'
+      - 'bench/corpus/**'
       - 'examples/**'
       - 'tests/**'
       - 'bench/versions.json'
@@ -34,6 +35,8 @@ jobs:
       - run: bun run verify
       - run: bun run check examples/legacy.ts --expect 1 --expect-claims 2 --require-rattle --out .proofs
       - run: bun bench/native.ts
+      - name: Verify pinned production contracts and replay negative controls
+        run: bun run corpus:verify
   compatibility:
     runs-on: ubuntu-24.04
     timeout-minutes: 45

@@ -1,0 +1,5887 @@
+{
+  "baseline": "f1221fdb68dda3018299894f08e22683895771e6",
+  "totals": {
+    "files": 15341,
+    "parseFailures": 0,
+    "lines": 3813389,
+    "bodies": 241944,
+    "candidates": 4657
+  },
+  "failures": [],
+  "results": [
+    {
+      "id": "vscode",
+      "ref": "281d13b6dbb0010824c5a15b782d9f71639e9008",
+      "sources": "79147f9fddba719f8666cd79db13f6b34d6c9eb322388d5537818ca352934a81",
+      "inventory": "ccb2523211c4416958894d8f12c28e99c35c2dbc019bcc5e8da5a737c3dfdbad",
+      "files": 7685,
+      "parseFailures": 0,
+      "lines": 2514226,
+      "bodies": 189489,
+      "candidates": 3599,
+      "blockers": {
+        "declaration/Constructor": 10742,
+        "expression/ThisKeyword": 12426,
+        "statement/ExpressionStatement": 17304,
+        "nonlocal": 16400,
+        "async-generator-decorator": 20975,
+        "expression/CallExpression": 36268,
+        "expression/NewExpression": 3024,
+        "parameter-shape": 13203,
+        "expression/BinaryExpression": 137,
+        "expansion-limit": 11,
+        "expression/property": 21576,
+        "expression/ArrowFunction": 4392,
+        "expression/RegularExpressionLiteral": 377,
+        "expression/TemplateExpression": 1560,
+        "local-declaration": 704,
+        "assignment": 700,
+        "statement/ForOfStatement": 1274,
+        "return-shape": 1681,
+        "operand-type": 2291,
+        "other-unsupported": 2160,
+        "expression/ElementAccessExpression": 1846,
+        "expression/ArrayLiteralExpression": 2578,
+        "declaration/GetAccessor": 7034,
+        "statement/TryStatement": 451,
+        "expression/FunctionExpression": 10,
+        "expression/ObjectLiteralExpression": 5513,
+        "declaration/SetAccessor": 794,
+        "expression/SpreadElement": 36,
+        "expression/PostfixUnaryExpression": 70,
+        "expression/VoidExpression": 170,
+        "statement/ForInStatement": 28,
+        "expression/PrefixUnaryExpression": 1,
+        "generic-or-reserved": 4,
+        "expression/ClassExpression": 13,
+        "statement/TypeAliasDeclaration": 34,
+        "expression/DeleteExpression": 5,
+        "statement/LabeledStatement": 1,
+        "statement/InterfaceDeclaration": 10,
+        "expression/SuperKeyword": 1,
+        "expression/ExpressionWithTypeArguments": 1,
+        "expression/TaggedTemplateExpression": 85
+      },
+      "features": {
+        "class-constructor": {
+          "seen": 10742,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 28416,
+          "candidates": 405
+        },
+        "string": {
+          "seen": 73350,
+          "candidates": 1254
+        },
+        "array": {
+          "seen": 29026,
+          "candidates": 22
+        },
+        "arrow": {
+          "seen": 79658,
+          "candidates": 2058
+        },
+        "nested": {
+          "seen": 80462,
+          "candidates": 1974
+        },
+        "branch": {
+          "seen": 72078,
+          "candidates": 261
+        },
+        "typeof": {
+          "seen": 5150,
+          "candidates": 432
+        },
+        "assignment": {
+          "seen": 36924,
+          "candidates": 16
+        },
+        "call": {
+          "seen": 152078,
+          "candidates": 262
+        },
+        "property": {
+          "seen": 169715,
+          "candidates": 307
+        },
+        "this": {
+          "seen": 103987,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 20952,
+          "candidates": 37
+        },
+        "method": {
+          "seen": 70672,
+          "candidates": 896
+        },
+        "template": {
+          "seen": 12737,
+          "candidates": 20
+        },
+        "throw": {
+          "seen": 6572,
+          "candidates": 38
+        },
+        "nested-function": {
+          "seen": 37216,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 30141,
+          "candidates": 19
+        },
+        "object": {
+          "seen": 39637,
+          "candidates": 17
+        },
+        "direct-call": {
+          "seen": 55286,
+          "candidates": 4
+        },
+        "generic": {
+          "seen": 1600,
+          "candidates": 21
+        },
+        "async": {
+          "seen": 20242,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 8428,
+          "candidates": 33
+        },
+        "loop": {
+          "seen": 13458,
+          "candidates": 10
+        },
+        "spread": {
+          "seen": 11097,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 11642,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 6967,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 2198,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 8138,
+          "candidates": 23
+        },
+        "default": {
+          "seen": 3574,
+          "candidates": 8
+        },
+        "break-continue": {
+          "seen": 3873,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 639,
+          "candidates": 3
+        },
+        "destructuring": {
+          "seen": 8241,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 984,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 3540,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 2211,
+          "candidates": 64
+        },
+        "accessor": {
+          "seen": 7828,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 1065,
+          "candidates": 13
+        },
+        "decorator": {
+          "seen": 4562,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 112,
+          "candidates": 0
+        },
+        "bigint": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "using": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "typescript",
+      "ref": "c63de15a992d37f0d6cec03ac7631872838602cb",
+      "sources": "f0f8ed760be261cfb6a18451a0b4c5300cdda9c12447f998738945d83c197af1",
+      "inventory": "b8b0b8f60f9b56903c53c4ebea307aa548189b26e7594dbbdf2f713486659cb5",
+      "files": 77,
+      "parseFailures": 0,
+      "lines": 191840,
+      "bodies": 11076,
+      "candidates": 74,
+      "blockers": {
+        "expression/property": 2445,
+        "parameter-shape": 1127,
+        "other-unsupported": 263,
+        "nonlocal": 2062,
+        "expression/ObjectLiteralExpression": 77,
+        "statement/ExpressionStatement": 865,
+        "local-declaration": 336,
+        "assignment": 106,
+        "expression/CallExpression": 2854,
+        "expression/TemplateExpression": 61,
+        "expansion-limit": 14,
+        "expression/ElementAccessExpression": 95,
+        "expression/ArrowFunction": 159,
+        "operand-type": 143,
+        "expression/ArrayLiteralExpression": 122,
+        "expression/NewExpression": 30,
+        "statement/ForOfStatement": 53,
+        "statement/TryStatement": 17,
+        "declaration/GetAccessor": 82,
+        "return-shape": 26,
+        "expression/RegularExpressionLiteral": 10,
+        "async-generator-decorator": 20,
+        "expression/VoidExpression": 7,
+        "declaration/Constructor": 4,
+        "expression/ThisKeyword": 15,
+        "statement/ForInStatement": 2,
+        "statement/LastStatement": 1,
+        "expression/BinaryExpression": 2,
+        "expression/PostfixUnaryExpression": 2,
+        "declaration/SetAccessor": 2
+      },
+      "features": {
+        "optional": {
+          "seen": 837,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 3041,
+          "candidates": 5
+        },
+        "branch": {
+          "seen": 5428,
+          "candidates": 1
+        },
+        "property": {
+          "seen": 8788,
+          "candidates": 2
+        },
+        "direct-call": {
+          "seen": 8840,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 9648,
+          "candidates": 2
+        },
+        "default": {
+          "seen": 200,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 285,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 2099,
+          "candidates": 46
+        },
+        "nested": {
+          "seen": 7639,
+          "candidates": 47
+        },
+        "switch": {
+          "seen": 518,
+          "candidates": 2
+        },
+        "assignment": {
+          "seen": 2803,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 1993,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 360,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 1006,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 1403,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 1593,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 1811,
+          "candidates": 2
+        },
+        "object": {
+          "seen": 661,
+          "candidates": 1
+        },
+        "string": {
+          "seen": 2657,
+          "candidates": 33
+        },
+        "rest": {
+          "seen": 74,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 203,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 766,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 236,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 845,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 639,
+          "candidates": 3
+        },
+        "typeof": {
+          "seen": 123,
+          "candidates": 6
+        },
+        "destructuring": {
+          "seen": 329,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 30,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 71,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 143,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 33,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 84,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 38,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 11,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "next",
+      "ref": "b1679ee0ad739f501a3624fdbfa9fe0a5a7c7b9d",
+      "sources": "dd36545e48f38eb2157e31c8ca9c1665bcc749b0eb933a0c030c93139491d0e0",
+      "inventory": "72a38ebdd7d64c040676439a92842a63e065db46956cd9c62c8c7c1d6e134f1a",
+      "files": 1656,
+      "parseFailures": 0,
+      "lines": 310058,
+      "bodies": 11777,
+      "candidates": 270,
+      "blockers": {
+        "return-shape": 283,
+        "nonlocal": 1518,
+        "expression/NewExpression": 240,
+        "expression/CallExpression": 1627,
+        "expression/property": 798,
+        "expression/TemplateExpression": 181,
+        "statement/ExpressionStatement": 1045,
+        "expression/ArrowFunction": 242,
+        "async-generator-decorator": 1446,
+        "parameter-shape": 1725,
+        "operand-type": 168,
+        "expression/ObjectLiteralExpression": 411,
+        "expression/ElementAccessExpression": 262,
+        "other-unsupported": 189,
+        "declaration/Constructor": 194,
+        "statement/ForOfStatement": 63,
+        "statement/TryStatement": 90,
+        "local-declaration": 152,
+        "expression/ArrayLiteralExpression": 131,
+        "expression/ThisKeyword": 225,
+        "assignment": 154,
+        "expression/RegularExpressionLiteral": 74,
+        "expression/DeleteExpression": 1,
+        "expression/BinaryExpression": 37,
+        "expression/FunctionExpression": 8,
+        "expression/SpreadElement": 4,
+        "expression/JsxSelfClosingElement": 21,
+        "expression/JsxElement": 84,
+        "declaration/GetAccessor": 103,
+        "statement/ForInStatement": 8,
+        "expression/PostfixUnaryExpression": 4,
+        "declaration/SetAccessor": 18,
+        "expression/MetaProperty": 1
+      },
+      "features": {
+        "throw": {
+          "seen": 887,
+          "candidates": 2
+        },
+        "new": {
+          "seen": 1864,
+          "candidates": 2
+        },
+        "string": {
+          "seen": 6679,
+          "candidates": 124
+        },
+        "property": {
+          "seen": 8785,
+          "candidates": 40
+        },
+        "branch": {
+          "seen": 5177,
+          "candidates": 27
+        },
+        "direct-call": {
+          "seen": 5614,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 9136,
+          "candidates": 38
+        },
+        "assignment": {
+          "seen": 2791,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 5072,
+          "candidates": 171
+        },
+        "nested": {
+          "seen": 5548,
+          "candidates": 152
+        },
+        "array": {
+          "seen": 1961,
+          "candidates": 2
+        },
+        "type-erasure": {
+          "seen": 1423,
+          "candidates": 2
+        },
+        "nested-function": {
+          "seen": 2657,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 1642,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 1414,
+          "candidates": 9
+        },
+        "async": {
+          "seen": 1444,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 1799,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 673,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 3339,
+          "candidates": 1
+        },
+        "nullish": {
+          "seen": 1544,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 812,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 1980,
+          "candidates": 33
+        },
+        "loop": {
+          "seen": 1145,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 1465,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 795,
+          "candidates": 17
+        },
+        "regexp": {
+          "seen": 377,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 249,
+          "candidates": 2
+        },
+        "optional": {
+          "seen": 371,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 441,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 194,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 1430,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 262,
+          "candidates": 5
+        },
+        "instanceof": {
+          "seen": 172,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 240,
+          "candidates": 5
+        },
+        "bitwise": {
+          "seen": 61,
+          "candidates": 1
+        },
+        "tuple": {
+          "seen": 95,
+          "candidates": 2
+        },
+        "rest": {
+          "seen": 140,
+          "candidates": 0
+        },
+        "bigint": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "JSX": {
+          "seen": 350,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 121,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "angular",
+      "ref": "8fcdd696dbbdf86276eeb8afe25413fa11e76115",
+      "sources": "1f5b2c33d8a249055f11c56427833c2b2d124ed746e5552e970e8f5bcb788277",
+      "inventory": "0db7a0f57c69d3da60cc80e5372d382caba9580ce2b7e912ade591b4eb3f6a04",
+      "files": 410,
+      "parseFailures": 0,
+      "lines": 78982,
+      "bodies": 2858,
+      "candidates": 56,
+      "blockers": {
+        "expression/CallExpression": 446,
+        "expression/property": 235,
+        "expression/ObjectLiteralExpression": 57,
+        "nonlocal": 402,
+        "statement/ForOfStatement": 18,
+        "parameter-shape": 443,
+        "expression/ElementAccessExpression": 142,
+        "return-shape": 30,
+        "other-unsupported": 58,
+        "statement/ExpressionStatement": 237,
+        "expression/ArrayLiteralExpression": 37,
+        "declaration/Constructor": 71,
+        "async-generator-decorator": 75,
+        "local-declaration": 49,
+        "assignment": 162,
+        "operand-type": 45,
+        "declaration/GetAccessor": 62,
+        "expression/ThisKeyword": 72,
+        "expression/ArrowFunction": 38,
+        "expression/TemplateExpression": 20,
+        "statement/TryStatement": 17,
+        "expression/NewExpression": 54,
+        "expression/SpreadElement": 1,
+        "expression/VoidExpression": 4,
+        "expression/RegularExpressionLiteral": 7,
+        "expression/BinaryExpression": 5,
+        "expression/PostfixUnaryExpression": 5,
+        "declaration/SetAccessor": 2,
+        "statement/ForInStatement": 5,
+        "statement/LabeledStatement": 1,
+        "expression/FunctionExpression": 2
+      },
+      "features": {
+        "arrow": {
+          "seen": 616,
+          "candidates": 40
+        },
+        "union": {
+          "seen": 745,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 1201,
+          "candidates": 20
+        },
+        "branch": {
+          "seen": 1365,
+          "candidates": 2
+        },
+        "call": {
+          "seen": 2209,
+          "candidates": 3
+        },
+        "property": {
+          "seen": 2084,
+          "candidates": 3
+        },
+        "direct-call": {
+          "seen": 1641,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 544,
+          "candidates": 16
+        },
+        "array": {
+          "seen": 478,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 368,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 451,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 399,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 950,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 742,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 275,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 263,
+          "candidates": 6
+        },
+        "break-continue": {
+          "seen": 81,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 758,
+          "candidates": 2
+        },
+        "new": {
+          "seen": 350,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 234,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 93,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 187,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 236,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 17,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 260,
+          "candidates": 2
+        },
+        "spread": {
+          "seen": 70,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 502,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 71,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 374,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 64,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 89,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 101,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 176,
+          "candidates": 1
+        },
+        "instanceof": {
+          "seen": 62,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "decorator": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "vue",
+      "ref": "f6d7e14af7f5c581dff512dc510a6b3be4de25fa",
+      "sources": "2148edb0decc27a3f808567daba6075039a4908e887ffe507daea7affa99bbe5",
+      "inventory": "15b4ccd9d4558766f880f297efb015e8a81655e6815dfbb1fffdc2e15061eedf",
+      "files": 78,
+      "parseFailures": 0,
+      "lines": 25691,
+      "bodies": 1038,
+      "candidates": 9,
+      "blockers": {
+        "expression/CallExpression": 154,
+        "statement/ExpressionStatement": 87,
+        "parameter-shape": 201,
+        "expression/ThisKeyword": 27,
+        "operand-type": 14,
+        "other-unsupported": 13,
+        "nonlocal": 248,
+        "expression/ElementAccessExpression": 33,
+        "declaration/Constructor": 12,
+        "expression/FunctionExpression": 2,
+        "declaration/GetAccessor": 17,
+        "declaration/SetAccessor": 5,
+        "local-declaration": 14,
+        "assignment": 23,
+        "expression/property": 99,
+        "expression/NewExpression": 9,
+        "return-shape": 8,
+        "expression/ArrowFunction": 14,
+        "expression/ObjectLiteralExpression": 14,
+        "expression/TemplateExpression": 11,
+        "statement/ForInStatement": 3,
+        "statement/TryStatement": 5,
+        "expression/BinaryExpression": 3,
+        "expression/RegularExpressionLiteral": 1,
+        "expression/ArrayLiteralExpression": 9,
+        "statement/ForOfStatement": 3
+      },
+      "features": {
+        "arrow": {
+          "seen": 486,
+          "candidates": 7
+        },
+        "nested": {
+          "seen": 473,
+          "candidates": 1
+        },
+        "direct-call": {
+          "seen": 692,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 835,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 38,
+          "candidates": 1
+        },
+        "array": {
+          "seen": 195,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 563,
+          "candidates": 1
+        },
+        "property": {
+          "seen": 736,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 296,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 206,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 401,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 120,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 90,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 39,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 235,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 387,
+          "candidates": 5
+        },
+        "optional": {
+          "seen": 89,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 37,
+          "candidates": 1
+        },
+        "object": {
+          "seen": 129,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 67,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 186,
+          "candidates": 1
+        },
+        "template": {
+          "seen": 97,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 99,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 22,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 57,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 79,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 124,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 3,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "hono",
+      "ref": "d21b2d8711dc2f88e45d86bf0fdbc0d910288965",
+      "sources": "195c2690873785421a3a9834f7516f8b96bca7f316e496b71287a52ad28de523",
+      "inventory": "6f6d929c4e6396ec7a068a6e335801a7e2e6559ecab60d662c4af9b34d3a815c",
+      "files": 156,
+      "parseFailures": 0,
+      "lines": 25506,
+      "bodies": 1162,
+      "candidates": 20,
+      "blockers": {
+        "expression/NewExpression": 25,
+        "return-shape": 17,
+        "nonlocal": 144,
+        "expression/ObjectLiteralExpression": 25,
+        "expression/CallExpression": 140,
+        "declaration/Constructor": 32,
+        "async-generator-decorator": 125,
+        "expression/FunctionExpression": 6,
+        "statement/ExpressionStatement": 61,
+        "parameter-shape": 231,
+        "expression/ElementAccessExpression": 35,
+        "expression/RegularExpressionLiteral": 23,
+        "local-declaration": 14,
+        "declaration/GetAccessor": 29,
+        "declaration/SetAccessor": 2,
+        "expression/ThisKeyword": 7,
+        "expression/ArrowFunction": 45,
+        "expression/property": 51,
+        "other-unsupported": 28,
+        "expression/PostfixUnaryExpression": 1,
+        "operand-type": 22,
+        "expression/ArrayLiteralExpression": 30,
+        "expression/TemplateExpression": 13,
+        "expression/BinaryExpression": 12,
+        "expression/SpreadElement": 1,
+        "expression/TaggedTemplateExpression": 1,
+        "statement/ForOfStatement": 2,
+        "assignment": 12,
+        "helper": 2,
+        "statement/TryStatement": 6
+      },
+      "features": {
+        "arrow": {
+          "seen": 953,
+          "candidates": 20
+        },
+        "nested": {
+          "seen": 547,
+          "candidates": 13
+        },
+        "method": {
+          "seen": 70,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 489,
+          "candidates": 3
+        },
+        "typeof": {
+          "seen": 108,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 604,
+          "candidates": 9
+        },
+        "direct-call": {
+          "seen": 543,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 898,
+          "candidates": 1
+        },
+        "array": {
+          "seen": 277,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 66,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 233,
+          "candidates": 2
+        },
+        "new": {
+          "seen": 188,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 336,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 796,
+          "candidates": 1
+        },
+        "template": {
+          "seen": 112,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 32,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 357,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 144,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 105,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 123,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 121,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 136,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 48,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 222,
+          "candidates": 2
+        },
+        "nullish": {
+          "seen": 136,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 250,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 35,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 81,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 263,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 69,
+          "candidates": 2
+        },
+        "throw": {
+          "seen": 90,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 59,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 65,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 53,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 31,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "bigint": {
+          "seen": 11,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "zod",
+      "ref": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+      "sources": "cc09a80b624f3374c3f7c2c7c248c8dedc8982c3e33fde03c154e8cb5469f45d",
+      "inventory": "18d2e9b8f632cceca5f1fd9a266a6ed3ddd585ade9f33f7ebb057b3c4d2d23e9",
+      "files": 21,
+      "parseFailures": 0,
+      "lines": 17253,
+      "bodies": 1028,
+      "candidates": 27,
+      "blockers": {
+        "expression/property": 196,
+        "expression/NewExpression": 105,
+        "operand-type": 23,
+        "expression/CallExpression": 86,
+        "expression/ArrowFunction": 26,
+        "nonlocal": 110,
+        "expression/ArrayLiteralExpression": 11,
+        "parameter-shape": 149,
+        "statement/ExpressionStatement": 109,
+        "return-shape": 13,
+        "expression/ElementAccessExpression": 20,
+        "expression/ObjectLiteralExpression": 32,
+        "async-generator-decorator": 10,
+        "declaration/Constructor": 9,
+        "statement/TryStatement": 6,
+        "other-unsupported": 31,
+        "statement/ForOfStatement": 6,
+        "expression/TemplateExpression": 15,
+        "local-declaration": 4,
+        "expression/ThisKeyword": 2,
+        "declaration/GetAccessor": 10,
+        "declaration/SetAccessor": 2,
+        "expression/BinaryExpression": 3,
+        "assignment": 10,
+        "expression/RegularExpressionLiteral": 7,
+        "expression/PrefixUnaryExpression": 1,
+        "expression/FunctionExpression": 2,
+        "statement/ForInStatement": 3
+      },
+      "features": {
+        "generic": {
+          "seen": 125,
+          "candidates": 2
+        },
+        "object": {
+          "seen": 378,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 181,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 410,
+          "candidates": 3
+        },
+        "property": {
+          "seen": 834,
+          "candidates": 3
+        },
+        "assignment": {
+          "seen": 327,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 167,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 287,
+          "candidates": 1
+        },
+        "string": {
+          "seen": 580,
+          "candidates": 14
+        },
+        "optional": {
+          "seen": 120,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 204,
+          "candidates": 2
+        },
+        "new": {
+          "seen": 243,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 383,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 822,
+          "candidates": 3
+        },
+        "bigint": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 565,
+          "candidates": 20
+        },
+        "nested": {
+          "seen": 409,
+          "candidates": 20
+        },
+        "nested-function": {
+          "seen": 251,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 52,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 99,
+          "candidates": 11
+        },
+        "nullish": {
+          "seen": 117,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 120,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 29,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 70,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 33,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 146,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 100,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 50,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 36,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "date",
+      "ref": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+      "sources": "d8d332bd151ede15fc7aa3a6c38e5539a423bced91837f9c844ea32d446a504f",
+      "inventory": "8cf34ae764a0ba4b080402bcb5f06b9087d449dfdf35688c8b12b3228988ab98",
+      "files": 1335,
+      "parseFailures": 0,
+      "lines": 73370,
+      "bodies": 1232,
+      "candidates": 37,
+      "blockers": {
+        "operand-type": 274,
+        "local-declaration": 69,
+        "expression/CallExpression": 329,
+        "nonlocal": 66,
+        "assignment": 1,
+        "expression/ObjectLiteralExpression": 30,
+        "expression/RegularExpressionLiteral": 14,
+        "parameter-shape": 117,
+        "expression/ElementAccessExpression": 122,
+        "expression/property": 126,
+        "expression/BinaryExpression": 2,
+        "other-unsupported": 5,
+        "expression/TemplateExpression": 1,
+        "expression/NewExpression": 6,
+        "expression/ArrowFunction": 9,
+        "statement/ForInStatement": 1,
+        "return-shape": 2,
+        "declaration/Constructor": 2,
+        "expression/ThisKeyword": 2,
+        "statement/ExpressionStatement": 15,
+        "expression/ArrayLiteralExpression": 2
+      },
+      "features": {
+        "string": {
+          "seen": 432,
+          "candidates": 10
+        },
+        "branch": {
+          "seen": 417,
+          "candidates": 6
+        },
+        "call": {
+          "seen": 898,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 655,
+          "candidates": 2
+        },
+        "nested": {
+          "seen": 69,
+          "candidates": 4
+        },
+        "nested-function": {
+          "seen": 54,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 154,
+          "candidates": 2
+        },
+        "loop": {
+          "seen": 25,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 17,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 734,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 97,
+          "candidates": 3
+        },
+        "object": {
+          "seen": 256,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 161,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 290,
+          "candidates": 1
+        },
+        "method": {
+          "seen": 97,
+          "candidates": 18
+        },
+        "index": {
+          "seen": 253,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 610,
+          "candidates": 6
+        },
+        "array": {
+          "seen": 57,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 236,
+          "candidates": 2
+        },
+        "new": {
+          "seen": 32,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 108,
+          "candidates": 1
+        },
+        "rest": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 109,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 240,
+          "candidates": 18
+        },
+        "tuple": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 296,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "bigint": {
+          "seen": 2,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "ky",
+      "ref": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "sources": "ee7387900d9bf9d6b7edec6ade43fcf82618637fd72c2080f654c89814f11d25",
+      "inventory": "f1285ece61e71479fb0241d35c013fe8ca4e4cd5d39d7c028eba907775e55710",
+      "files": 31,
+      "parseFailures": 0,
+      "lines": 4915,
+      "bodies": 178,
+      "candidates": 9,
+      "blockers": {
+        "expression/CallExpression": 23,
+        "async-generator-decorator": 18,
+        "statement/ExpressionStatement": 8,
+        "assignment": 3,
+        "operand-type": 3,
+        "parameter-shape": 59,
+        "nonlocal": 21,
+        "other-unsupported": 4,
+        "expression/ObjectLiteralExpression": 3,
+        "declaration/Constructor": 9,
+        "declaration/GetAccessor": 4,
+        "expression/ArrowFunction": 4,
+        "expression/NewExpression": 1,
+        "expression/ElementAccessExpression": 1,
+        "statement/TryStatement": 1,
+        "expression/property": 3,
+        "expression/RegularExpressionLiteral": 1,
+        "local-declaration": 2,
+        "expression/BinaryExpression": 1
+      },
+      "features": {
+        "arrow": {
+          "seen": 117,
+          "candidates": 9
+        },
+        "call": {
+          "seen": 151,
+          "candidates": 1
+        },
+        "property": {
+          "seen": 130,
+          "candidates": 1
+        },
+        "nullish": {
+          "seen": 41,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 52,
+          "candidates": 5
+        },
+        "direct-call": {
+          "seen": 102,
+          "candidates": 1
+        },
+        "branch": {
+          "seen": 85,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 48,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 33,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 77,
+          "candidates": 4
+        },
+        "object": {
+          "seen": 46,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 12,
+          "candidates": 1
+        },
+        "optional": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 29,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 36,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 52,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 29,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 31,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 32,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 39,
+          "candidates": 1
+        },
+        "typeof": {
+          "seen": 22,
+          "candidates": 4
+        },
+        "instanceof": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 11,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 36,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 48,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 3,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "three",
+      "ref": "3927a1ffcee160651548290b611850d55962bc1b",
+      "sources": "626173b868cc4407f17d34daf2879fd83c5ae55b9149e10fb5e0435a2d3f1fa0",
+      "inventory": "99bf5d70a7027e0ccf6f673b550b76bb201e8b96c3306a909a6a6c1d70b2aeaa",
+      "files": 766,
+      "parseFailures": 0,
+      "lines": 191162,
+      "bodies": 6265,
+      "candidates": 116,
+      "blockers": {
+        "declaration/Constructor": 540,
+        "statement/ExpressionStatement": 767,
+        "parameter-shape": 1242,
+        "expression/ThisKeyword": 838,
+        "expression/CallExpression": 736,
+        "other-unsupported": 115,
+        "expression/ArrayLiteralExpression": 39,
+        "operand-type": 69,
+        "expression/property": 368,
+        "declaration/GetAccessor": 329,
+        "local-declaration": 104,
+        "expression/ElementAccessExpression": 123,
+        "nonlocal": 267,
+        "return-shape": 103,
+        "assignment": 51,
+        "declaration/SetAccessor": 63,
+        "expression/ObjectLiteralExpression": 71,
+        "expression/SpreadElement": 3,
+        "expression/NewExpression": 147,
+        "expression/TemplateExpression": 35,
+        "statement/TryStatement": 17,
+        "async-generator-decorator": 67,
+        "statement/ForInStatement": 9,
+        "statement/ForOfStatement": 22,
+        "expression/ArrowFunction": 17,
+        "expression/RegularExpressionLiteral": 3,
+        "helper": 1,
+        "expansion-limit": 2,
+        "expression/DeleteExpression": 1
+      },
+      "features": {
+        "default": {
+          "seen": 622,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 540,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 5324,
+          "candidates": 1
+        },
+        "assignment": {
+          "seen": 2856,
+          "candidates": 2
+        },
+        "this": {
+          "seen": 3783,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 894,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 665,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 703,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 4528,
+          "candidates": 1
+        },
+        "index": {
+          "seen": 1001,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 3417,
+          "candidates": 102
+        },
+        "branch": {
+          "seen": 2151,
+          "candidates": 6
+        },
+        "switch": {
+          "seen": 53,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 121,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 57,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 1576,
+          "candidates": 26
+        },
+        "array": {
+          "seen": 372,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 1560,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 42,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 89,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 86,
+          "candidates": 1
+        },
+        "accessor": {
+          "seen": 392,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 980,
+          "candidates": 4
+        },
+        "nested-function": {
+          "seen": 393,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 79,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 627,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 989,
+          "candidates": 4
+        },
+        "instanceof": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 208,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 39,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 65,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 23,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 39,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "pixi",
+      "ref": "faa85b9db4656c4cfcca7ad21a2d0049b18ff85b",
+      "sources": "867fdf1ad1dd879d93a8be0f9bdedbebb3fe0848668c9c0ec19737d59e877da3",
+      "inventory": "f6267dbe95d6d4ed0212a7078fac2cd3ea88cb51911aded5153ab01c7e8b921b",
+      "files": 750,
+      "parseFailures": 0,
+      "lines": 127156,
+      "bodies": 3811,
+      "candidates": 59,
+      "blockers": {
+        "declaration/Constructor": 253,
+        "declaration/GetAccessor": 409,
+        "expression/CallExpression": 294,
+        "parameter-shape": 703,
+        "expression/ThisKeyword": 322,
+        "nonlocal": 154,
+        "statement/ExpressionStatement": 399,
+        "expression/property": 254,
+        "other-unsupported": 60,
+        "expression/ElementAccessExpression": 153,
+        "async-generator-decorator": 116,
+        "expression/ObjectLiteralExpression": 63,
+        "operand-type": 38,
+        "declaration/SetAccessor": 201,
+        "expression/ArrowFunction": 19,
+        "expression/NewExpression": 81,
+        "expression/ArrayLiteralExpression": 67,
+        "assignment": 9,
+        "local-declaration": 22,
+        "expression/TemplateExpression": 46,
+        "statement/ForOfStatement": 8,
+        "expression/RegularExpressionLiteral": 13,
+        "return-shape": 51,
+        "generic-or-reserved": 2,
+        "statement/ForInStatement": 12,
+        "expression/PostfixUnaryExpression": 1,
+        "expression/BinaryExpression": 1,
+        "expression/SpreadElement": 1
+      },
+      "features": {
+        "default": {
+          "seen": 212,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 253,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 1990,
+          "candidates": 4
+        },
+        "property": {
+          "seen": 3380,
+          "candidates": 7
+        },
+        "this": {
+          "seen": 2445,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 1498,
+          "candidates": 6
+        },
+        "call": {
+          "seen": 2612,
+          "candidates": 7
+        },
+        "accessor": {
+          "seen": 610,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 576,
+          "candidates": 14
+        },
+        "nested": {
+          "seen": 420,
+          "candidates": 11
+        },
+        "method": {
+          "seen": 1882,
+          "candidates": 16
+        },
+        "string": {
+          "seen": 1447,
+          "candidates": 32
+        },
+        "template": {
+          "seen": 245,
+          "candidates": 1
+        },
+        "nested-function": {
+          "seen": 298,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 493,
+          "candidates": 1
+        },
+        "object": {
+          "seen": 646,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 504,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 480,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 377,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 940,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 516,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 245,
+          "candidates": 1
+        },
+        "spread": {
+          "seen": 169,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 722,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 96,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 251,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 75,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 45,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 96,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 291,
+          "candidates": 3
+        },
+        "tuple": {
+          "seen": 43,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 116,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 122,
+          "candidates": 2
+        },
+        "throw": {
+          "seen": 128,
+          "candidates": 1
+        },
+        "try": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 118,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 166,
+          "candidates": 12
+        },
+        "switch": {
+          "seen": 19,
+          "candidates": 2
+        }
+      }
+    },
+    {
+      "id": "query",
+      "ref": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "sources": "e9f20333b4f07f6f7bd2e98c619f6a8776ff3130be176ae43d504d4d73bdbeac",
+      "inventory": "00856444a137d40f6f963b071a95e1aae6508e80e62a8c2119b222368b5a5492",
+      "files": 23,
+      "parseFailures": 0,
+      "lines": 11013,
+      "bodies": 438,
+      "candidates": 3,
+      "blockers": {
+        "nonlocal": 43,
+        "expression/CallExpression": 65,
+        "assignment": 13,
+        "declaration/Constructor": 13,
+        "statement/ExpressionStatement": 78,
+        "parameter-shape": 98,
+        "local-declaration": 3,
+        "expression/ObjectLiteralExpression": 16,
+        "expression/ArrowFunction": 16,
+        "expression/property": 29,
+        "other-unsupported": 5,
+        "async-generator-decorator": 9,
+        "declaration/GetAccessor": 5,
+        "expression/ThisKeyword": 18,
+        "expression/NewExpression": 4,
+        "expression/ArrayLiteralExpression": 6,
+        "expression/ElementAccessExpression": 4,
+        "return-shape": 5,
+        "expression/BinaryExpression": 1,
+        "operand-type": 3,
+        "expression/SpreadElement": 1
+      },
+      "features": {
+        "arrow": {
+          "seen": 197,
+          "candidates": 1
+        },
+        "direct-call": {
+          "seen": 130,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 366,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 169,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 103,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 191,
+          "candidates": 1
+        },
+        "property": {
+          "seen": 361,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 119,
+          "candidates": 1
+        },
+        "branch": {
+          "seen": 143,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 22,
+          "candidates": 1
+        },
+        "nested-function": {
+          "seen": 114,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 231,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 77,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 42,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 53,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 44,
+          "candidates": 1
+        },
+        "object": {
+          "seen": 96,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 22,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 49,
+          "candidates": 1
+        },
+        "accessor": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 3,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "immer",
+      "ref": "f7ed8c8f61d4bff2b91ad4876dcd36b4514ed8bc",
+      "sources": "48330178d3f485a9577b6f4535d156def966a4716436ecfee10e2e3faccd0b2d",
+      "inventory": "555ae15fee17d1d9fb8b19436d6793e2cd4ecd8336ddcc3944eafb28ae726da6",
+      "files": 16,
+      "parseFailures": 0,
+      "lines": 3633,
+      "bodies": 190,
+      "candidates": 8,
+      "blockers": {
+        "expression/CallExpression": 40,
+        "nonlocal": 16,
+        "parameter-shape": 36,
+        "expression/property": 16,
+        "operand-type": 9,
+        "statement/ExpressionStatement": 15,
+        "other-unsupported": 4,
+        "declaration/Constructor": 3,
+        "expression/ThisKeyword": 2,
+        "expression/SpreadElement": 1,
+        "assignment": 1,
+        "local-declaration": 4,
+        "expression/ElementAccessExpression": 23,
+        "expression/BinaryExpression": 1,
+        "expression/ObjectLiteralExpression": 1,
+        "expression/FunctionExpression": 1,
+        "declaration/GetAccessor": 2,
+        "expression/NewExpression": 2,
+        "return-shape": 1,
+        "expression/TemplateExpression": 4
+      },
+      "features": {
+        "branch": {
+          "seen": 101,
+          "candidates": 1
+        },
+        "direct-call": {
+          "seen": 120,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 146,
+          "candidates": 1
+        },
+        "arrow": {
+          "seen": 51,
+          "candidates": 5
+        },
+        "nested": {
+          "seen": 87,
+          "candidates": 3
+        },
+        "property": {
+          "seen": 136,
+          "candidates": 1
+        },
+        "type-erasure": {
+          "seen": 64,
+          "candidates": 2
+        },
+        "union": {
+          "seen": 17,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 73,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 54,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 29,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 49,
+          "candidates": 5
+        },
+        "switch": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 11,
+          "candidates": 3
+        },
+        "bitwise": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 37,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 39,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 20,
+          "candidates": 2
+        },
+        "method": {
+          "seen": 42,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 2,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "redux",
+      "ref": "82edd722b27385c2a42713d4ce4b30c8cf512b5b",
+      "sources": "da3fbcd969aaef1acc85b949c3a43558e8dbee17b39a3b197e2b6221f9d3d502",
+      "inventory": "e7c7b9a61d863077ece3dc8ae3dfc2abe93e5c752e8cbc8e5e3c79ce7eb298ee",
+      "files": 17,
+      "parseFailures": 0,
+      "lines": 1565,
+      "bodies": 46,
+      "candidates": 1,
+      "blockers": {
+        "parameter-shape": 8,
+        "expression/ArrowFunction": 2,
+        "expression/CallExpression": 9,
+        "return-shape": 2,
+        "nonlocal": 11,
+        "statement/ExpressionStatement": 3,
+        "expression/ElementAccessExpression": 1,
+        "other-unsupported": 1,
+        "local-declaration": 3,
+        "assignment": 1,
+        "expression/TemplateExpression": 2,
+        "expression/VoidExpression": 1,
+        "expression/property": 1
+      },
+      "features": {
+        "arrow": {
+          "seen": 16,
+          "candidates": 1
+        },
+        "nested": {
+          "seen": 25,
+          "candidates": 1
+        },
+        "throw": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 23,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 31,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 4,
+          "candidates": 1
+        },
+        "union": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 21,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 2,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "zustand",
+      "ref": "e76346b36c1e29e4de747996748fda3b22cda6d9",
+      "sources": "b690622640854b2c41c2c9384e1484469c7f40f31eb50706b3086c0fa55b4b00",
+      "inventory": "1df68e7376cd8cf97e74407f9cd24a89c9c675fa9e0332177902850a23da8783",
+      "files": 15,
+      "parseFailures": 0,
+      "lines": 1750,
+      "bodies": 120,
+      "candidates": 5,
+      "blockers": {
+        "expression/ArrowFunction": 4,
+        "parameter-shape": 27,
+        "expression/property": 6,
+        "expression/CallExpression": 20,
+        "expression/ObjectLiteralExpression": 4,
+        "operand-type": 2,
+        "statement/ExpressionStatement": 7,
+        "other-unsupported": 1,
+        "expression/ElementAccessExpression": 1,
+        "nonlocal": 25,
+        "local-declaration": 2,
+        "expression/RegularExpressionLiteral": 1,
+        "return-shape": 5,
+        "statement/TypeAliasDeclaration": 5,
+        "statement/TryStatement": 2,
+        "assignment": 2,
+        "expression/BinaryExpression": 1
+      },
+      "features": {
+        "rest": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 108,
+          "candidates": 5
+        },
+        "nested": {
+          "seen": 80,
+          "candidates": 3
+        },
+        "call": {
+          "seen": 89,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 73,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 22,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 37,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 16,
+          "candidates": 2
+        },
+        "array": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 41,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 35,
+          "candidates": 1
+        },
+        "destructuring": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 45,
+          "candidates": 1
+        },
+        "index": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 25,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 53,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "pattern",
+      "ref": "05e20b6698228090ed3d86039db75a81eca2a673",
+      "sources": "a4df4497b2b68d4cc89be0bf1e7c2a891682a9c154f87ec149cece679b2b705d",
+      "inventory": "cd13b0a7e3389333bab31df4a22b36a8b8d66c6d70508fe2dee3afc1a7b7cebf",
+      "files": 20,
+      "parseFailures": 0,
+      "lines": 4184,
+      "bodies": 184,
+      "candidates": 8,
+      "blockers": {
+        "declaration/Constructor": 2,
+        "operand-type": 23,
+        "expression/ElementAccessExpression": 9,
+        "parameter-shape": 34,
+        "expression/CallExpression": 25,
+        "nonlocal": 44,
+        "return-shape": 5,
+        "expression/NewExpression": 1,
+        "assignment": 1,
+        "expression/ThisKeyword": 5,
+        "expression/ObjectLiteralExpression": 11,
+        "statement/ForOfStatement": 1,
+        "expression/ArrayLiteralExpression": 1,
+        "expression/ArrowFunction": 14
+      },
+      "features": {
+        "class-constructor": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 147,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 52,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 136,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 44,
+          "candidates": 5
+        },
+        "template": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 142,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 10,
+          "candidates": 5
+        },
+        "type-erasure": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 32,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 113,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 25,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 66,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 56,
+          "candidates": 6
+        },
+        "rest": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 17,
+          "candidates": 6
+        },
+        "this": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 40,
+          "candidates": 1
+        },
+        "default": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "bigint": {
+          "seen": 13,
+          "candidates": 1
+        }
+      }
+    },
+    {
+      "id": "toolkit",
+      "ref": "84ae12b596ffd2460eddc4f9691fa4cb44d886e2",
+      "sources": "423b86c5c6a1d10daae82c3afdb623dd34b07ab378eeb96671a4b15b11cbc4c4",
+      "inventory": "dc41929ccd7a4533dc8f1541b9ae9825934d3ab12c8f557af741deb7fd925c4a",
+      "files": 856,
+      "parseFailures": 0,
+      "lines": 46245,
+      "bodies": 1225,
+      "candidates": 74,
+      "blockers": {
+        "operand-type": 92,
+        "expression/CallExpression": 329,
+        "parameter-shape": 204,
+        "expression/NewExpression": 23,
+        "expression/ArrayLiteralExpression": 27,
+        "other-unsupported": 26,
+        "expression/ObjectLiteralExpression": 24,
+        "return-shape": 64,
+        "nonlocal": 158,
+        "expression/ArrowFunction": 30,
+        "async-generator-decorator": 19,
+        "expression/ElementAccessExpression": 22,
+        "expression/property": 7,
+        "expression/SpreadElement": 8,
+        "expression/BinaryExpression": 1,
+        "local-declaration": 26,
+        "assignment": 3,
+        "expression/FunctionExpression": 25,
+        "statement/ExpressionStatement": 29,
+        "statement/ForInStatement": 2,
+        "expression/TemplateExpression": 11,
+        "expression/ThisKeyword": 1,
+        "declaration/Constructor": 4,
+        "expression/PostfixUnaryExpression": 2,
+        "statement/ForOfStatement": 7,
+        "statement/TryStatement": 2,
+        "declaration/GetAccessor": 2,
+        "expression/RegularExpressionLiteral": 3
+      },
+      "features": {
+        "bigint": {
+          "seen": 18,
+          "candidates": 3
+        },
+        "branch": {
+          "seen": 498,
+          "candidates": 12
+        },
+        "direct-call": {
+          "seen": 755,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 956,
+          "candidates": 10
+        },
+        "property": {
+          "seen": 626,
+          "candidates": 10
+        },
+        "union": {
+          "seen": 225,
+          "candidates": 8
+        },
+        "string": {
+          "seen": 387,
+          "candidates": 28
+        },
+        "this": {
+          "seen": 53,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 417,
+          "candidates": 4
+        },
+        "array": {
+          "seen": 515,
+          "candidates": 3
+        },
+        "new": {
+          "seen": 130,
+          "candidates": 3
+        },
+        "loop": {
+          "seen": 264,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 363,
+          "candidates": 2
+        },
+        "index": {
+          "seen": 283,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 110,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 46,
+          "candidates": 3
+        },
+        "type-erasure": {
+          "seen": 199,
+          "candidates": 3
+        },
+        "object": {
+          "seen": 97,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 78,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 222,
+          "candidates": 16
+        },
+        "nested": {
+          "seen": 372,
+          "candidates": 14
+        },
+        "nested-function": {
+          "seen": 290,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 83,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 164,
+          "candidates": 11
+        },
+        "async": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 136,
+          "candidates": 14
+        },
+        "tuple": {
+          "seen": 37,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 49,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 60,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 37,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 35,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 37,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 30,
+          "candidates": 1
+        },
+        "try": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 11,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "remotion",
+      "ref": "f7bf0e882db6f7b06e0069bb418c6792f1ec2473",
+      "sources": "fb3e10e658454a572da6c055497b0b73e804dcb7ced97140f40b265e82a42976",
+      "inventory": "2f24a710a0c37d710ccd50f2b2c3c232b8576826bfeb4dcae076fbb2f2a240f8",
+      "files": 261,
+      "parseFailures": 0,
+      "lines": 38184,
+      "bodies": 1816,
+      "candidates": 101,
+      "blockers": {
+        "parameter-shape": 385,
+        "return-shape": 47,
+        "expression/CallExpression": 138,
+        "nonlocal": 404,
+        "expression/ObjectLiteralExpression": 105,
+        "expression/BinaryExpression": 7,
+        "expression/JsxElement": 1,
+        "statement/TryStatement": 12,
+        "statement/ExpressionStatement": 137,
+        "expression/ThisKeyword": 11,
+        "expression/property": 147,
+        "expression/TemplateExpression": 21,
+        "expression/ArrayLiteralExpression": 54,
+        "expression/ElementAccessExpression": 40,
+        "expression/NewExpression": 14,
+        "assignment": 31,
+        "async-generator-decorator": 15,
+        "expression/ArrowFunction": 44,
+        "other-unsupported": 19,
+        "operand-type": 38,
+        "expansion-limit": 10,
+        "declaration/GetAccessor": 3,
+        "expression/JsxSelfClosingElement": 1,
+        "statement/ForOfStatement": 9,
+        "declaration/Constructor": 5,
+        "local-declaration": 8,
+        "expression/PostfixUnaryExpression": 1,
+        "expression/RegularExpressionLiteral": 8
+      },
+      "features": {
+        "arrow": {
+          "seen": 1688,
+          "candidates": 86
+        },
+        "destructuring": {
+          "seen": 316,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 868,
+          "candidates": 8
+        },
+        "call": {
+          "seen": 1306,
+          "candidates": 22
+        },
+        "object": {
+          "seen": 562,
+          "candidates": 1
+        },
+        "nullish": {
+          "seen": 356,
+          "candidates": 2
+        },
+        "property": {
+          "seen": 1218,
+          "candidates": 17
+        },
+        "string": {
+          "seen": 729,
+          "candidates": 20
+        },
+        "JSX": {
+          "seen": 80,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 813,
+          "candidates": 13
+        },
+        "nested": {
+          "seen": 1054,
+          "candidates": 48
+        },
+        "template": {
+          "seen": 165,
+          "candidates": 7
+        },
+        "nested-function": {
+          "seen": 482,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 268,
+          "candidates": 5
+        },
+        "array": {
+          "seen": 300,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 125,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 175,
+          "candidates": 12
+        },
+        "type-erasure": {
+          "seen": 139,
+          "candidates": 2
+        },
+        "loop": {
+          "seen": 131,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 400,
+          "candidates": 2
+        },
+        "instanceof": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 202,
+          "candidates": 7
+        },
+        "new": {
+          "seen": 295,
+          "candidates": 7
+        },
+        "generic": {
+          "seen": 35,
+          "candidates": 2
+        },
+        "try": {
+          "seen": 42,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 51,
+          "candidates": 6
+        },
+        "this": {
+          "seen": 39,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 186,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 43,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 10,
+          "candidates": 5
+        }
+      }
+    },
+    {
+      "id": "rxjs",
+      "ref": "aa809af2ec0a51475253c9be17aeb42e1206215e",
+      "sources": "dafbe7cf1f7c35b3f07871ef7b1e208a2dc7b7348627f210bd5b51f405db7763",
+      "inventory": "fc92c04bd525b693fcf914de46259ce4e7c06fc9f6fb8ac4b20b1e59d14d0094",
+      "files": 123,
+      "parseFailures": 0,
+      "lines": 8307,
+      "bodies": 717,
+      "candidates": 7,
+      "blockers": {
+        "parameter-shape": 148,
+        "other-unsupported": 27,
+        "expression/CallExpression": 69,
+        "assignment": 53,
+        "nonlocal": 160,
+        "declaration/Constructor": 17,
+        "declaration/GetAccessor": 6,
+        "return-shape": 7,
+        "statement/ExpressionStatement": 77,
+        "expression/ThisKeyword": 19,
+        "expression/NewExpression": 27,
+        "expression/ObjectLiteralExpression": 11,
+        "statement/ForOfStatement": 10,
+        "expression/VoidExpression": 9,
+        "expression/ArrayLiteralExpression": 9,
+        "expression/SpreadElement": 5,
+        "expression/ArrowFunction": 14,
+        "statement/TryStatement": 7,
+        "expression/property": 4,
+        "local-declaration": 11,
+        "expression/PostfixUnaryExpression": 11,
+        "expression/ElementAccessExpression": 2,
+        "operand-type": 3,
+        "async-generator-decorator": 4
+      },
+      "features": {
+        "arrow": {
+          "seen": 500,
+          "candidates": 3
+        },
+        "nested": {
+          "seen": 500,
+          "candidates": 3
+        },
+        "call": {
+          "seen": 628,
+          "candidates": 1
+        },
+        "property": {
+          "seen": 463,
+          "candidates": 1
+        },
+        "assignment": {
+          "seen": 240,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 60,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 278,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 168,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 282,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 248,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 88,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 62,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 119,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 233,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 17,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 74,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 61,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 99,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 58,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 57,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 122,
+          "candidates": 3
+        },
+        "array": {
+          "seen": 76,
+          "candidates": 1
+        },
+        "default": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 71,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 4,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "vite",
+      "ref": "e89f649086e1fe3b5a8fa73185bffafdae01ed41",
+      "sources": "f19ee199cfed927a65f79fcd3425aea32cdbcbf4490a06876905727c4816419d",
+      "inventory": "397d360fc5ad135bb7420bde5a1abebefcc8a0cfc376dcceabbd040658ecda9a",
+      "files": 141,
+      "parseFailures": 0,
+      "lines": 51390,
+      "bodies": 2650,
+      "candidates": 37,
+      "blockers": {
+        "expression/NewExpression": 42,
+        "expression/TemplateExpression": 54,
+        "expression/CallExpression": 424,
+        "parameter-shape": 348,
+        "other-unsupported": 49,
+        "async-generator-decorator": 400,
+        "statement/ExpressionStatement": 202,
+        "assignment": 35,
+        "nonlocal": 299,
+        "local-declaration": 30,
+        "expression/ObjectLiteralExpression": 77,
+        "expression/ArrowFunction": 59,
+        "declaration/Constructor": 35,
+        "expression/property": 227,
+        "return-shape": 36,
+        "expression/ThisKeyword": 50,
+        "expression/BinaryExpression": 10,
+        "expression/ElementAccessExpression": 64,
+        "expression/RegularExpressionLiteral": 6,
+        "declaration/GetAccessor": 57,
+        "statement/ForOfStatement": 16,
+        "operand-type": 39,
+        "statement/TryStatement": 7,
+        "expression/ArrayLiteralExpression": 28,
+        "declaration/SetAccessor": 10,
+        "statement/ForInStatement": 2,
+        "expression/MetaProperty": 1,
+        "expression/FunctionExpression": 6
+      },
+      "features": {
+        "method": {
+          "seen": 573,
+          "candidates": 5
+        },
+        "string": {
+          "seen": 1705,
+          "candidates": 15
+        },
+        "new": {
+          "seen": 395,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 424,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 2109,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 1062,
+          "candidates": 28
+        },
+        "call": {
+          "seen": 2095,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 21,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 223,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 1366,
+          "candidates": 27
+        },
+        "async": {
+          "seen": 400,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 144,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 1210,
+          "candidates": 3
+        },
+        "assignment": {
+          "seen": 653,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 1179,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 669,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 637,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 28,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 65,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 165,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 461,
+          "candidates": 2
+        },
+        "destructuring": {
+          "seen": 315,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 348,
+          "candidates": 2
+        },
+        "nullish": {
+          "seen": 435,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 100,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 272,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 168,
+          "candidates": 7
+        },
+        "array": {
+          "seen": 407,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 352,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 105,
+          "candidates": 1
+        },
+        "this": {
+          "seen": 479,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 35,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 147,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 50,
+          "candidates": 1
+        },
+        "accessor": {
+          "seen": 67,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "nest",
+      "ref": "5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf",
+      "sources": "8a7e88fe2ab1054e0210e4259ca0bab42c5064f213b4da291def6366eca9fa15",
+      "inventory": "881a887630776dc33237319ababe7b3590204ccacdc3f53ca0ebd523ae03dee3",
+      "files": 415,
+      "parseFailures": 0,
+      "lines": 38733,
+      "bodies": 2202,
+      "candidates": 41,
+      "blockers": {
+        "parameter-shape": 347,
+        "other-unsupported": 11,
+        "statement/ExpressionStatement": 112,
+        "nonlocal": 201,
+        "expression/SpreadElement": 2,
+        "expression/ArrowFunction": 84,
+        "expression/CallExpression": 351,
+        "expression/property": 170,
+        "operand-type": 29,
+        "expression/NewExpression": 36,
+        "return-shape": 22,
+        "expression/ObjectLiteralExpression": 38,
+        "assignment": 13,
+        "statement/ForInStatement": 1,
+        "declaration/Constructor": 117,
+        "expression/ThisKeyword": 97,
+        "declaration/GetAccessor": 41,
+        "local-declaration": 10,
+        "async-generator-decorator": 318,
+        "expression/ArrayLiteralExpression": 38,
+        "expression/TemplateExpression": 45,
+        "expression/ElementAccessExpression": 34,
+        "statement/TryStatement": 11,
+        "expression/ClassExpression": 1,
+        "expression/RegularExpressionLiteral": 7,
+        "statement/ForOfStatement": 11,
+        "declaration/SetAccessor": 12,
+        "expression/BinaryExpression": 2
+      },
+      "features": {
+        "generic": {
+          "seen": 182,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 258,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 868,
+          "candidates": 37
+        },
+        "nested": {
+          "seen": 787,
+          "candidates": 26
+        },
+        "union": {
+          "seen": 414,
+          "candidates": 1
+        },
+        "string": {
+          "seen": 889,
+          "candidates": 14
+        },
+        "branch": {
+          "seen": 817,
+          "candidates": 2
+        },
+        "typeof": {
+          "seen": 69,
+          "candidates": 7
+        },
+        "loop": {
+          "seen": 113,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 1729,
+          "candidates": 3
+        },
+        "type-erasure": {
+          "seen": 389,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 59,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 728,
+          "candidates": 2
+        },
+        "assignment": {
+          "seen": 382,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 89,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 518,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 1811,
+          "candidates": 2
+        },
+        "array": {
+          "seen": 507,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 221,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 383,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 248,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 181,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 187,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 334,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 162,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 171,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 117,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 1015,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 971,
+          "candidates": 2
+        },
+        "regexp": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 53,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 196,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 101,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 25,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 76,
+          "candidates": 0
+        },
+        "decorator": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "trpc",
+      "ref": "cc244082da130563811707d8d3bd0bbfef1c99dd",
+      "sources": "9f94498a1cf08a0b4a49b6028613c16edc37f066393306e4d2588e9201857630",
+      "inventory": "d13bf32351e8eabb9949e32f357979f70787df048ea112630e882b6cc8c6a2a1",
+      "files": 77,
+      "parseFailures": 0,
+      "lines": 12158,
+      "bodies": 590,
+      "candidates": 13,
+      "blockers": {
+        "expression/property": 23,
+        "expression/CallExpression": 81,
+        "expression/ElementAccessExpression": 11,
+        "parameter-shape": 51,
+        "nonlocal": 74,
+        "async-generator-decorator": 94,
+        "expression/RegularExpressionLiteral": 1,
+        "expression/ObjectLiteralExpression": 23,
+        "expression/ArrowFunction": 18,
+        "statement/ExpressionStatement": 77,
+        "return-shape": 23,
+        "declaration/Constructor": 6,
+        "expression/NewExpression": 11,
+        "expression/BinaryExpression": 12,
+        "assignment": 13,
+        "statement/TryStatement": 13,
+        "local-declaration": 23,
+        "other-unsupported": 6,
+        "statement/ForOfStatement": 2,
+        "expression/ArrayLiteralExpression": 7,
+        "operand-type": 2,
+        "expression/FunctionExpression": 4,
+        "statement/TypeAliasDeclaration": 1,
+        "expression/PostfixUnaryExpression": 1
+      },
+      "features": {
+        "string": {
+          "seen": 254,
+          "candidates": 4
+        },
+        "type-erasure": {
+          "seen": 76,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 227,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 209,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 37,
+          "candidates": 3
+        },
+        "property": {
+          "seen": 391,
+          "candidates": 1
+        },
+        "call": {
+          "seen": 466,
+          "candidates": 1
+        },
+        "arrow": {
+          "seen": 264,
+          "candidates": 8
+        },
+        "nested": {
+          "seen": 383,
+          "candidates": 4
+        },
+        "array": {
+          "seen": 71,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 302,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 168,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 61,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 73,
+          "candidates": 1
+        },
+        "regexp": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 113,
+          "candidates": 1
+        },
+        "loop": {
+          "seen": 43,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 92,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 109,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 61,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 95,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 56,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 79,
+          "candidates": 1
+        },
+        "switch": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 123,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 73,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 43,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "using": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 4,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "is",
+      "ref": "e9c026c611c1160eaad50da00be4e676b626018f",
+      "sources": "fb3dc789d2ad19e2df333ee1b461ff5c761664bac19fff95b9d0d62354938fa7",
+      "inventory": "2615a1c913400e489700c29146be54adc33e9f9816eacf88f1f4442f9f8377f3",
+      "files": 3,
+      "parseFailures": 0,
+      "lines": 2240,
+      "bodies": 229,
+      "candidates": 13,
+      "blockers": {
+        "nonlocal": 12,
+        "expression/CallExpression": 166,
+        "expression/property": 2,
+        "statement/TryStatement": 1,
+        "operand-type": 15,
+        "parameter-shape": 5,
+        "expression/ArrowFunction": 5,
+        "expression/ElementAccessExpression": 3,
+        "return-shape": 1,
+        "statement/ExpressionStatement": 1,
+        "expression/TemplateExpression": 4,
+        "expression/NewExpression": 1
+      },
+      "features": {
+        "call": {
+          "seen": 214,
+          "candidates": 5
+        },
+        "property": {
+          "seen": 61,
+          "candidates": 6
+        },
+        "type-erasure": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 17,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 114,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 194,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 152,
+          "candidates": 5
+        },
+        "switch": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 9,
+          "candidates": 5
+        },
+        "throw": {
+          "seen": 101,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 103,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 52,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 100,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 21,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 96,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "bigint": {
+          "seen": 2,
+          "candidates": 1
+        },
+        "destructuring": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 3,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "pqueue",
+      "ref": "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+      "sources": "5891f43e235219bf68e61c9259a205d7374f62b2b75657e4fbead2ce1ff3d8bd",
+      "inventory": "89da09b1bfdde0cd8bc42cc72c88fdca529b02e3ed09f1ad70397a49790cb87d",
+      "files": 5,
+      "parseFailures": 0,
+      "lines": 1640,
+      "bodies": 99,
+      "candidates": 2,
+      "blockers": {
+        "nonlocal": 4,
+        "return-shape": 2,
+        "statement/ExpressionStatement": 13,
+        "declaration/Constructor": 2,
+        "parameter-shape": 40,
+        "expression/NewExpression": 2,
+        "declaration/GetAccessor": 13,
+        "async-generator-decorator": 10,
+        "assignment": 1,
+        "declaration/SetAccessor": 2,
+        "statement/ForOfStatement": 1,
+        "expression/CallExpression": 1,
+        "expression/ObjectLiteralExpression": 1,
+        "operand-type": 1,
+        "expression/property": 2,
+        "expression/ArrowFunction": 1,
+        "expression/ArrayLiteralExpression": 1
+      },
+      "features": {
+        "arrow": {
+          "seen": 34,
+          "candidates": 2
+        },
+        "nested": {
+          "seen": 30,
+          "candidates": 2
+        },
+        "call": {
+          "seen": 78,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 94,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 56,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 32,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 23,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 23,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 78,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 47,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "math",
+      "ref": "24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+      "sources": "65a8e16cfa00702872813608a2ee68719d2cb3f36a34ee24b9dee4c5d454273d",
+      "inventory": "f1966db02fefaad4910412d15361b149dccb7ef7a29acc699569b3baadbee8e2",
+      "files": 61,
+      "parseFailures": 0,
+      "lines": 1390,
+      "bodies": 140,
+      "candidates": 5,
+      "blockers": {
+        "operand-type": 21,
+        "local-declaration": 2,
+        "other-unsupported": 17,
+        "nonlocal": 12,
+        "expression/CallExpression": 18,
+        "parameter-shape": 36,
+        "expression/ArrowFunction": 6,
+        "expression/BinaryExpression": 1,
+        "expression/SpreadElement": 1,
+        "expression/ElementAccessExpression": 9,
+        "statement/ForOfStatement": 3,
+        "expression/ArrayLiteralExpression": 2,
+        "declaration/Constructor": 1,
+        "expression/ThisKeyword": 2,
+        "expression/NewExpression": 1,
+        "async-generator-decorator": 2,
+        "expression/FunctionExpression": 1
+      },
+      "features": {
+        "branch": {
+          "seen": 74,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 42,
+          "candidates": 3
+        },
+        "call": {
+          "seen": 106,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 68,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 65,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 28,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 46,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 37,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 86,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 22,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 32,
+          "candidates": 3
+        },
+        "default": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 2,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "radashi",
+      "ref": "3abe94b3660ae28caf9b7bf859a541b2fecea373",
+      "sources": "709b994c93f807a1d63b073feef4783ce71f24971baa654521045b77d9d742ed",
+      "inventory": "6fb40882097c0b772d79c664193ecb970c966c9be61669b8e43f318a2d6d49ad",
+      "files": 167,
+      "parseFailures": 0,
+      "lines": 8277,
+      "bodies": 340,
+      "candidates": 23,
+      "blockers": {
+        "expression/ArrowFunction": 21,
+        "expression/CallExpression": 73,
+        "operand-type": 15,
+        "parameter-shape": 62,
+        "expression/ArrayLiteralExpression": 8,
+        "return-shape": 7,
+        "statement/ExpressionStatement": 15,
+        "other-unsupported": 2,
+        "nonlocal": 31,
+        "expression/NewExpression": 8,
+        "local-declaration": 4,
+        "assignment": 2,
+        "expression/ElementAccessExpression": 19,
+        "async-generator-decorator": 14,
+        "expression/ObjectLiteralExpression": 5,
+        "expression/property": 5,
+        "expression/BinaryExpression": 1,
+        "expression/SpreadElement": 2,
+        "statement/TryStatement": 1,
+        "expression/FunctionExpression": 1,
+        "statement/ForOfStatement": 2,
+        "expression/RegularExpressionLiteral": 6,
+        "declaration/Constructor": 5,
+        "declaration/GetAccessor": 3,
+        "expression/TemplateExpression": 5
+      },
+      "features": {
+        "arrow": {
+          "seen": 157,
+          "candidates": 10
+        },
+        "nested": {
+          "seen": 160,
+          "candidates": 10
+        },
+        "call": {
+          "seen": 251,
+          "candidates": 1
+        },
+        "property": {
+          "seen": 202,
+          "candidates": 1
+        },
+        "template": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 100,
+          "candidates": 10
+        },
+        "direct-call": {
+          "seen": 147,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 100,
+          "candidates": 1
+        },
+        "default": {
+          "seen": 22,
+          "candidates": 1
+        },
+        "array": {
+          "seen": 86,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 53,
+          "candidates": 4
+        },
+        "nested-function": {
+          "seen": 103,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 112,
+          "candidates": 1
+        },
+        "rest": {
+          "seen": 23,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 40,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 76,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 78,
+          "candidates": 5
+        },
+        "tuple": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 70,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 39,
+          "candidates": 1
+        },
+        "optional": {
+          "seen": 35,
+          "candidates": 1
+        },
+        "spread": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 16,
+          "candidates": 1
+        },
+        "destructuring": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 44,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 19,
+          "candidates": 8
+        },
+        "method": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "bigint": {
+          "seen": 1,
+          "candidates": 1
+        }
+      }
+    },
+    {
+      "id": "floating",
+      "ref": "799dfa3c01a50f6e777ea5bf543e5d9865f4cc9c",
+      "sources": "e2aa99d2709110f6fb0649a5b19320c673c86a64b4e33a88e252e0f07c7e3544",
+      "inventory": "ed1dbd83a3a2cfbd2f8b6a0db4e3b8f6c6e2fb7c97619476f4e599d79ae63a7e",
+      "files": 17,
+      "parseFailures": 0,
+      "lines": 2166,
+      "bodies": 100,
+      "candidates": 3,
+      "blockers": {
+        "parameter-shape": 17,
+        "async-generator-decorator": 11,
+        "expression/ArrayLiteralExpression": 2,
+        "expression/CallExpression": 29,
+        "expression/ArrowFunction": 3,
+        "operand-type": 3,
+        "expression/property": 12,
+        "expression/ElementAccessExpression": 8,
+        "expression/ObjectLiteralExpression": 4,
+        "expression/SpreadElement": 1,
+        "nonlocal": 4,
+        "return-shape": 1,
+        "expression/TemplateExpression": 2
+      },
+      "features": {
+        "optional": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 49,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 62,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 30,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 46,
+          "candidates": 2
+        },
+        "string": {
+          "seen": 44,
+          "candidates": 3
+        },
+        "arrow": {
+          "seen": 42,
+          "candidates": 1
+        },
+        "async": {
+          "seen": 11,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 61,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 11,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 11,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 39,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 22,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "reactspring",
+      "ref": "40c3ce882117b05f8f597e00026ba385d218bc04",
+      "sources": "7f9e22843560c76595b8139ff65af777d597ffcf494a1a6cf6790b0a152ffc33",
+      "inventory": "a7f35c4ad56dca9b712cf3afa5d59cbfbf1fd5a6616a303803f44fc5ff3cadb9",
+      "files": 32,
+      "parseFailures": 0,
+      "lines": 1972,
+      "bodies": 154,
+      "candidates": 9,
+      "blockers": {
+        "declaration/GetAccessor": 1,
+        "nonlocal": 25,
+        "assignment": 1,
+        "statement/ExpressionStatement": 15,
+        "expression/property": 6,
+        "expression/CallExpression": 21,
+        "parameter-shape": 17,
+        "operand-type": 30,
+        "other-unsupported": 2,
+        "return-shape": 2,
+        "expression/ArrowFunction": 4,
+        "expression/ObjectLiteralExpression": 6,
+        "declaration/Constructor": 2,
+        "expression/ElementAccessExpression": 9,
+        "expression/SpreadElement": 1,
+        "local-declaration": 1,
+        "expression/TemplateExpression": 1,
+        "expression/PostfixUnaryExpression": 1
+      },
+      "features": {
+        "accessor": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 107,
+          "candidates": 1
+        },
+        "method": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 70,
+          "candidates": 2
+        },
+        "call": {
+          "seen": 121,
+          "candidates": 1
+        },
+        "direct-call": {
+          "seen": 59,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 115,
+          "candidates": 8
+        },
+        "nested": {
+          "seen": 42,
+          "candidates": 1
+        },
+        "nested-function": {
+          "seen": 28,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 33,
+          "candidates": 1
+        },
+        "array": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 25,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 41,
+          "candidates": 3
+        },
+        "template": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 7,
+          "candidates": 3
+        },
+        "throw": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 3,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "reselect",
+      "ref": "0b05892b9f4ff2433271fce4dd898871b878de68",
+      "sources": "7d0afbc35ccf9bcca27d634112ab4718de9da2e26410ff651b0d42609d07769f",
+      "inventory": "0c1ec604f87449ff998aabff5b1a64a6be99ca964eecef792e1077f73cc6101a",
+      "files": 13,
+      "parseFailures": 0,
+      "lines": 3119,
+      "bodies": 45,
+      "candidates": 2,
+      "blockers": {
+        "parameter-shape": 16,
+        "assignment": 7,
+        "nonlocal": 8,
+        "expression/ElementAccessExpression": 2,
+        "statement/TryStatement": 1,
+        "operand-type": 1,
+        "expression/BinaryExpression": 1,
+        "expression/ObjectLiteralExpression": 2,
+        "statement/ExpressionStatement": 1,
+        "expression/ArrowFunction": 1,
+        "expression/TemplateExpression": 1,
+        "expression/ArrayLiteralExpression": 1,
+        "expression/property": 1
+      },
+      "features": {
+        "nested": {
+          "seen": 25,
+          "candidates": 1
+        },
+        "assignment": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 22,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 24,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 15,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 21,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 19,
+          "candidates": 1
+        },
+        "direct-call": {
+          "seen": 12,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 28,
+          "candidates": 2
+        },
+        "generic": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 11,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 11,
+          "candidates": 1
+        },
+        "template": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "lit",
+      "ref": "42d7d267dfecb5aeb5c72207a162b42027f9961a",
+      "sources": "452fcf028471b9696e500bce73069c7188967d1ab89e0a94f0f9ab97e8872e4a",
+      "inventory": "4141daa4ecdca9c1eb8fa1ab4878ba911825ca39eab725071b6ff48314ce1b06",
+      "files": 47,
+      "parseFailures": 0,
+      "lines": 9209,
+      "bodies": 294,
+      "candidates": 11,
+      "blockers": {
+        "expression/property": 8,
+        "local-declaration": 3,
+        "parameter-shape": 75,
+        "statement/ExpressionStatement": 24,
+        "expression/ThisKeyword": 23,
+        "return-shape": 6,
+        "other-unsupported": 5,
+        "expression/ElementAccessExpression": 15,
+        "expression/CallExpression": 26,
+        "declaration/Constructor": 20,
+        "declaration/GetAccessor": 14,
+        "expression/SpreadElement": 1,
+        "nonlocal": 21,
+        "async-generator-decorator": 8,
+        "expression/ArrayLiteralExpression": 2,
+        "statement/ForOfStatement": 3,
+        "expression/NewExpression": 3,
+        "operand-type": 3,
+        "expression/ArrowFunction": 7,
+        "expression/TemplateExpression": 5,
+        "assignment": 3,
+        "expression/ObjectLiteralExpression": 6,
+        "expression/PostfixUnaryExpression": 1,
+        "expression/ClassExpression": 1
+      },
+      "features": {
+        "arrow": {
+          "seen": 117,
+          "candidates": 9
+        },
+        "property": {
+          "seen": 206,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 134,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 33,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 200,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 59,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 118,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 121,
+          "candidates": 1
+        },
+        "nullish": {
+          "seen": 73,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 92,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 115,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 54,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 133,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 117,
+          "candidates": 2
+        },
+        "union": {
+          "seen": 58,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 25,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 11,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 21,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 29,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 22,
+          "candidates": 2
+        },
+        "rest": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "nested": {
+          "seen": 65,
+          "candidates": 3
+        },
+        "object": {
+          "seen": 40,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 46,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "accessor": {
+          "seen": 14,
+          "candidates": 0
+        },
+        "async": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "destructuring": {
+          "seen": 21,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "generator": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 25,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 5,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 3,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "effector",
+      "ref": "a886579005b8df2691297f41d7d0a84de42de839",
+      "sources": "0c6299c1499917460354df9de89a754ac973b06453031d8c47ac438de8cb6456",
+      "inventory": "898fe32f512556645719a199db3f23dc5072226707917b346144362452e611ec",
+      "files": 52,
+      "parseFailures": 0,
+      "lines": 4761,
+      "bodies": 279,
+      "candidates": 8,
+      "blockers": {
+        "parameter-shape": 67,
+        "statement/ExpressionStatement": 36,
+        "expression/CallExpression": 40,
+        "statement/ForInStatement": 1,
+        "operand-type": 5,
+        "expression/SpreadElement": 1,
+        "expression/ArrayLiteralExpression": 5,
+        "expression/ObjectLiteralExpression": 12,
+        "expression/property": 22,
+        "expression/ElementAccessExpression": 13,
+        "other-unsupported": 5,
+        "nonlocal": 31,
+        "expression/TemplateExpression": 4,
+        "return-shape": 5,
+        "statement/TryStatement": 2,
+        "expression/ArrowFunction": 7,
+        "local-declaration": 5,
+        "assignment": 5,
+        "expression/BinaryExpression": 2,
+        "expression/NewExpression": 1,
+        "helper": 2
+      },
+      "features": {
+        "arrow": {
+          "seen": 209,
+          "candidates": 8
+        },
+        "nested": {
+          "seen": 135,
+          "candidates": 2
+        },
+        "destructuring": {
+          "seen": 48,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 169,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 194,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 212,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 114,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 92,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 68,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 97,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 45,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 141,
+          "candidates": 3
+        },
+        "nested-function": {
+          "seen": 63,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 48,
+          "candidates": 0
+        },
+        "spread": {
+          "seen": 17,
+          "candidates": 0
+        },
+        "union": {
+          "seen": 53,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "generic": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "rest": {
+          "seen": 9,
+          "candidates": 0
+        },
+        "template": {
+          "seen": 26,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 28,
+          "candidates": 0
+        },
+        "tuple": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "nullish": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 4,
+          "candidates": 2
+        },
+        "method": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 3,
+          "candidates": 1
+        },
+        "break-continue": {
+          "seen": 2,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "tslib",
+      "ref": "946f2364fcd9acaf09d97f5aae72e0b8f9871fae",
+      "sources": "23305a3e33de778832bc03a1b54c2a32165ba3a33c06028d93a9336bf928889c",
+      "inventory": "dde9d5f4fcee1bce1367b2a96571bb45b08baf8b42c3e2f93efe18a1ff65a59c",
+      "files": 1,
+      "parseFailures": 0,
+      "lines": 410,
+      "bodies": 85,
+      "candidates": 0,
+      "blockers": {
+        "assignment": 4,
+        "parameter-shape": 9,
+        "statement/ForInStatement": 2,
+        "local-declaration": 10,
+        "other-unsupported": 2,
+        "nonlocal": 15,
+        "expression/FunctionExpression": 1,
+        "statement/ExpressionStatement": 9,
+        "expression/VoidExpression": 2,
+        "expression/CallExpression": 7,
+        "expression/property": 3,
+        "statement/TryStatement": 4,
+        "expression/ElementAccessExpression": 3,
+        "expression/ThisKeyword": 5,
+        "return-shape": 3,
+        "expression/ArrayLiteralExpression": 3,
+        "expression/NewExpression": 3
+      },
+      "features": {
+        "nested": {
+          "seen": 47,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 42,
+          "candidates": 0
+        },
+        "property": {
+          "seen": 54,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 44,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 59,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "instanceof": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "array": {
+          "seen": 10,
+          "candidates": 0
+        },
+        "nested-function": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "this": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 18,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 33,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "new": {
+          "seen": 19,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "try": {
+          "seen": 7,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "switch": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    },
+    {
+      "id": "ts2014",
+      "ref": "85ead1e043a7c9102af81510166d865bcbc46de0",
+      "sources": "ef39cb0fffcdfe8b11328fd1ab272ed6802b7324d7817303cd3a4aee0cbb6d94",
+      "inventory": "6a711628f1ad6910e039711abd75dcd7fdc5213b48f3ee9ed103d8904f04537c",
+      "files": 14,
+      "parseFailures": 0,
+      "lines": 884,
+      "bodies": 87,
+      "candidates": 7,
+      "blockers": {
+        "operand-type": 13,
+        "expression/ArrayLiteralExpression": 3,
+        "expression/NewExpression": 9,
+        "parameter-shape": 3,
+        "expression/ThisKeyword": 20,
+        "other-unsupported": 2,
+        "statement/ExpressionStatement": 2,
+        "declaration/Constructor": 6,
+        "expression/property": 1,
+        "expression/ObjectLiteralExpression": 2,
+        "expression/CallExpression": 14,
+        "expression/RegularExpressionLiteral": 1,
+        "expression/ElementAccessExpression": 4
+      },
+      "features": {
+        "generic": {
+          "seen": 16,
+          "candidates": 0
+        },
+        "method": {
+          "seen": 65,
+          "candidates": 2
+        },
+        "array": {
+          "seen": 31,
+          "candidates": 0
+        },
+        "branch": {
+          "seen": 32,
+          "candidates": 2
+        },
+        "property": {
+          "seen": 67,
+          "candidates": 0
+        },
+        "loop": {
+          "seen": 20,
+          "candidates": 0
+        },
+        "assignment": {
+          "seen": 34,
+          "candidates": 0
+        },
+        "direct-call": {
+          "seen": 17,
+          "candidates": 0
+        },
+        "call": {
+          "seen": 54,
+          "candidates": 0
+        },
+        "index": {
+          "seen": 27,
+          "candidates": 0
+        },
+        "optional": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "break-continue": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "throw": {
+          "seen": 8,
+          "candidates": 0
+        },
+        "string": {
+          "seen": 35,
+          "candidates": 1
+        },
+        "new": {
+          "seen": 13,
+          "candidates": 0
+        },
+        "bitwise": {
+          "seen": 5,
+          "candidates": 2
+        },
+        "this": {
+          "seen": 35,
+          "candidates": 0
+        },
+        "default": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "class-constructor": {
+          "seen": 6,
+          "candidates": 0
+        },
+        "object": {
+          "seen": 2,
+          "candidates": 0
+        },
+        "type-erasure": {
+          "seen": 1,
+          "candidates": 0
+        },
+        "arrow": {
+          "seen": 3,
+          "candidates": 2
+        },
+        "nested": {
+          "seen": 4,
+          "candidates": 2
+        },
+        "nested-function": {
+          "seen": 3,
+          "candidates": 0
+        },
+        "regexp": {
+          "seen": 4,
+          "candidates": 0
+        },
+        "typeof": {
+          "seen": 1,
+          "candidates": 0
+        }
+      }
+    }
+  ]
+}

@@ -16,6 +16,11 @@
     "test": "bun test tests",
     "demo": "bun bench/production.ts",
     "compat": "bun bench/compat.ts",
+    "corpus:fetch": "bun bench/corpus/fetch.ts",
+    "corpus:scan": "bun bench/corpus/measure.ts --baseline && bun bench/corpus/measure.ts",
+    "corpus:prove": "bun bench/corpus/prove.ts",
+    "corpus:emit": "bun bench/corpus/emit.ts",
+    "corpus:verify": "bun run corpus:emit && bun run corpus:prove",
     "self": "bun src/cli.ts check src/witness.ts --require-rattle --expect 1 --expect-claims 4",
     "verify": "bun run typecheck && bun run test && bun run self && bun run demo"
   },
