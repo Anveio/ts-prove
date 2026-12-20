@@ -1,0 +1,322 @@
+{
+  "compilers": [
+    "5.9.3",
+    "7.1.2"
+  ],
+  "totals": {
+    "files": 3075,
+    "markers": 7504,
+    "cleanPairs": 6149,
+    "diagnosticPairs": 1,
+    "changes": 0
+  },
+  "results": [
+    {
+      "id": "vscode",
+      "files": 2096,
+      "markers": 5621,
+      "cleanPairs": 4192,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "0e8b0684800f7f02bc3066ff54a253064d13ab6d0583daba712cdde21bfb7d57"
+    },
+    {
+      "id": "typescript",
+      "files": 24,
+      "markers": 99,
+      "cleanPairs": 48,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "d3a61f0fd853833f589f309e77d1fc23717c8a0d00255fdaacbef0ab994ed531"
+    },
+    {
+      "id": "next",
+      "files": 260,
+      "markers": 509,
+      "cleanPairs": 520,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "380224d61863e5aa09b21dda51ced30ef4d52706d1d0f3ae6293f44d190c04be"
+    },
+    {
+      "id": "angular",
+      "files": 58,
+      "markers": 92,
+      "cleanPairs": 116,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "05b8bdc81505a3d539aca436c93fe894a8531bd803fdba8a7d2fa6232eeaf71e"
+    },
+    {
+      "id": "vue",
+      "files": 9,
+      "markers": 12,
+      "cleanPairs": 18,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "d1a268852d53e318ef3912f5e410f88f40230899147ed8cb38f3f6b26f87de60"
+    },
+    {
+      "id": "hono",
+      "files": 27,
+      "markers": 38,
+      "cleanPairs": 54,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "692f6f09fe933c6bb304c2f1f4a51ad4521713e2b56d6e064388b3236577f53b"
+    },
+    {
+      "id": "zod",
+      "files": 9,
+      "markers": 40,
+      "cleanPairs": 18,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "35e484b2486eaacabdd4d75670c1a17ba97ccd481a4dbc7ca5880e4a2848da5d"
+    },
+    {
+      "id": "date",
+      "files": 27,
+      "markers": 37,
+      "cleanPairs": 54,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "ca53f5d7b31f69b9100b233553891e3545aa0567886a01d561aad86d6fa1f87d"
+    },
+    {
+      "id": "ky",
+      "files": 7,
+      "markers": 11,
+      "cleanPairs": 14,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "d2bd7fb2d1d53e4e632c7eba39249a3d9c5ae053f1aa69bbf2e351ed4c1931c7"
+    },
+    {
+      "id": "three",
+      "files": 174,
+      "markers": 409,
+      "cleanPairs": 347,
+      "diagnosticPairs": 1,
+      "changes": 0,
+      "digest": "749f26e66a777be65c2dc519ce67aa8f5be0eb5645432c3da33b594869df2fa7"
+    },
+    {
+      "id": "pixi",
+      "files": 61,
+      "markers": 97,
+      "cleanPairs": 122,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "79c94a1e111e861470ecf5f10882b569f9aa414ca992fc354f31d74e9936f37c"
+    },
+    {
+      "id": "query",
+      "files": 5,
+      "markers": 8,
+      "cleanPairs": 10,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "0cc4cba1bcd028e7876589f51fa924be641848d1e4c319089b27f29a56ba7877"
+    },
+    {
+      "id": "immer",
+      "files": 5,
+      "markers": 9,
+      "cleanPairs": 10,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "44fcffe09962d442ab6f5e2f1df96fa57f402d3830969eba6cfdebb728562189"
+    },
+    {
+      "id": "redux",
+      "files": 1,
+      "markers": 1,
+      "cleanPairs": 2,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "d02330508cb45abd953501541772dd33a5e95c674bab9604e74a03d677f82384"
+    },
+    {
+      "id": "zustand",
+      "files": 4,
+      "markers": 5,
+      "cleanPairs": 8,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "7d4777ce5144f7334bf2aaea415e54496898fadf5ad64ec2074167828698d04d"
+    },
+    {
+      "id": "pattern",
+      "files": 2,
+      "markers": 12,
+      "cleanPairs": 4,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "2ee7622d2f9dc90962a2ce59cbbd105e76fde2b15d5c809cd8a43252c8115325"
+    },
+    {
+      "id": "toolkit",
+      "files": 74,
+      "markers": 78,
+      "cleanPairs": 148,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "a85b872dad7665f028973e0420de92e74945b9db9cb42d9cd33ba3fe3775c285"
+    },
+    {
+      "id": "remotion",
+      "files": 59,
+      "markers": 128,
+      "cleanPairs": 118,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "d71a1c0fecccdf9d33e3aee922aea025480d6082ad8d8abea0377de7f734f44b"
+    },
+    {
+      "id": "rxjs",
+      "files": 19,
+      "markers": 22,
+      "cleanPairs": 38,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "62c96b748d3b6d9229370fd5f23b0afd45cc3974acace2e103a5decf1f1d0a37"
+    },
+    {
+      "id": "vite",
+      "files": 39,
+      "markers": 77,
+      "cleanPairs": 78,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "3c49093d6201f904b2f9201ca1800717e53f8a2e57c77f80ca76552cb8ce9ce0"
+    },
+    {
+      "id": "nest",
+      "files": 32,
+      "markers": 56,
+      "cleanPairs": 64,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "3c6fd6735246f076a60416175f55b794165a939490fa94391e9fc269c39b9fdb"
+    },
+    {
+      "id": "trpc",
+      "files": 13,
+      "markers": 30,
+      "cleanPairs": 26,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "9b809d0adfebf7ade25eca627aa1db0a6f4b289dedcb090aecd02e8f198c0e6f"
+    },
+    {
+      "id": "is",
+      "files": 1,
+      "markers": 13,
+      "cleanPairs": 2,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "9f914c9fcd134f32607023199508fc4f661b75ca20d20ba81f18698ea565ff5c"
+    },
+    {
+      "id": "pqueue",
+      "files": 1,
+      "markers": 4,
+      "cleanPairs": 2,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "391ddb501cd4147d490a92b28d2fe4a1e0f661e8e13ed9be8961e407fc56aa3b"
+    },
+    {
+      "id": "math",
+      "files": 6,
+      "markers": 6,
+      "cleanPairs": 12,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "6a64ada7fa1e5777553357b7d48b14d93cbcfb91d23a91a4d85a094d66347775"
+    },
+    {
+      "id": "radashi",
+      "files": 27,
+      "markers": 28,
+      "cleanPairs": 54,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "ff07262b36681283d0923276b1302bd476f4fced295368d080f4bd35f7b18f3c"
+    },
+    {
+      "id": "floating",
+      "files": 3,
+      "markers": 5,
+      "cleanPairs": 6,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "8da584f0f24267d2dac5857be56eaf171d6bd0821333334080bd32b23020ee5e"
+    },
+    {
+      "id": "reactspring",
+      "files": 7,
+      "markers": 11,
+      "cleanPairs": 14,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "f2d8cdb5f7a7f3a21b8f023b205f1840074fc51260a0b2f0cdc40d82bcaa6481"
+    },
+    {
+      "id": "reselect",
+      "files": 4,
+      "markers": 5,
+      "cleanPairs": 8,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "415b4e0a2cd2eaab29c73442b2c541e5c43c450c44b0826f625afd97045d400d"
+    },
+    {
+      "id": "lit",
+      "files": 9,
+      "markers": 19,
+      "cleanPairs": 18,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "c47ab5d79b9c78629975c5e451a9a90e18271c865f8013e3dcdd4fc08d18862d"
+    },
+    {
+      "id": "effector",
+      "files": 7,
+      "markers": 13,
+      "cleanPairs": 14,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "23526a20052e81b63559e63237c9919afaa51f9ff4be7a13943a6140c79f532f"
+    },
+    {
+      "id": "tslib",
+      "files": 1,
+      "markers": 1,
+      "cleanPairs": 2,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "c669c3c8333ff379da994eef9f4d49baf0d984f7b52a12c61a415a12044bb809"
+    },
+    {
+      "id": "ts2014",
+      "files": 4,
+      "markers": 8,
+      "cleanPairs": 8,
+      "diagnosticPairs": 0,
+      "changes": 0,
+      "digest": "726a550e300baa0562544fb4636883c38cbc7251189b381a98825343cadde136"
+    }
+  ],
+  "exceptions": [
+    {
+      "file": "three/src/nodes/utils/LoopNode.js",
+      "version": "7.1.2",
+      "diagnostics": [
+        1003
+      ],
+      "changed": false
+    }
+  ]
+}

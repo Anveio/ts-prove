@@ -5,7 +5,9 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "bin": {"ts-prove": "./src/cli.ts"},
+  "bin": {
+    "ts-prove": "./src/cli.ts"
+  },
   "scripts": {
     "setup:z3": "python3 -m pip install --only-binary=:all: --target .tools/z3 z3-solver==4.15.4.0",
     "setup:antt": "sh scripts/setup-antt.sh",
@@ -14,18 +16,28 @@
     "check": "bun src/cli.ts check",
     "emit": "bun src/cli.ts emit",
     "test": "bun test tests",
+    "features": "bun bench/features.ts",
     "demo": "bun bench/production.ts",
     "compat": "bun bench/compat.ts",
     "corpus:fetch": "bun bench/corpus/fetch.ts",
     "corpus:scan": "bun bench/corpus/measure.ts --baseline && bun bench/corpus/measure.ts",
+    "corpus:compile": "bun bench/corpus/compile.ts",
+    "corpus:runtime": "bun bench/corpus/runtime.ts",
     "corpus:syntax": "bun bench/corpus/conformance.ts",
     "corpus:audit": "bun bench/corpus/placement.ts && bun bench/corpus/differential.ts",
     "corpus:prove": "bun bench/corpus/prove.ts",
     "corpus:emit": "bun bench/corpus/emit.ts",
     "corpus:verify": "bun run corpus:emit && bun run corpus:prove",
     "self": "bun src/cli.ts check src/witness.ts --require-rattle --expect 1 --expect-claims 4",
-    "verify": "bun run typecheck && bun run test && bun run self && bun run demo"
+    "verify": "bun run typecheck && bun run test && bun run features && bun run self && bun run demo"
   },
-  "dependencies": {"ts-parser": "npm:typescript@5.9.3"},
-  "devDependencies": {"@types/bun": "1.5.0", "typescript": "7.1.2"}
+  "dependencies": {
+    "ts-parser": "npm:typescript@5.9.3"
+  },
+  "devDependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "@types/bun": "1.5.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "typescript": "7.1.2"
+  }
 }

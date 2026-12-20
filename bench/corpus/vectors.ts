@@ -10,6 +10,7 @@ const object = {},
   array: never[] = [],
   fn = () => {},
   symbol = Symbol("s");
+export const tokens: unknown[] = [object, array, fn, symbol];
 const pools: Record<Kind, unknown[]> = {
   number: [
     0,
@@ -104,7 +105,7 @@ export function inputs(domains: Option[][]) {
   return out;
 }
 const whole = (n: bigint) => (n < 0n ? "(- " + -n + ")" : String(n));
-function encode(v: unknown, sort: Sort) {
+export function encode(v: unknown, sort: Sort) {
   const boxed = sort === "unknown";
   if (v === null || v === undefined) {
     assert.ok(boxed || sort === (v === null ? "null" : "undefined"));
@@ -114,7 +115,8 @@ function encode(v: unknown, sort: Sort) {
   assert.ok(boxed || typeof v === sort);
   if (typeof v === "number") {
     const buf = Buffer.alloc(8);
-    buf.writeDoubleBE(v);
+    if (Number.isNaN(v)) buf.writeBigUInt64BE(0x7ff8000000000000n);
+    else buf.writeDoubleBE(v);
     return tagged("Num", "((_ to_fp 11 53) #x" + buf.toString("hex") + ")");
   }
   if (typeof v === "string") {

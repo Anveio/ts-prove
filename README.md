@@ -41,6 +41,10 @@ bun run self  # checks the verifier’s own arithmetic helper
 
 Point the checker at a file in another checkout with `bun run check ../app/src/range.ts`. No package, runtime wrapper, tsconfig change or compiler plugin goes in the app. Use `Z3` and `ANTT` for absolute paths to existing checker binaries.
 
+## What can I verify?
+
+Start with a pure function whose behavior you can specify independently. The [executable language matrix](docs/support.md) includes success cases, demonstrably false claims and rejected syntax. Run `bun run features` to check it. Async and generator bodies, network access, uncontrolled callbacks, arbitrary heap mutation and many other operations remain outside the current model.
+
 ## Which proof ran?
 
 - **Z3** checks that the preconditions are satisfiable, that no allowed path throws and that each postcondition has no counterexample in the supported JavaScript model. It covers [binary64](https://smt-lib.org/theories-FloatingPoint.shtml) including signed zero and NaN, 32-bit bitwise operations, BigInt arithmetic, UTF-16 strings and tagged values. Each bounded loop needs its own completion check.
@@ -54,7 +58,7 @@ The parser and translation are trusted. The [witness helper](src/witness.ts) is 
 
 Run `bun run scan ../app/src --details --json` to inventory TypeScript and JavaScript functions, methods and callbacks. A candidate is a body the frontend can translate without additional source dependencies. This command does not invent contracts or run a solver. Unhandled statements, including resource disposal via `using`, are rejected.
 
-[Production compatibility](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The translator handled **7,504 bodies (3.10%)** without added data assumptions, up from 147 at the original revision. All candidates underwent in-file annotation tests and [198,996 concrete comparisons](bench/corpus/differential.json). Most production code remains outside the model. The separate proof suite checks **216 postconditions on 72 selected bodies across all 32 repositories** and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
+[Production compatibility](bench/corpus/README.md) covers 32 repositories at pinned revisions. Both inventories use the same 15,341 files and 241,944 callable bodies. The translator handled **7,504 bodies (3.10%)** without added data assumptions, up from 147 at the original revision. Each candidate underwent in-file annotation tests and [concrete comparison](bench/corpus/differential.json) with the solver. Across 198,996 input vectors, 198,833 finished within the iteration budget. Both TypeScript compiler outputs [matched in QuickJS](bench/corpus/runtime.json) on those inputs. Most production code remains outside the model. The separate proof suite checks **216 postconditions on 72 selected bodies across all 32 repositories** and replays a deliberately false claim for each. Read the [individual results](bench/corpus/proofs.json) before generalizing.
 
 ```sh
 bun run corpus:prove ky pixi/right remotion/transformOriginKeywordOptions

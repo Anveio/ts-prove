@@ -2,6 +2,9 @@
 import type { Op } from "./ir.ts";
 
 export const bits = (x: number) => {
+  // ECMAScript Number has one NaN value. Host-generated signs and
+  // payloads must never affect the query bytes or a cross-CPU snapshot.
+  if (Number.isNaN(x)) return "((_ to_fp 11 53) #x7ff8000000000000)";
   const view = new DataView(new ArrayBuffer(8));
   view.setFloat64(0, x);
   return "((_ to_fp 11 53) #x" + view.getBigUint64(0).toString(16).padStart(16, "0") + ")";

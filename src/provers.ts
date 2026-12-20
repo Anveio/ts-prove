@@ -23,7 +23,7 @@ export function version() {
   return z3(["--version"]);
 }
 export function solve(smt: string): "sat" | "unsat" {
-  const out = z3(["-in", "-smt2", "-T:300"], smt);
+  const out = z3(["-in", "-smt2", "-T:300", "-memory:1024"], smt);
   if (out !== "sat" && out !== "unsat") throw Error("Z3 did not decide the obligation. " + out.slice(0, 400));
   return out;
 }
@@ -38,7 +38,7 @@ export function solveSamples(inputs: string[]) {
 }
 export function counterexample(d: Definition, q: Query) {
   const request = modelRequest(d, q);
-  return request.decode(z3(["-in", "-smt2", "-T:60"], request.smt));
+  return request.decode(z3(["-in", "-smt2", "-T:60", "-memory:1024"], request.smt));
 }
 export const project = '{"name":"contracts","native-extensions":["nat"]}\n';
 export function checkAnTT(proof: string) {

@@ -87,9 +87,19 @@ function literal(sf: ts.SourceFile, name: string) {
     }
   throw Error("Unknown reference in test oracle " + name);
 }
-function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): any {
+function execute(
+  fn: ts.FunctionLikeDeclaration,
+  args: any[],
+  limit: number,
+  dependencies?: Map<string, string>,
+): any {
   const env: Bindings = new Map();
   const sf = fn.getSourceFile();
+  function dependency(name: string) {
+    const node = literal(sf, name);
+    dependencies?.set(name, node.getText(sf));
+    return node;
+  }
   function read(x: ts.Expression): any {
     if (
       ts.isParenthesizedExpression(x) ||
@@ -110,7 +120,7 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
       if (x.text === "undefined") return undefined;
       if (x.text === "NaN") return NaN;
       if (x.text === "Infinity") return Infinity;
-      return read(literal(sf, x.text));
+      return read(dependency(x.text));
     }
     if (ts.isConditionalExpression(x)) return read(x.condition) ? read(x.whenTrue) : read(x.whenFalse);
     if (ts.isVoidExpression(x)) return void read(x.expression);
@@ -168,9 +178,9 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
       const values = x.arguments.map(read);
       const f = x.expression;
       if (ts.isIdentifier(f)) {
-        const callee = literal(sf, f.text);
+        const callee = dependency(f.text);
         assert.ok(ts.isArrowFunction(callee) || ts.isFunctionExpression(callee));
-        return execute(callee, values, limit);
+        return execute(callee, values, limit, dependencies);
       }
       assert.ok(ts.isPropertyAccessExpression(f));
       const object = f.expression.getText(sf),
@@ -323,9 +333,14 @@ function execute(fn: ts.FunctionLikeDeclaration, args: any[], limit: number): an
   assert.equal(result.type, "return");
   return (result as { value: any }).value;
 }
-export function observe(fn: ts.FunctionLikeDeclaration, args: any[], limit = 8): Observation {
+export function observe(
+  fn: ts.FunctionLikeDeclaration,
+  args: any[],
+  limit = 8,
+  dependencies?: Map<string, string>,
+): Observation {
   try {
-    return { kind: "value", value: execute(fn, args, limit) };
+    return { kind: "value", value: execute(fn, args, limit, dependencies) };
   } catch (e) {
     if (e === thrown) return { kind: "throw" };
     if (e === exceeded) return { kind: "bound" };

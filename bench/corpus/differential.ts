@@ -129,11 +129,19 @@ assert.equal(
 );
 assert.equal(totals.bodies, totals.constantBody + totals.directArgument + totals.aggregate + totals.computed);
 assert.equal(totals.vectors, totals.value + totals.throw + totals.bound);
-const report = JSON.stringify({ solver: version(), totals, results }, null, 2) + "\n";
+const solver = version();
+console.log(solver);
+const report = JSON.stringify({ solver, totals, results }, null, 2) + "\n";
 writeFileSync(join(cache, "differential.json"), report);
 if (!ids.length) {
   const file = join(import.meta.dirname, "differential.json");
   if (record) writeFileSync(file, report);
-  assert.equal(hash(report), hash(readFileSync(file, "utf8")), "The vector set or model has changed");
+  const saved = JSON.parse(readFileSync(file, "utf8"));
+  const v = (s: string) => s.match(/\b\d+\.\d+\.\d+\b/)?.[0];
+  assert.ok(v(solver) && v(saved.solver) === v(solver), "Unexpected Z3 release");
+  assert.deepEqual(totals, saved.totals);
+  assert.equal(results.length, saved.results.length);
+  for (const [i, row] of results.entries())
+    assert.deepEqual(row, saved.results[i], "The vector set or model changed for " + row.id);
 }
 console.log("Matched", totals);
