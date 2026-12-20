@@ -58,6 +58,8 @@ No agent trials or whole-library rewrites are included. Measuring time or infere
 
 The 2014 file has a reference to the rest of the compiler. The isolated compile resolves it to an empty file because these methods use only built-ins. TypeScript 6.0.2, 6.0.3, 7.0.2 and 7.1.2 return TS1540 for the original and annotated files. They are recorded explicitly in the [CSV](compat.csv). This tests compatibility of the edits. It does not test the old compiler on its original OS or verify all projects written in that dialect.
 
+The [production-file comparison](historical/README.md) uses the same 170 compilers on 13 complete modern files. It compares emitted JavaScript or pre-existing diagnostics for 2,210 file and compiler pairs. See the **TS versions** tab in `bun run explore` for per-release results.
+
 ## Reproduction
 
 After the [Bun setup](../README.md#try-it-on-bun), run from the repo root.

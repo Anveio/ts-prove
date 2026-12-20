@@ -74,3 +74,31 @@ test("a JS declaration must keep its original parameter types visible to TypeScr
   expect(() => parse("input.js", docs + proof + body)).toThrow(/original JSDoc/);
   expect(check(parse("input.js", proof + docs + body)[0]).claims).toBe(1);
 });
+
+test("JSDoc optional arguments include undefined, even with a documented default", () => {
+  const spec = "/** @ensures typeof result === 'number' */\n";
+  const documented = ["{number} [x]", "{number} [x=3]", "{number=} x", "[x] {number}"];
+  for (const declaration of documented) {
+    const prefix = spec + "/** @param " + declaration + " */\n";
+    for (const [path, body] of [
+      ["a.js", "function same(x){return x;}"],
+      ["a.mjs", "export const same = x => x;"],
+      ["a.cjs", "const same = function(x){return x;};"],
+      ["a.jsx", "function same(x){return x;}"],
+    ]) {
+      const d = parse(path, prefix + body)[0];
+      expect(d.params[0].kinds).toEqual(["number", "undefined"]);
+      expect(() => check(d)).toThrow(/x=undefined/);
+      expect(
+        check(
+          parse(path, prefix + body.replace("return x;", "return x ?? 3;").replace("=> x;", "=> x ?? 3;"))[0],
+        ).claims,
+      ).toBe(1);
+    }
+    expect(check(parse("a.js", prefix + "function same(x=3){return x;}")[0]).claims).toBe(1);
+  }
+  // TS annotations take precedence over JSDoc parameter tags in TS.
+  expect(
+    check(parse("a.ts", spec + "/** @param {number} [x] */\nfunction f(x:number){return x;}")[0]).claims,
+  ).toBe(1);
+});

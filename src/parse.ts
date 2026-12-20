@@ -434,7 +434,12 @@ function readBody(
     requireThat(p.type || declared.length <= 1, "Ambiguous JSDoc type on " + name);
     const js = /\.[cm]?jsx?$/i.test(sf.fileName);
     // In TS files JSDoc is documentation, not a binding parameter type.
-    const type = p.type ?? (js ? ts.getJSDocType(p) : undefined);
+    const declaredType = p.type ?? (js ? ts.getJSDocType(p) : undefined);
+    // Both [x] and {number=} admit an omitted argument. A default written
+    // inside [x=3] is documentation only. Only the JS initializer runs.
+    const equalsType = js && declaredType && ts.isJSDocOptionalType(declaredType) ? declaredType : undefined;
+    const optionalDoc = !!equalsType || (js && ts.getJSDocParameterTags(p).some((t) => t.isBracketed));
+    const type = equalsType?.type ?? declaredType;
     requireThat(
       !js || type || !declared.length,
       "Place contracts above the original JSDoc to preserve @param types",
@@ -459,13 +464,16 @@ function readBody(
           ["string", "number", "boolean", "bigint"].includes(initial.sort)
         ? [{ kind: initial.sort }]
         : typeOptions(type, generics, aliases);
-    if (p.questionToken || initial) alternatives.push({ kind: "undefined" });
+    if (p.questionToken || optionalDoc || initial) alternatives.push({ kind: "undefined" });
     const domain: Option[] = shape ? [{ kind: shape === "dense" ? "array" : "object" }] : alternatives;
     domains.push(domain);
     const { parameter, effective } = input(name, i, domain, assumptions, initial);
     env.set(name, effective);
     if (shape) {
-      requireThat(!p.initializer && !p.questionToken, "Data arguments must be present at entry");
+      requireThat(
+        !p.initializer && !p.questionToken && !optionalDoc,
+        "Data arguments must be present at entry",
+      );
       data.register(shape, type, effective, name, env);
       if (!ts.isIdentifier(p.name)) patterns.push({ pattern: p.name, base: effective });
     }

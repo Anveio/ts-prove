@@ -12,6 +12,7 @@ on:
       - 'bench/corpus/**'
       - 'bench/integration/**'
       - 'bench/explorer/**'
+      - 'bench/historical/**'
       - 'examples/**'
       - 'tests/**'
       - 'bench/versions.json'
@@ -57,3 +58,7 @@ jobs:
       - run: bun --version && bun install --frozen-lockfile --ignore-scripts
       - name: Compile with and without contracts across historical releases
         run: bun run compat
+      - name: Compare 13 production files across the same compilers
+        env:
+          TS_MATRIX: .tools/versions
+        run: bun bench/historical/sweep.ts --offline --jobs 3

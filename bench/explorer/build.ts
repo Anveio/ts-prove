@@ -48,6 +48,43 @@ data.edits = changes.map((change) => {
     extra: r.followup?.failed,
   };
 });
+const history = JSON.parse(read("bench/historical/results.json"));
+const { totals, rows, files } = history;
+const versions: string[] = JSON.parse(read("bench/versions.json"));
+assert.deepEqual(
+  rows.map((row: { version: string }) => row.version),
+  versions,
+);
+const names = files.map((file: { name: string }) => file.name).sort();
+assert.equal(new Set(names).size, files.length);
+const keys = new Set<string>();
+for (const file of files) {
+  const [project, ...path] = file.key.split("/");
+  const app = apps.find((app: { id: string }) => app.id === project);
+  const expected = app.files.find((f: { path: string }) => f.path === path.join("/"));
+  assert.equal(file.before, expected.before);
+  assert.equal(file.after, expected.after);
+  assert.ok(file.before !== file.after && !keys.has(file.key));
+  keys.add(file.key);
+}
+let identical = 0;
+for (const row of rows) {
+  assert.deepEqual([...Object.keys(row.checks), ...Object.keys(row.diagnostics)].sort(), names);
+  for (const sha of Object.values(row.checks)) assert.match(String(sha), /^[a-f0-9]{64}$/);
+  for (const codes of Object.values(row.diagnostics)) {
+    assert.ok(Array.isArray(codes) && codes.length && codes.every((code) => /^(legacy|TS\d+)$/.test(code)));
+  }
+  identical += Object.keys(row.checks).length;
+}
+const pairs = rows.length * files.length;
+assert.deepEqual(totals, {
+  versions: rows.length,
+  files: files.length,
+  pairs,
+  identical,
+  diagnosticPairs: pairs - identical,
+});
+data.history = history;
 const probes: { category: string; name: string; status: string }[] = [];
 let category = "";
 const matrix = read("docs/support.md");

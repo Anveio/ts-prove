@@ -250,7 +250,7 @@
       nav {
         border-bottom: 1px solid #bfcac5;
         margin-top: 24px;
-        gap: 28px;
+        gap: 0 23px;
         flex-wrap: wrap;
       }
       nav button {
@@ -698,6 +698,56 @@
         font-size: 14px;
         margin-bottom: 12px;
       }
+      .timeline {
+        margin-top: 16px;
+      }
+      .timeline button {
+        font: 13px var(--mono);
+        display: grid;
+        grid-template-columns: 7ch 1fr 3ch;
+        align-items: center;
+        width: 100%;
+        padding: 10px;
+        gap: 10px;
+        border-radius: 5px;
+        text-align: left;
+      }
+      .timeline .range {
+        background: #e4f4e9;
+        color: var(--pine);
+      }
+      .timeline button:hover {
+        background: var(--light);
+      }
+      .timeline b {
+        text-align: right;
+      }
+      #ts-history td:nth-child(2) button {
+        text-align: right;
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      #ts-history td,
+      #ts-history th {
+        overflow-wrap: anywhere;
+      }
+      #ts-history pre {
+        margin: 6px 0 14px;
+      }
+      @media (max-width: 520px) {
+        #ts-history td,
+        #ts-history th {
+          padding: 9px 5px;
+          font-size: 12px;
+        }
+        #ts-history .tag {
+          padding: 4px;
+          font-size: 10px;
+        }
+        #ts-history td:nth-child(2) button {
+          font-size: 12px;
+        }
+      }
       @media (max-width: 980px) {
         .wrap {
           padding: 0 3.2%;
@@ -1022,6 +1072,7 @@
       const tabs = {
         projects: "Projects",
         edits: "Seven edits",
+        history: "TS versions",
         language: "Language features",
         gaps: "Blockers",
         issues: "Counterexamples",
@@ -1513,6 +1564,67 @@ bun run edits</pre></div>`;
         redraw();
       }
 
+      function drawHistory() {
+        const { files, rows, totals } = d.history;
+        const options = Object.fromEntries(
+          rows.map((row) => [row.version, "TypeScript " + row.version]).reverse(),
+        );
+        const ok = (r) => Object.keys(r.checks).length;
+        const milestones = rows.filter((r, i) => i === 0 || ok(rows[i - 1]) !== ok(r));
+        const first = Object.fromEntries(
+          files.map((f) => [f.name, rows.find((r) => r.checks[f.name])?.version]),
+        );
+        const boot = rows[rows.length - 1].version;
+        const pick = (version, txt) =>
+          `<button data-pick="${esc(version)}" aria-label="Select TypeScript ${esc(version)}">${esc(txt)}</button>`;
+        panel.innerHTML =
+          head(
+            "Which files will my compiler accept?",
+            `We added proof comments to ${fmt(totals.files)} complete files from four projects and tried ${fmt(totals.versions)} TypeScript releases. All ${fmt(totals.identical)} clean builds emitted identical JavaScript. The other ${fmt(totals.diagnosticPairs)} file and compiler pairs kept their existing diagnostics.`,
+          ) +
+          `<div class="toolbar">${select("tsversion", "TypeScript release", options, boot)}${resultCount}</div>
+ <div class="comparison" id="ts-history">
+ <div class="sheet"><table aria-label="Compiler compatibility by source file"><thead><tr><th style="width:46%">Source file</th><th style="width:21%">First clean</th><th id="tslabel">Selected</th></tr></thead><tbody id="tsrows"></tbody></table></div>
+ <aside class="side"><div class="kicker">Clean files by release</div><h3 id="tscount"></h3>
+ <p class="note">Select a turning point or choose any tested release above.</p>
+ <div class="timeline">${milestones.map((r) => `<button data-pick="${esc(r.version)}" aria-label="TypeScript ${esc(r.version)} · ${ok(r)} clean files"><span>${esc(r.version)}</span>${track(ok(r), files.length)}<b>${ok(r)}</b></button>`).join("")}</div>
+ <h4 class="group">Compiler flags</h4><pre id="tsflags"></pre>
+ <h4 class="group">Run this comparison</h4><pre id="tscmd"></pre>
+ <p class="note">${link(at + "bench/historical/README.md", "Experiment details")} · ${link(at + "bench/historical/results.json", "Hashes and codes")}</p></aside>
+ </div><p class="detail group">“First clean” selects the earliest tested release that emitted a file without errors under these flags. Targets vary by compiler. We used only modules with no imports or references. This checks the effect of adding comments to individual files. An application’s build and runtime can have other requirements.</p>`;
+        const chooser = $("tsversion");
+        const render = () => {
+          const row = rows.find((r) => r.version === chooser.value);
+          const active = milestones.filter((m) => rows.indexOf(m) <= rows.indexOf(row)).at(-1);
+          $("tslabel").textContent = "TS " + row.version;
+          $("tscount").textContent = ok(row) + " of " + files.length + " on TS " + row.version;
+          $("readout").textContent =
+            ok(row) + " identical · " + (files.length - ok(row)) + " with existing diagnostics";
+          $("tsflags").textContent = row.flags.join(" ");
+          $("tscmd").textContent = "bun bench/historical/sweep.ts " + row.version;
+          for (const b of panel.querySelectorAll(".timeline button"))
+            b.classList.toggle("range", b.dataset.pick === active.version);
+          $("tsrows").innerHTML = files
+            .map((f) => {
+              const [id, ...path] = f.key.split("/"),
+                url = project(id).url.replace("/tree/", "/blob/") + "/" + path.join("/");
+              const codes = row.diagnostics[f.name],
+                unique = codes ? [...new Set(codes)] : [];
+              return `<tr><td>${link(url, path.join("/"))}<span class="owner">${esc(name(id))}</span></td><td>${first[f.name] ? pick(first[f.name], first[f.name]) : "—"}</td><td>${codes ? tag("Existing error", "warn") + '<span class="owner">' + esc(unique.join(" · ")) + "</span>" : tag("Identical JS")}</td></tr>`;
+            })
+            .join("");
+        };
+        chooser.onchange = render;
+        $("ts-history").onclick = (e) => {
+          const button = e.target.closest("[data-pick]");
+          if (!button) return;
+          chooser.value = button.dataset.pick;
+          render();
+          if (!button.isConnected) chooser.focus({ preventScroll: true });
+        };
+        render();
+      }
+
       function drawMethod() {
         const b = s.builds,
           c = s.compile,
@@ -1581,6 +1693,7 @@ bun run edits</pre></div>`;
         if (tab === "projects") drawProjects();
         else if (tab === "language") drawLanguage();
         else if (tab === "edits") drawEdits(pr);
+        else if (tab === "history") drawHistory();
         else if (tab === "gaps") drawGaps();
         else if (tab === "method") drawMethod();
         else drawCases(pr, filter);

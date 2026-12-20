@@ -81,6 +81,13 @@ ok(
   "",
   { file: "app.js" },
 );
+ok(
+  "Optional JSDoc parameter with a runtime fallback",
+  "# /** @param {number} [x] */\nfunction f(x){return x ?? 3;}",
+  "typeof result === 'number' && (x !== undefined || result === 3)",
+  "",
+  { file: "app.js" },
+);
 ok("Closed arrow in a call", "const a=[1].map(# (n:number)=>n);", "Object.is(result,n)");
 ok("Ordinary function expression", "# const f=function(x:number){return x;};", "Object.is(result,x)");
 ok("Static class method", "class C{ # static f(b:boolean){return !b;} }", "result!==b");
@@ -318,6 +325,14 @@ fail(
   "x===9007199254740992",
 );
 
+fail(
+  "Documented JSDoc default without a runtime fallback",
+  "# /** @param {number} [x=3] */\nfunction f(x){return x;}",
+  "ensures",
+  "typeof result === 'number'",
+  "",
+  { file: "app.js" },
+);
 group = "Unsupported or effectful syntax";
 refuse("Async function", "# async function f(){return 1;}", /synchronous/);
 refuse("Generator", "# function* f(){yield 1;}", /synchronous/);

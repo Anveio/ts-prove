@@ -40,6 +40,8 @@ jobs:
       - run: bun run setup:z3
       - name: Check contract placement and compare ground SMT results with the independent AST evaluator
         run: bun run corpus:audit
+      - name: Cross-check primitive expressions in Bun, QuickJS and Z3
+        run: bun bench/corpus/primitives.ts
       - name: Check explicit type predicates and ordinary return annotations
         run: bun run corpus:signatures
       - name: Check finite input and output contracts for every numeric candidate

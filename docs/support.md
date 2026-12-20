@@ -1,8 +1,8 @@
 # TypeScript proof support
 
-Run `bun run features` to reproduce these 111 probes. The [source and predicates](../bench/features.ts) specify the exact scope. A row covers its example within the [model assumptions](../AGENTS.md), not every use of a language feature.
+Run `bun run features` to reproduce these 113 probes. The [source and predicates](../bench/features.ts) specify the exact scope. A row covers its example within the [model assumptions](../AGENTS.md), not every use of a language feature.
 
-For each of 72 accepted examples the checker proves the stated property on a nonempty domain and finds a counterexample to its logical negation. Another 9 examples must fail a specific proof obligation and 30 must be rejected for a specific translation error. A crash, timeout or missing model cannot count as a successful test.
+For each of 73 accepted examples the checker proves the stated property on a nonempty domain and finds a counterexample to its logical negation. Another 10 examples must fail a specific proof obligation and 30 must be rejected for a specific translation error. A crash, timeout or missing model cannot count as a successful test.
 
 AnTT rows check the unsigned lowering here. The [native workflow](../.github/workflows/verdict.yml) separately builds the two production translation suites on Linux. JS and TSX probes cover selected bodies in those files. They do not verify application builds or rendering.
 
@@ -23,6 +23,7 @@ AnTT rows check the unsigned lowering here. The [native workflow](../.github/wor
 | ES module syntax | Z3 |
 | CommonJS source | Z3 |
 | JavaScript with JSDoc | Z3 |
+| Optional JSDoc parameter with a runtime fallback | Z3 |
 | Closed arrow in a call | Z3 |
 | Ordinary function expression | Z3 |
 | Static class method | Z3 |
@@ -111,6 +112,7 @@ AnTT rows check the unsigned lowering here. The [native workflow](../.github/wor
 | Index guard justified only by its own read | Fails access check |
 | Cast used as a runtime guarantee | Fails ensures check |
 | Rounding cancellation | Fails ensures check |
+| Documented JSDoc default without a runtime fallback | Fails ensures check |
 
 ## Unsupported or effectful syntax
 
